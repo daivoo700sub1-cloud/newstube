@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ニュースTube | 2000-2009 日本ニュース映像アーカイブ検索</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-main: #0a0e17;
+      --bg-card: #121826;
+      --bg-elevated: #1a2235;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+    }
+    html, body {
+      background-color: var(--bg-main);
+      color: #f1f5f9;
+      font-family: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      overflow-x: hidden;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    mark.hl {
+      background: rgba(245, 158, 11, 0.28);
+      color: #fde68a;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    .scanlines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28);
+      border-radius: 9999px;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulseDot 2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-rose-500/30 selection:text-rose-100">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0a0e17]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center gap-3">
+      <!-- Brand -->
+      <button id="brandResetBtn" type="button" class="flex items-center gap-2.5 shrink-0 group text-left">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-rose-600 to-red-700 flex items-center justify-center shadow-lg shadow-rose-900/40 group-hover:scale-105 transition">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v14l11-7-11-7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold tracking-tight text-base sm:text-lg text-white">ニュースTube</span>
+            <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">2000-2009</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-tight hidden sm:block">日本ニュース映像アーカイブ全文検索</p>
+        </div>
+      </button>
+
+      <!-- Search Bar -->
+      <div class="flex-1 min-w-[220px] max-w-2xl relative">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            autocomplete="off"
+            placeholder="キーワード検索（例: 小泉 郵政 / 中越地震 OR 阪神 / 新潟 -天気 / &quot;ライブドア&quot;）"
+            class="w-full pl-10 pr-20 py-2.5 text-sm rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/25 transition"
+          />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-10 text-slate-400 hover:text-white p-1" title="検索をクリア">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <button id="inspectorToggleBtn" type="button" class="absolute right-2 px-2 py-1 text-[11px] font-mono rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition" title="BM25検索エンジンの内部解析を表示">
+            BM25
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 ml-auto shrink-0">
+        <button id="randomWarpBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition" title="ランダムに1本発掘">
+          <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+          <span class="hidden md:inline">タイムマシン</span>
+        </button>
+
+        <button id="watchlistToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition" title="保存したお気に入り映像">
+          <svg class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span class="hidden sm:inline">保存</span>
+          <span id="watchlistCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-700 text-slate-200">0</span>
+        </button>
+
+        <button id="syncModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition" title="スプレッドシートとライブ同期">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+          <span id="syncBtnLabel">ライブ同期</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Topic Pills & Engine Metrics Strip -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 pb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-thin pb-0.5 max-w-full">
+        <span class="text-slate-500 shrink-0 text-[11px]">注目トピック:</span>
+        <button type="button" data-quick-query="小泉" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">小泉政権</button>
+        <button type="button" data-quick-query="イラク OR アフガン" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">イラク・アフガン</button>
+        <button type="button" data-quick-query="中越地震 OR 地震" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">地震・災害</button>
+        <button type="button" data-quick-query="ライブドア OR 堀江" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">ライブドア</button>
+        <button type="button" data-quick-query="リーマン OR 景気" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">経済・不況</button>
+        <button type="button" data-quick-query="NEWS23" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">NEWS23</button>
+        <button type="button" data-quick-query="2000年問題 OR Y2K" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">2000年問題</button>
+      </div>
+      <div id="engineStatsStrip" class="text-[11px] font-mono text-slate-400 shrink-0">
+        初期化中...
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Engine Inspector Panel (Collapsible) -->
+  <section id="inspectorPanel" class="hidden border-b border-amber-500/25 bg-[#111624]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">SEARCH ENGINE INSPECTOR</span>
+          <h2 class="text-sm font-semibold text-slate-100">転置インデックス × 日本語2-gram × フィールド重み付き Okapi BM25</h2>
+        </div>
+        <button id="closeInspectorBtn" type="button" class="text-xs text-slate-400 hover:text-white">閉じる</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="text-slate-400 font-semibold mb-1.5">1. クエリ解析・正規化パイプライン</div>
+          <div id="inspectorQueryInfo" class="font-mono text-[11px] text-slate-200 space-y-1">
+            クエリを入力すると、NFKC正規化・ひらがな統一・AND/OR/NOT構文解析・2-gramトークン化の結果を表示します。
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="text-slate-400 font-semibold mb-1.5">2. 転置インデックス統計 &amp; トークンIDF</div>
+          <div id="inspectorIndexInfo" class="font-mono text-[11px] text-slate-200 space-y-1">
+            計算中...
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="text-slate-400 font-semibold mb-1.5">3. BM25 ランキング設定</div>
+          <div class="font-mono text-[11px] text-slate-300 space-y-1">
+            <div>パラメータ: <span class="text-amber-300">k1 = 1.2</span>, <span class="text-amber-300">b = 0.75</span></div>
+            <div>重み: 番組名 <span class="text-emerald-300">×3.0</span> / 放送日 <span class="text-emerald-300">×2.5</span> / 内容 <span class="text-emerald-300">×1.5</span> / 根拠 <span class="text-emerald-300">×1.0</span></div>
+            <div>補正: フレーズ連続一致ボーナス <span class="text-rose-300">×1.8</span>（2-gram偽陽性を抑制）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Timeline Histogram (2000-2009) -->
+    <section class="rounded-2xl bg-[#121826] border border-slate-800/90 p-3.5 sm:p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <h2 class="text-xs sm:text-sm font-semibold text-slate-200">年代別タイムライン（2000–2009）</h2>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">棒グラフをクリックして放送年で絞り込み</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="activeYearLabel" class="text-xs font-mono text-rose-300 hidden"></span>
+          <button id="resetYearBtn" type="button" class="hidden text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">全年代に戻す</button>
+        </div>
+      </div>
+      <div id="timelineBars" class="grid grid-cols-10 gap-1.5 sm:gap-2.5 items-end h-24 pt-4"></div>
+    </section>
+
+    <!-- Faceted Filter & Sort Bar -->
+    <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl bg-[#121826] border border-slate-800/90 p-3">
+      <!-- Platform Facets -->
+      <div id="platformFacets" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <!-- Station, Playable Toggle, Sort -->
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <select id="stationSelect" class="text-xs rounded-lg bg-slate-900 border border-slate-700 text-slate-200 px-2.5 py-1.5 focus:outline-none focus:border-rose-500">
+          <option value="ALL">すべての放送局・系列</option>
+        </select>
+
+        <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 cursor-pointer select-none hover:border-slate-500 transition">
+          <input id="playableOnlyCheckbox" type="checkbox" class="accent-rose-500 rounded" />
+          <span>ページ内再生可のみ</span>
+        </label>
+
+        <select id="sortSelect" class="text-xs rounded-lg bg-slate-900 border border-slate-700 text-slate-200 px-2.5 py-1.5 focus:outline-none focus:border-rose-500">
+          <option value="relevance">関連度順 (BM25)</option>
+          <option value="date_asc">放送日が古い順 (2000→2009)</option>
+          <option value="date_desc">放送日が新しい順 (2009→2000)</option>
+          <option value="discovered_desc">AI最新発掘順</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Active Filter Summary & Result Count -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 px-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="resultSummaryText" class="text-slate-200 font-medium">読み込み中...</span>
+        <span id="sourceModeBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-slate-300 border border-slate-700">全件データ (7,846件)</span>
+      </div>
+      <button id="resetAllFiltersBtn" type="button" class="hidden text-rose-400 hover:text-rose-300 underline underline-offset-2">
+        すべての絞り込みを解除
+      </button>
+    </div>
+
+    <!-- Video Grid -->
+    <section id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="hidden rounded-2xl bg-[#121826] border border-slate-800 p-10 text-center space-y-3">
+      <div class="w-12 h-12 rounded-full bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <h3 class="text-base font-semibold text-slate-200">一致するニュース映像が見つかりませんでした</h3>
+      <p class="text-xs text-slate-400 max-w-md mx-auto">キーワードを短くする、OR検索を使う、または年代・プラットフォームの絞り込みを解除してみてください。</p>
+      <button id="emptyResetBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium transition">条件をリセットする</button>
+    </section>
+
+    <!-- Load More Button -->
+    <div id="loadMoreWrap" class="hidden text-center pt-2 pb-8">
+      <button id="loadMoreBtn" type="button" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+        さらに表示する
+      </button>
+    </div>
+  </main>
+
+  <!-- Theater Player Modal -->
+  <div id="playerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-[#0f1523] border border-slate-700/80 rounded-2xl w-full max-w-6xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl">
+      <!-- Modal Top Bar -->
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalDateBadge" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0"></span>
+          <h2 id="modalProgramTitle" class="text-sm sm:text-base font-bold text-white truncate"></h2>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modalWatchlistBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            お気に入り
+          </button>
+          <button id="modalCopyUrlBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            URLコピー
+          </button>
+          <button id="closePlayerModalBtn" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition" title="閉じる (Esc)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="flex-1 overflow-y-auto scrollbar-thin grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left: Video Player & Details -->
+        <div class="lg:col-span-8 p-4 space-y-4 border-b lg:border-b-0 lg:border-r border-slate-800">
+          <div id="modalPlayerContainer" class="w-full aspect-video rounded-xl overflow-hidden bg-black border border-slate-800 flex items-center justify-center"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="modalPlatformBadge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700"></span>
+              <span id="modalSiteDetail"></span>
+              <span id="modalDiscoveredAt" class="font-mono text-slate-500"></span>
+            </div>
+            <a id="modalExternalLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-rose-400 hover:text-rose-300 font-medium">
+              元サイトで開く
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5 space-y-2">
+            <h3 class="text-xs font-semibold text-amber-300 uppercase tracking-wider">動画内容・報道要約</h3>
+            <p id="modalContentBody" class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></p>
+          </div>
+
+          <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-3.5 space-y-1.5">
+            <h3 class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">AI発掘・判定の根拠</h3>
+            <p id="modalReasonBody" class="text-xs text-slate-300 leading-relaxed whitespace-pre-wrap"></p>
+          </div>
+        </div>
+
+        <!-- Right: Related Videos (BM25 More Like This) -->
+        <div class="lg:col-span-4 p-4 space-y-3 bg-[#0c111d]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold text-slate-200">関連ニュース映像（BM25類似度）</h3>
+            <span class="text-[10px] font-mono text-slate-500">More Like This</span>
+          </div>
+          <div id="modalRelatedList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Sync & CSV Import Modal -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-[#111726] border border-slate-700 rounded-2xl w-full max-w-xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-white">スプレッドシート ライブ同期設定</h2>
+          <p class="text-xs text-slate-400">AIが常時更新するGoogleスプレッドシートから最新行を自動取得し、BM25転置インデックスを再構築します。</p>
+        </div>
+        <button id="closeSyncModalBtn" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="sheetUrlInput" class="block text-slate-300 font-medium mb-1">Googleスプレッドシート URL または ID</label>
+          <input id="sheetUrlInput" type="text" value="https://docs.google.com/spreadsheets/d/1TkaaXbRnPwcL0O0QPI0jjC1k5EhCfdZ8EJB2SPZgOyg/edit?gid=0#gid=0" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-mono text-[11px] focus:outline-none focus:border-emerald-500" />
+          <p class="text-[11px] text-slate-500 mt-1">※スプレッドシートの共有設定が「リンクを知っている全員（閲覧者）」の場合、ブラウザから直接最新データを取得できます。</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="pollIntervalSelect" class="block text-slate-300 font-medium mb-1">自動更新ポーリング間隔</label>
+            <select id="pollIntervalSelect" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-emerald-500">
+              <option value="0">手動のみ</option>
+              <option value="5">5分ごとに自動同期</option>
+              <option value="15">15分ごとに自動同期</option>
+              <option value="30">30分ごとに自動同期</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button id="runLiveSyncBtn" type="button" class="w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              <span>今すぐ全件ライブ同期</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="syncStatusBox" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+          <div>ステータス: <span id="syncStatusText" class="text-emerald-300 font-medium">全7,846件（スプレッドシート全件スナップショット内蔵・自動同期待機）</span></div>
+          <div id="syncLastTimeText" class="text-slate-500">最終ライブ同期: 未実行</div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 space-y-2">
+          <div class="text-slate-300 font-medium">または、スプレッドシートから書き出した CSV を直接読み込む</div>
+          <label class="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border border-dashed border-slate-600 hover:border-rose-400 bg-slate-900/50 cursor-pointer transition">
+            <span class="text-slate-200 font-medium">CSVファイルを選択（全7,861件+ 瞬時にインデックス化）</span>
+            <span class="text-[11px] text-slate-500">Googleスプレッドシートの「ファイル → ダウンロード → カンマ区切り形式(.csv)」に対応</span>
+            <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-100 shadow-2xl"></div>
+
+  <script>
+    // =========================================================================
+    // Embedded Grounded Snapshot (Real records from 2000-2009 Japanese News Sheet)
+    // Format: [url, program, date, site, discovered, content, reason]
+    // =========================================================================
+    // 本番環境: Cloudflare R2 の公開URLを設定してください（例: "https://pub-xxxxxxxx.r2.dev"）
+    const R2_DATA_BASE_URL = "";
+
+    function openCacheDB() {
+      return new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open('newstube_r2_cache_v1', 1);
+          req.onupgradeneeded = () => req.result.createObjectStore('kv');
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (e) { reject(e); }
+      });
+    }
+
+    async function idbGet(key) {
+      try {
+        const db = await openCacheDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction('kv', 'readonly');
+          const req = tx.objectStore('kv').get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (_) { return null; }
+    }
+
+    async function idbSet(key, val) {
+      try {
+        const db = await openCacheDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put(val, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (_) {}
+    }
+
+    async function loadFromR2() {
+      const base = R2_DATA_BASE_URL.replace(/\/+$/, '');
+      if (!base) return null;
+      const mRes = await fetch(`${base}/data/manifest.json`, { cache: 'no-store' });
+      if (!mRes.ok) throw new Error(`manifest HTTP ${mRes.status}`);
+      const manifest = await mRes.json();
+
+      const cached = await idbGet('dataset');
+      if (cached && cached.updatedAt === manifest.updatedAt && Array.isArray(cached.rows)) {
+        return { rows: cached.rows, manifest, fromCache: true };
+      }
+
+      const years = Object.keys(manifest.years || {});
+      const chunks = await Promise.all(
+        years.map(y => fetch(`${base}/data/${encodeURIComponent(y)}.json`).then(r => r.ok ? r.json() : []))
+      );
+      const rows = chunks.flat();
+      await idbSet('dataset', { updatedAt: manifest.updatedAt, rows });
+      return { rows, manifest, fromCache: false };
+    }
+
+    // =========================================================================
+    // 1. Japanese Full-Text Search Engine (Normalizer + 2-gram/Word Tokenizer +
+    //    Inverted Index + Field-Weighted Okapi BM25 + Query Parser)
+    // =========================================================================
+    const BM25_K1 = 1.2;
+    const BM25_B = 0.75;
+
+    function normalizeText(str) {
+      if (!str) return '';
+      // NFKC normalizes full-width alphanumerics & half-width katakana
+      let s = String(str).normalize('NFKC').toLowerCase();
+      // Fold Katakana (U+30A1..U+30F6) to Hiragana (U+3041..U+3096) for kana-insensitive recall
+      let out = '';
+      for (let i = 0; i < s.length; i++) {
+        const code = s.charCodeAt(i);
+        if (code >= 0x30A1 && code <= 0x30F6) {
+          out += String.fromCharCode(code - 0x60);
+        } else {
+          out += s[i];
+        }
+      }
+      return out;
+    }
+
+    function tokenize(text, isQuery = false) {
+      const norm = normalizeText(text);
+      const tokens = [];
+      // 1) Alphanumeric / ASCII words (e.g. news23, y2k, 2004, nhk, etc.)
+      const wordMatches = norm.match(/[a-z0-9]{2,}/g);
+      if (wordMatches) {
+        for (let i = 0; i < wordMatches.length; i++) {
+          tokens.push(wordMatches[i]);
+        }
+      }
+      // 2) Japanese runs (Hiragana + Kanji + Iteration marks) -> Character Bi-grams (2-gram)
+      const jpRuns = norm.match(/[\u3040-\u309f\u4e00-\u9fffー々]+/g);
+      if (jpRuns) {
+        for (let r = 0; r < jpRuns.length; r++) {
+          const run = jpRuns[r];
+          if (run.length === 1) {
+            if (isQuery) tokens.push(run);
+            else tokens.push(run);
+          } else {
+            for (let i = 0; i < run.length - 1; i++) {
+              tokens.push(run.slice(i, i + 2));
+            }
+          }
+        }
+      }
+      return tokens;
+    }
+
+    class NewsSearchEngine {
+      constructor() {
+        this.docs = [];
+        this.invertedIndex = new Map(); // token -> Array<[docIdx, weightedTf]>
+        this.docLengths = [];
+        this.avgDocLength = 1;
+        this.buildTimeMs = 0;
+        this.vocabSize = 0;
+      }
+
+      build(docs) {
+        const t0 = performance.now();
+        this.docs = docs;
+        this.invertedIndex = new Map();
+        this.docLengths = new Array(docs.length);
+        let totalLen = 0;
+
+        for (let i = 0; i < docs.length; i++) {
+          const d = docs[i];
+          const tfMap = new Map();
+          let docLen = 0;
+
+          const addField = (text, weight) => {
+            const toks = tokenize(text, false);
+            docLen += toks.length;
+            for (let j = 0; j < toks.length; j++) {
+              const t = toks[j];
+              tfMap.set(t, (tfMap.get(t) || 0) + weight);
+            }
+          };
+
+          addField(d.program, 3.0);
+          addField(d.date, 2.5);
+          addField(d.content, 1.5);
+          addField(d.reason, 1.0);
+          addField(d.site, 1.0);
+
+          this.docLengths[i] = Math.max(docLen, 1);
+          totalLen += this.docLengths[i];
+
+          for (const [token, weightedTf] of tfMap.entries()) {
+            let list = this.invertedIndex.get(token);
+            if (!list) {
+              list = [];
+              this.invertedIndex.set(token, list);
+            }
+            list.push(i, weightedTf);
+          }
+        }
+
+        this.avgDocLength = docs.length > 0 ? totalLen / docs.length : 1;
+        this.vocabSize = this.invertedIndex.size;
+        this.buildTimeMs = Math.max(0.1, performance.now() - t0);
+      }
+
+      parseQuery(rawQuery) {
+        // Supports: "exact phrase", -exclude, OR / |, space-separated AND
+        const trimmed = (rawQuery || '').trim();
+        if (!trimmed) return { groups: [], excludes: [], highlightTerms: [] };
+
+        const tokens = [];
+        const regex = /(-?"[^"]+"|\S+)/g;
+        let m;
+        while ((m = regex.exec(trimmed)) !== null) {
+          tokens.push(m[1]);
+        }
+
+        const excludes = [];
+        const groups = [[]]; // Array of AND-clauses combined with OR
+        const highlightTerms = [];
+
+        for (let i = 0; i < tokens.length; i++) {
+          const tok = tokens[i];
+          if (tok === 'OR' || tok === '|') {
+            if (groups[groups.length - 1].length > 0) {
+              groups.push([]);
+            }
+            continue;
+          }
+          if (tok.startsWith('-') && tok.length > 1) {
+            const cleaned = tok.slice(1).replace(/^"|"$/g, '');
+            if (cleaned) excludes.push(normalizeText(cleaned));
+            continue;
+          }
+          const isPhrase = tok.startsWith('"') && tok.endsWith('"') && tok.length > 2;
+          const rawTerm = isPhrase ? tok.slice(1, -1) : tok;
+          const normTerm = normalizeText(rawTerm);
+          if (!normTerm) continue;
+
+          groups[groups.length - 1].push({
+            raw: rawTerm,
+            norm: normTerm,
+            isPhrase,
+            subTokens: tokenize(rawTerm, true)
+          });
+          highlightTerms.push(rawTerm);
+        }
+
+        return {
+          groups: groups.filter(g => g.length > 0),
+          excludes,
+          highlightTerms
+        };
+      }
+
+      idf(df) {
+        const N = this.docs.length;
+        return Math.log(1 + (N - df + 0.5) / (df + 0.5));
+      }
+
+      search(rawQuery) {
+        const t0 = performance.now();
+        const parsed = this.parseQuery(rawQuery);
+        if (parsed.groups.length === 0 && parsed.excludes.length === 0) {
+          return {
+            results: this.docs.map((d, idx) => ({ doc: d, score: 0, idx })),
+            parsed,
+            tokenStats: [],
+            elapsedMs: Math.max(0.1, performance.now() - t0)
+          };
+        }
+
+        const scores = new Map(); // docIdx -> best score across OR groups
+        const tokenStatsMap = new Map();
+
+        if (parsed.groups.length === 0) {
+          // Only exclusions
+          for (let i = 0; i < this.docs.length; i++) scores.set(i, 1);
+        } else {
+          for (let g = 0; g < parsed.groups.length; g++) {
+            const andTerms = parsed.groups[g];
+            let candidateSet = null;
+            const groupScores = new Map();
+
+            for (let t = 0; t < andTerms.length; t++) {
+              const term = andTerms[t];
+              const termMatches = new Map(); // docIdx -> score for this term
+
+              if (term.subTokens.length === 0) continue;
+
+              for (let s = 0; s < term.subTokens.length; s++) {
+                const sub = term.subTokens[s];
+                const postings = this.invertedIndex.get(sub);
+                const df = postings ? (postings.length >> 1) : 0;
+                const idfVal = this.idf(df);
+                if (!tokenStatsMap.has(sub)) {
+                  tokenStatsMap.set(sub, { token: sub, df, idf: idfVal });
+                }
+                if (!postings) continue;
+
+                for (let p = 0; p < postings.length; p += 2) {
+                  const docIdx = postings[p];
+                  const tf = postings[p + 1];
+                  const dl = this.docLengths[docIdx];
+                  const bm25 = idfVal * ((tf * (BM25_K1 + 1)) / (tf + BM25_K1 * (1 - BM25_B + BM25_B * (dl / this.avgDocLength))));
+                  termMatches.set(docIdx, (termMatches.get(docIdx) || 0) + bm25);
+                }
+              }
+
+              // Exact substring verification for phrases and contiguous bonus for normal terms
+              const verifiedMatches = new Map();
+              for (const [docIdx, baseScore] of termMatches.entries()) {
+                const hay = this.docs[docIdx]._searchNorm;
+                const hasExact = hay.includes(term.norm);
+                if (term.isPhrase && !hasExact) continue;
+                // Require exact substring if term length >= 2 and subTokens > 1 to reduce 2-gram noise, or give strong bonus
+                if (!hasExact && term.norm.length <= 3) continue;
+                verifiedMatches.set(docIdx, hasExact ? baseScore * 1.8 : baseScore * 0.55);
+              }
+
+              if (candidateSet === null) {
+                candidateSet = new Set(verifiedMatches.keys());
+                for (const [docIdx, sc] of verifiedMatches.entries()) {
+                  groupScores.set(docIdx, sc);
+                }
+              } else {
+                const nextSet = new Set();
+                for (const docIdx of candidateSet) {
+                  if (verifiedMatches.has(docIdx)) {
+                    nextSet.add(docIdx);
+                    groupScores.set(docIdx, (groupScores.get(docIdx) || 0) + verifiedMatches.get(docIdx));
+                  }
+                }
+                candidateSet = nextSet;
+              }
+              if (candidateSet.size === 0) break;
+            }
+
+            if (candidateSet) {
+              for (const docIdx of candidateSet) {
+                const sc = groupScores.get(docIdx) || 0;
+                scores.set(docIdx, Math.max(scores.get(docIdx) || 0, sc));
+              }
+            }
+          }
+        }
+
+        // Apply NOT exclusions
+        const results = [];
+        for (const [docIdx, score] of scores.entries()) {
+          const doc = this.docs[docIdx];
+          let excluded = false;
+          for (let e = 0; e < parsed.excludes.length; e++) {
+            if (doc._searchNorm.includes(parsed.excludes[e])) {
+              excluded = true;
+              break;
+            }
+          }
+          if (!excluded) {
+            results.push({ doc, score, idx: docIdx });
+          }
+        }
+
+        return {
+          results,
+          parsed,
+          tokenStats: Array.from(tokenStatsMap.values()).sort((a, b) => b.idf - a.idf),
+          elapsedMs: Math.max(0.1, performance.now() - t0)
+        };
+      }
+
+      findRelated(targetDoc, limit = 5) {
+        // Compute More Like This using high-IDF tokens from targetDoc's program + content
+        const toks = tokenize(targetDoc.program + ' ' + targetDoc.content.slice(0, 180), false);
+        const unique = Array.from(new Set(toks))
+          .map(t => ({ t, df: ((this.invertedIndex.get(t) || []).length >> 1) }))
+          .filter(x => x.df >= 2 && x.df < this.docs.length * 0.25)
+          .sort((a, b) => a.df - b.df)
+          .slice(0, 18);
+
+        const simScores = new Map();
+        for (let i = 0; i < unique.length; i++) {
+          const { t, df } = unique[i];
+          const idfVal = this.idf(df);
+          const postings = this.invertedIndex.get(t) || [];
+          for (let p = 0; p < postings.length; p += 2) {
+            const docIdx = postings[p];
+            if (this.docs[docIdx].id === targetDoc.id) continue;
+            simScores.set(docIdx, (simScores.get(docIdx) || 0) + idfVal);
+          }
+        }
+
+        return Array.from(simScores.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, limit)
+          .map(([docIdx, score]) => ({ doc: this.docs[docIdx], score }));
+      }
+    }
+
+    // =========================================================================
+    // 2. Data Normalization & Station / Platform Classification
+    // =========================================================================
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function extractNicoId(url) {
+      if (!url) return null;
+      const m = url.match(/nicovideo\.jp\/watch\/((?:sm|nm|so)\d+)/);
+      return m ? m[1] : null;
+    }
+
+    function extractArchiveId(url) {
+      if (!url) return null;
+      const m = url.match(/archive\.org\/details\/([^/?#]+)/);
+      return m ? m[1] : null;
+    }
+
+    function extractDailymotionId(url) {
+      if (!url) return null;
+      const m = url.match(/dailymotion\.com\/video\/([a-zA-Z0-9]+)/);
+      return m ? m[1] : null;
+    }
+
+    function classifyPlatform(url, site) {
+      const u = (url || '').toLowerCase();
+      const s = (site || '');
+      if (u.includes('youtube.com') || u.includes('youtu.be') || s.startsWith('YouTube')) return 'YouTube';
+      if (u.includes('web.archive.org') || s.includes('Wayback')) return 'Wayback Machine';
+      if (u.includes('archive.org') || s.includes('Internet Archive')) return 'Internet Archive';
+      if (u.includes('fc2.com') || s.includes('FC2')) return 'FC2動画';
+      if (u.includes('nicovideo.jp') || s.includes('ニコニコ')) return 'ニコニコ動画';
+      return 'その他';
+    }
+
+    function classifyStation(program) {
+      const p = program || '';
+      if (/NHK|おはよう日本|ニュース7|ニュースウオッチ9/.test(p)) return 'NHK';
+      if (/日本テレビ|日テレ|NNN|ニュースプラス1|Newsリアルタイム|TeNY|読売テレビ|中京テレビ|NIB|STV/.test(p)) return '日本テレビ系';
+      if (/TBS|JNN|NEWS23|ニュースの森|イブニング|MBC|MBS|CBC|RKB|HBC/.test(p)) return 'TBS系';
+      if (/フジテレビ|FNN|スーパーニュース|報道2001|産経テレニュース|NST|カンテレ|関西テレビ|OHK|東海テレビ/.test(p)) return 'フジテレビ系';
+      if (/テレビ朝日|テレ朝|ANN|報道ステーション|ニュースステーション|サンデープロジェクト|朝まで生テレビ|ABC|メ〜テレ/.test(p)) return 'テレビ朝日系';
+      if (/テレビ東京|テレ東|TXN|ワールドビジネスサテライト|WBS|ガイアの夜明け/.test(p)) return 'テレビ東京系';
+      if (/TOKYO MX|東京MX/.test(p)) return 'TOKYO MX';
+      return '地方局・その他';
+    }
+
+    function parseRecord(raw, idx) {
+      const rawUrl = (raw[0] || '').trim();
+      const hlMatch = rawUrl.match(/HYPERLINK\s*\(\s*"([^"]+)"/i);
+      const url = hlMatch ? hlMatch[1].trim() : rawUrl;
+      const program = (raw[1] || '番組名未特定').trim();
+      const date = (raw[2] || '').trim();
+      const site = (raw[3] || '').trim();
+      const discovered = (raw[4] || '').trim();
+      const content = (raw[5] || '').trim();
+      const reason = (raw[6] || '').trim();
+
+      const ym = date.match(/(19\d\d|20\d\d)/);
+      const year = ym ? ym[1] : '不明';
+      // Sortable date key YYYY-MM-DD
+      const dm = date.match(/(19\d\d|20\d\d)[^\d]?(\d{1,2})?[^\d]?(\d{1,2})?/);
+      const sortDate = dm
+        ? `${dm[1]}-${String(dm[2] || '01').padStart(2, '0')}-${String(dm[3] || '01').padStart(2, '0')}`
+        : '0000-00-00';
+
+      const rawCap = (raw[7] || '').trim();
+      const capFormulaMatch = rawCap.match(/IMAGE\s*\(\s*"([^"]+)"/i);
+      const captureUrl = capFormulaMatch ? capFormulaMatch[1].trim() : rawCap;
+      const ytId = extractYouTubeId(url);
+      const nicoId = extractNicoId(url);
+      const archiveId = extractArchiveId(url);
+      const dmId = extractDailymotionId(url);
+      const platform = classifyPlatform(url, site);
+      const station = classifyStation(program);
+
+      const thumbCandidates = [];
+      if (captureUrl && captureUrl.startsWith('http')) {
+        const gdriveMatch = captureUrl.match(/(?:lh3\.googleusercontent\.com\/d\/|drive\.google\.com\/(?:file\/d\/|thumbnail\?id=|uc\?[^#]*id=))([a-zA-Z0-9_-]{15,})/);
+        if (gdriveMatch) {
+          const gid = gdriveMatch[1];
+          const lh3 = `https://lh3.googleusercontent.com/d/${gid}=w640`;
+          const driveUc = `https://drive.google.com/uc?export=view&id=${gid}`;
+          // Proxy first to avoid cross-origin/cookie 403s on Google Drive images, then direct fallbacks
+          thumbCandidates.push(`https://wsrv.nl/?url=${encodeURIComponent(lh3)}&w=640&output=webp`);
+          thumbCandidates.push(`https://wsrv.nl/?url=${encodeURIComponent(driveUc)}&w=640&output=webp`);
+          thumbCandidates.push(lh3);
+          thumbCandidates.push(`https://drive.google.com/thumbnail?id=${gid}&sz=w640`);
+        } else {
+          // Non-Drive H-column images (Niconico, Bilibili, NHK, KBS, etc.): proxy first to bypass hotlink/referer blocks, then direct
+          if (!captureUrl.includes('i.ytimg.com')) {
+            thumbCandidates.push(`https://wsrv.nl/?url=${encodeURIComponent(captureUrl)}&w=640&output=webp`);
+          }
+          thumbCandidates.push(captureUrl);
+        }
+      }
+      if (ytId) {
+        const ytThumb = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+        if (!thumbCandidates.includes(ytThumb)) thumbCandidates.push(ytThumb);
+      } else if (archiveId) {
+        thumbCandidates.push(`https://archive.org/services/img/${encodeURIComponent(archiveId)}`);
+      } else if (dmId) {
+        thumbCandidates.push(`https://www.dailymotion.com/thumbnail/video/${encodeURIComponent(dmId)}`);
+      }
+      const thumbUrl = thumbCandidates[0] || null;
+      const thumbFallbacks = thumbCandidates.slice(1);
+
+      return {
+        id: `doc_${idx}_${url.slice(-10)}`,
+        url,
+        program,
+        date,
+        year,
+        sortDate,
+        site,
+        platform,
+        station,
+        discovered,
+        content,
+        reason,
+        captureUrl,
+        ytId,
+        nicoId,
+        archiveId,
+        dmId,
+        thumbUrl,
+        thumbFallbacks,
+        playable: Boolean(ytId || nicoId || archiveId || dmId),
+        _searchNorm: normalizeText(`${program} ${date} ${site} ${content} ${reason}`)
+      };
+    }
+
+    // RFC-4180 CSV parser (handles quoted fields with newlines & escaped quotes)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"') {
+            if (text[i + 1] === '"') {
+              field += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += c;
+          }
+        } else {
+          if (c === '"') {
+            inQuotes = true;
+          } else if (c === ',') {
+            row.push(field);
+            field = '';
+          } else if (c === '\n') {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+          } else if (c === '\r') {
+            // ignore CR
+          } else {
+            field += c;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function recordsFromCSV(csvText) {
+      const rows = parseCSV(csvText);
+      if (rows.length < 2) return [];
+      const header = rows[0].map(h => (h || '').trim());
+      const iUrl = header.findIndex(h => /URL/i.test(h));
+      const iReason = header.findIndex(h => h.includes('根拠'));
+      const iContent = header.findIndex(h => h.includes('内容'));
+      const iProgram = header.findIndex(h => h.includes('番組'));
+      const iDate = header.findIndex(h => h.includes('放送日'));
+      const iSite = header.findIndex(h => h.includes('サイト'));
+      const iDisc = header.findIndex(h => h.includes('発掘日時'));
+      const iCap = header.findIndex(h => h.includes('キャプチャ') || h.includes('画像'));
+
+      const urlCol = iUrl >= 0 ? iUrl : 0;
+      const reasonCol = iReason >= 0 ? iReason : 1;
+      const contentCol = iContent >= 0 ? iContent : 2;
+      const progCol = iProgram >= 0 ? iProgram : 3;
+      const dateCol = iDate >= 0 ? iDate : 4;
+      const siteCol = iSite >= 0 ? iSite : 5;
+      const discCol = iDisc >= 0 ? iDisc : 6;
+
+      const seen = new Set();
+      const docs = [];
+      for (let r = 1; r < rows.length; r++) {
+        const line = rows[r];
+        const url = (line[urlCol] || '').trim();
+        if (!url || !url.startsWith('http') || seen.has(url)) continue;
+        seen.add(url);
+        docs.push(parseRecord([
+          url,
+          line[progCol] || '',
+          line[dateCol] || '',
+          line[siteCol] || '',
+          line[discCol] || '',
+          line[contentCol] || '',
+          line[reasonCol] || '',
+          (iCap >= 0 ? line[iCap] : line[7]) || ''
+        ], docs.length));
+      }
+      return docs;
+    }
+
+    // =========================================================================
+    // 3. Application State
+    // =========================================================================
+    const engine = new NewsSearchEngine();
+    const PAGE_SIZE = 24;
+    const YEARS = ['2000','2001','2002','2003','2004','2005','2006','2007','2008','2009'];
+
+    const state = {
+      query: '',
+      year: 'ALL',
+      platform: 'ALL',
+      station: 'ALL',
+      playableOnly: false,
+      watchlistOnly: false,
+      sort: 'relevance',
+      pageLimit: PAGE_SIZE,
+      watchlist: new Set(),
+      activeModalDoc: null,
+      sourceMode: 'snapshot', // 'snapshot' | 'live' | 'csv'
+      lastSyncAt: null,
+      pollTimerId: null,
+      inspectorOpen: false
+    };
+
+    function loadWatchlist() {
+      try {
+        const saved = localStorage.getItem('newstube_watchlist_v1');
+        if (saved) {
+          const arr = JSON.parse(saved);
+          if (Array.isArray(arr)) state.watchlist = new Set(arr);
+        }
+      } catch (_) {}
+    }
+
+    function saveWatchlist() {
+      try {
+        localStorage.setItem('newstube_watchlist_v1', JSON.stringify(Array.from(state.watchlist)));
+      } catch (_) {}
+      updateWatchlistBadge();
+    }
+
+    // =========================================================================
+    // 4. HTML Escaping, KWIC Snippet Extraction & Highlighting
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function highlightText(text, terms) {
+      const safe = escapeHtml(text);
+      if (!terms || terms.length === 0) return safe;
+      const escapedTerms = terms
+        .filter(t => t && t.length >= 1)
+        .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .sort((a, b) => b.length - a.length);
+      if (escapedTerms.length === 0) return safe;
+      const re = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
+      return safe.replace(re, '<mark class="hl">$1</mark>');
+    }
+
+    function extractKwicSnippet(text, terms, maxLen = 135) {
+      if (!text) return '';
+      if (!terms || terms.length === 0) {
+        return text.length > maxLen ? text.slice(0, maxLen) + '…' : text;
+      }
+      const lower = normalizeText(text);
+      let hitPos = -1;
+      for (let i = 0; i < terms.length; i++) {
+        const pos = lower.indexOf(normalizeText(terms[i]));
+        if (pos >= 0 && (hitPos === -1 || pos < hitPos)) hitPos = pos;
+      }
+      if (hitPos === -1 || hitPos < 35) {
+        return text.length > maxLen ? text.slice(0, maxLen) + '…' : text;
+      }
+      const start = Math.max(0, hitPos - 30);
+      const end = Math.min(text.length, start + maxLen);
+      return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+    }
+
+    // =========================================================================
+    // 5. Rendering Functions
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function updateWatchlistBadge() {
+      const badge = document.getElementById('watchlistCountBadge');
+      badge.textContent = String(state.watchlist.size);
+      const btn = document.getElementById('watchlistToggleBtn');
+      if (state.watchlistOnly) {
+        btn.classList.add('bg-rose-600/30', 'border-rose-500/60', 'text-rose-200');
+      } else {
+        btn.classList.remove('bg-rose-600/30', 'border-rose-500/60', 'text-rose-200');
+      }
+    }
+
+    function populateStationOptions() {
+      const sel = document.getElementById('stationSelect');
+      const current = state.station;
+      const counts = new Map();
+      for (let i = 0; i < engine.docs.length; i++) {
+        const st = engine.docs[i].station;
+        counts.set(st, (counts.get(st) || 0) + 1);
+      }
+      const order = ['NHK', '日本テレビ系', 'TBS系', 'フジテレビ系', 'テレビ朝日系', 'テレビ東京系', 'TOKYO MX', '地方局・その他'];
+      sel.innerHTML = `<option value="ALL">すべての放送局・系列 (${engine.docs.length})</option>`;
+      for (const st of order) {
+        const c = counts.get(st) || 0;
+        if (c > 0) {
+          const opt = document.createElement('option');
+          opt.value = st;
+          opt.textContent = `${st} (${c})`;
+          sel.appendChild(opt);
+        }
+      }
+      sel.value = current;
+    }
+
+    function renderAll() {
+      // 1. Run BM25 Search
+      const searchRes = engine.search(state.query);
+      let pool = searchRes.results;
+
+      // Apply watchlist filter first if active
+      if (state.watchlistOnly) {
+        pool = pool.filter(r => state.watchlist.has(r.doc.url));
+      }
+      // Apply station & playable filters before computing timeline & platform facets
+      const basePool = pool.filter(r => {
+        if (state.station !== 'ALL' && r.doc.station !== state.station) return false;
+        if (state.playableOnly && !r.doc.playable) return false;
+        return true;
+      });
+
+      // 2. Compute Dynamic Year Facets (respecting platform)
+      const yearCounts = {};
+      YEARS.forEach(y => yearCounts[y] = 0);
+      const yearFacetPool = basePool.filter(r => state.platform === 'ALL' || r.doc.platform === state.platform);
+      for (let i = 0; i < yearFacetPool.length; i++) {
+        const y = yearFacetPool[i].doc.year;
+        if (yearCounts[y] !== undefined) yearCounts[y]++;
+      }
+      renderTimeline(yearCounts);
+
+      // 3. Compute Dynamic Platform Facets (respecting year)
+      const platCounts = new Map();
+      const platFacetPool = basePool.filter(r => state.year === 'ALL' || r.doc.year === state.year);
+      for (let i = 0; i < platFacetPool.length; i++) {
+        const p = platFacetPool[i].doc.platform;
+        platCounts.set(p, (platCounts.get(p) || 0) + 1);
+      }
+      renderPlatformFacets(platCounts, platFacetPool.length);
+
+      // 4. Final Filtered List
+      let finalList = basePool.filter(r => {
+        if (state.year !== 'ALL' && r.doc.year !== state.year) return false;
+        if (state.platform !== 'ALL' && r.doc.platform !== state.platform) return false;
+        return true;
+      });
+
+      // 5. Sort
+      if (state.sort === 'relevance') {
+        if (state.query.trim()) {
+          finalList.sort((a, b) => b.score - a.score || b.doc.sortDate.localeCompare(a.doc.sortDate));
+        } else {
+          // Default browsing: playable YouTube first, then chronological mix
+          finalList.sort((a, b) => (b.doc.playable ? 1 : 0) - (a.doc.playable ? 1 : 0) || a.doc.sortDate.localeCompare(b.doc.sortDate));
+        }
+      } else if (state.sort === 'date_asc') {
+        finalList.sort((a, b) => a.doc.sortDate.localeCompare(b.doc.sortDate));
+      } else if (state.sort === 'date_desc') {
+        finalList.sort((a, b) => b.doc.sortDate.localeCompare(a.doc.sortDate));
+      } else if (state.sort === 'discovered_desc') {
+        finalList.sort((a, b) => b.doc.discovered.localeCompare(a.doc.discovered));
+      }
+
+      // 6. Update Metrics & Inspector
+      document.getElementById('engineStatsStrip').textContent =
+        `索引: ${engine.docs.length.toLocaleString()}件 / ${engine.vocabSize.toLocaleString()}語 (${engine.buildTimeMs.toFixed(1)}ms) ・ 検索: ${searchRes.elapsedMs.toFixed(1)}ms`;
+
+      renderInspector(searchRes, finalList.length);
+
+      const summaryEl = document.getElementById('resultSummaryText');
+      const qLabel = state.query.trim() ? `「${state.query.trim()}」の検索結果: ` : '';
+      summaryEl.textContent = `${qLabel}${finalList.length.toLocaleString()} 件のニュース映像`;
+
+      const hasAnyFilter = Boolean(
+        state.query.trim() || state.year !== 'ALL' || state.platform !== 'ALL' ||
+        state.station !== 'ALL' || state.playableOnly || state.watchlistOnly
+      );
+      document.getElementById('resetAllFiltersBtn').classList.toggle('hidden', !hasAnyFilter);
+
+      // 7. Render Grid
+      renderVideoGrid(finalList, searchRes.parsed.highlightTerms);
+    }
+
+    function renderTimeline(yearCounts) {
+      const container = document.getElementById('timelineBars');
+      const maxCount = Math.max(1, ...Object.values(yearCounts));
+      let html = '';
+      for (const y of YEARS) {
+        const cnt = yearCounts[y] || 0;
+        const pct = Math.max(cnt > 0 ? 12 : 4, Math.round((cnt / maxCount) * 100));
+        const active = state.year === y;
+        const barColor = active
+          ? 'bg-gradient-to-t from-rose-600 to-amber-400 shadow-lg shadow-rose-500/30'
+          : (cnt > 0 ? 'bg-slate-700/90 group-hover:bg-rose-500/70' : 'bg-slate-800/50');
+        html += `
+          <button type="button" data-year="${y}" class="year-bar-btn group flex flex-col items-center justify-end h-full gap-1 focus:outline-none">
+            <span class="text-[10px] font-mono ${active ? 'text-amber-300 font-bold' : 'text-slate-400 group-hover:text-slate-200'}">${cnt}</span>
+            <div class="w-full max-w-[44px] flex-1 flex items-end">
+              <div class="w-full rounded-t-md transition-all duration-200 ${barColor}" style="height: ${pct}%"></div>
+            </div>
+            <span class="text-[10px] sm:text-xs font-mono ${active ? 'text-white font-bold' : 'text-slate-400 group-hover:text-white'}">${y}</span>
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+
+      const label = document.getElementById('activeYearLabel');
+      const resetBtn = document.getElementById('resetYearBtn');
+      if (state.year !== 'ALL') {
+        label.textContent = `${state.year}年のみ表示中`;
+        label.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+      } else {
+        label.classList.add('hidden');
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    function renderPlatformFacets(platCounts, totalCount) {
+      const container = document.getElementById('platformFacets');
+      const platforms = ['ALL', 'YouTube', 'Wayback Machine', 'Internet Archive', 'FC2動画', 'ニコニコ動画', 'その他'];
+      let html = '';
+      for (const p of platforms) {
+        const count = p === 'ALL' ? totalCount : (platCounts.get(p) || 0);
+        if (p !== 'ALL' && count === 0 && state.platform !== p) continue;
+        const active = state.platform === p;
+        const cls = active
+          ? 'bg-rose-600 text-white border-rose-500 shadow-sm'
+          : 'bg-slate-900/90 hover:bg-slate-800 text-slate-300 border-slate-700/80';
+        html += `
+          <button type="button" data-platform="${p}" class="platform-facet-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border transition ${cls}">
+            <span>${p === 'ALL' ? 'すべて' : p}</span>
+            <span class="font-mono text-[10px] opacity-75">${count}</span>
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderInspector(searchRes, hitCount) {
+      const qEl = document.getElementById('inspectorQueryInfo');
+      const idxEl = document.getElementById('inspectorIndexInfo');
+
+      if (!state.query.trim()) {
+        qEl.innerHTML = `<div class="text-slate-400">検索語未入力（ブラウズモード）</div><div>例: <span class="text-amber-300">小泉 郵政</span> / <span class="text-amber-300">地震 OR 台風</span> / <span class="text-amber-300">新潟 -天気</span></div>`;
+      } else {
+        const groupStr = searchRes.parsed.groups
+          .map(g => '(' + g.map(t => (t.isPhrase ? `"${escapeHtml(t.norm)}"` : escapeHtml(t.norm))).join(' AND ') + ')')
+          .join(' OR ');
+        const excStr = searchRes.parsed.excludes.length > 0
+          ? ` / 除外: ${searchRes.parsed.excludes.map(e => '-' + escapeHtml(e)).join(', ')}`
+          : '';
+        qEl.innerHTML = `
+          <div>正規化構文: <span class="text-amber-300">${groupStr || 'なし'}</span><span class="text-rose-300">${excStr}</span></div>
+          <div>ヒット件数: <span class="text-emerald-300">${hitCount}件</span> (${searchRes.elapsedMs.toFixed(2)}ms)</div>
+        `;
+      }
+
+      const topTokens = searchRes.tokenStats.slice(0, 6)
+        .map(t => `<span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-amber-200 mr-1 mb-1">${escapeHtml(t.token)} <span class="text-slate-400">df:${t.df} idf:${t.idf.toFixed(2)}</span></span>`)
+        .join('');
+
+      idxEl.innerHTML = `
+        <div>文書数 N = <span class="text-white">${engine.docs.length}</span> / 転置索引語彙 = <span class="text-white">${engine.vocabSize.toLocaleString()}</span> / 平均長 = <span class="text-white">${engine.avgDocLength.toFixed(1)}</span></div>
+        <div class="pt-1">${topTokens || '<span class="text-slate-500">検索時にトークン別IDF重みを表示します</span>'}</div>
+      `;
+    }
+
+    window.handleThumbError = function(img) {
+      const list = (img.getAttribute('data-fallbacks') || '').split(';;').filter(Boolean);
+      const idx = Number(img.getAttribute('data-fb-idx') || '0');
+      if (idx < list.length) {
+        img.setAttribute('data-fb-idx', String(idx + 1));
+        img.src = list[idx];
+      } else {
+        img.style.display = 'none';
+      }
+    };
+
+    function buildThumbnailHtml(doc) {
+      const fallbackCard = `
+        <div class="w-full h-full bg-gradient-to-br from-slate-900 via-[#151c2e] to-rose-950/70 scanlines p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[10px] font-mono text-slate-300/80">
+            <span class="px-1.5 py-0.5 rounded bg-black/40 border border-white/10">BROADCAST</span>
+            <span>${escapeHtml(doc.station)}</span>
+          </div>
+          <div class="my-auto text-center px-2">
+            <div class="text-lg font-mono font-bold tracking-wider text-amber-300/95">${escapeHtml(doc.date || doc.year)}</div>
+            <div class="text-[11px] text-slate-200/90 line-clamp-2 mt-1">${escapeHtml(doc.program)}</div>
+          </div>
+          <div class="h-1"></div>
+        </div>
+      `;
+      if (doc.thumbUrl) {
+        return `
+          ${fallbackCard}
+          <img
+            src="${escapeHtml(doc.thumbUrl)}"
+            data-fallbacks="${escapeHtml((doc.thumbFallbacks || []).join(';;'))}"
+            data-fb-idx="0"
+            alt="${escapeHtml(doc.program)}"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            onerror="window.handleThumbError(this)"
+            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-300"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none"></div>
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition pointer-events-none">
+            <div class="w-12 h-12 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-xl">
+              <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            </div>
+          </div>
+        `;
+      }
+      // Styled archive VHS / broadcast card thumbnail for Wayback, Archive, FC2, Nico
+      const gradMap = {
+        'Wayback Machine': 'from-indigo-950 via-slate-900 to-cyan-950',
+        'Internet Archive': 'from-slate-900 via-zinc-900 to-amber-950',
+        'FC2動画': 'from-rose-950 via-slate-900 to-purple-950',
+        'ニコニコ動画': 'from-slate-900 via-neutral-900 to-emerald-950',
+        'その他': 'from-slate-900 via-slate-800 to-slate-950'
+      };
+      const grad = gradMap[doc.platform] || gradMap['その他'];
+      return `
+        <div class="w-full h-full bg-gradient-to-br ${grad} scanlines p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[10px] font-mono text-slate-300/80">
+            <span class="px-1.5 py-0.5 rounded bg-black/40 border border-white/10">ARCHIVE TAPE</span>
+            <span>${escapeHtml(doc.station)}</span>
+          </div>
+          <div class="my-auto text-center px-2">
+            <div class="text-lg font-mono font-bold tracking-wider text-amber-300/95">${escapeHtml(doc.date || doc.year)}</div>
+            <div class="text-[11px] text-slate-200/90 line-clamp-2 mt-1">${escapeHtml(doc.program)}</div>
+          </div>
+          <div class="h-1"></div>
+        </div>
+      `;
+    }
+
+    function renderVideoGrid(list, highlightTerms) {
+      const grid = document.getElementById('videoGrid');
+      const empty = document.getElementById('emptyState');
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        loadMoreWrap.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const visible = list.slice(0, state.pageLimit);
+      let html = '';
+
+      for (let i = 0; i < visible.length; i++) {
+        const { doc, score } = visible[i];
+        const saved = state.watchlist.has(doc.url);
+        const snippet = extractKwicSnippet(doc.content, highlightTerms, 118);
+        const platBadgeColor = doc.platform === 'YouTube'
+          ? 'bg-red-600/90 text-white'
+          : (doc.platform === 'ニコニコ動画' ? 'bg-emerald-600/90 text-white' : 'bg-slate-900/90 text-slate-200 border border-slate-600/70');
+
+        html += `
+          <article data-doc-id="${escapeHtml(doc.id)}" class="video-card group rounded-2xl bg-[#121826] border border-slate-800/90 hover:border-rose-500/50 overflow-hidden flex flex-col cursor-pointer transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/40">
+            <div class="relative aspect-video bg-slate-950 overflow-hidden">
+              ${buildThumbnailHtml(doc)}
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/75 text-amber-300 border border-amber-400/30 backdrop-blur-sm">
+                ${escapeHtml(doc.date || doc.year)}
+              </span>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded text-[10px] font-semibold ${platBadgeColor}">
+                ${escapeHtml(doc.platform)}
+              </span>
+              ${score > 0 ? `<span class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/25 text-amber-200 border border-amber-400/40 backdrop-blur-sm">BM25 ${score.toFixed(1)}</span>` : ''}
+            </div>
+
+            <div class="p-3.5 flex-1 flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-bold text-slate-100 group-hover:text-rose-300 transition line-clamp-2 leading-snug">
+                  ${highlightText(doc.program, highlightTerms)}
+                </h3>
+                <button type="button" data-save-url="${escapeHtml(doc.url)}" class="card-save-btn shrink-0 p-1 rounded-lg hover:bg-slate-800 transition ${saved ? 'text-rose-400' : 'text-slate-500 hover:text-slate-200'}" title="${saved ? '保存済み' : 'お気に入りに保存'}">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </button>
+              </div>
+
+              <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed">
+                ${highlightText(snippet, highlightTerms)}
+              </p>
+
+              <div class="mt-auto pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+                <span class="truncate max-w-[60%]">${escapeHtml(doc.station)}</span>
+                <span class="font-mono shrink-0">${doc.playable ? '▶ 再生可' : '↗ 外部視聴'}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      grid.innerHTML = html;
+
+      if (list.length > state.pageLimit) {
+        loadMoreWrap.classList.remove('hidden');
+        loadMoreBtn.textContent = `さらに表示する（残り ${(list.length - state.pageLimit).toLocaleString()} 件）`;
+      } else {
+        loadMoreWrap.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 6. Theater Player Modal & Related Videos
+    // =========================================================================
+    function openPlayerModal(doc) {
+      state.activeModalDoc = doc;
+      const modal = document.getElementById('playerModal');
+      document.getElementById('modalDateBadge').textContent = doc.date || doc.year;
+      document.getElementById('modalProgramTitle').textContent = doc.program;
+      document.getElementById('modalPlatformBadge').textContent = doc.platform;
+      document.getElementById('modalSiteDetail').textContent = doc.site;
+      document.getElementById('modalDiscoveredAt').textContent = doc.discovered ? `発掘: ${doc.discovered}` : '';
+      document.getElementById('modalExternalLink').href = doc.url;
+
+      const terms = engine.parseQuery(state.query).highlightTerms;
+      document.getElementById('modalContentBody').innerHTML = highlightText(doc.content || '記載なし', terms);
+      document.getElementById('modalReasonBody').innerHTML = highlightText(doc.reason || '※高速起動用の全件スナップショット表示中です。「ライブ同期」またはCSV読み込みを実行するとAI判定根拠と動画内容の全文が表示されます。', terms);
+
+      // Update save button
+      updateModalSaveBtn();
+
+      // Embed player
+      const playerBox = document.getElementById('modalPlayerContainer');
+      if (doc.ytId) {
+        playerBox.innerHTML = `
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/${doc.ytId}?rel=0"
+            title="${escapeHtml(doc.program)}"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        `;
+      } else if (doc.nicoId) {
+        playerBox.innerHTML = `
+          <iframe
+            class="w-full h-full"
+            src="https://embed.nicovideo.jp/watch/${doc.nicoId}"
+            title="${escapeHtml(doc.program)}"
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+        `;
+      } else if (doc.archiveId) {
+        playerBox.innerHTML = `
+          <iframe
+            class="w-full h-full"
+            src="https://archive.org/embed/${encodeURIComponent(doc.archiveId)}"
+            title="${escapeHtml(doc.program)}"
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+        `;
+      } else if (doc.dmId) {
+        playerBox.innerHTML = `
+          <iframe
+            class="w-full h-full"
+            src="https://www.dailymotion.com/embed/video/${encodeURIComponent(doc.dmId)}"
+            title="${escapeHtml(doc.program)}"
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+        `;
+      } else {
+        playerBox.innerHTML = `
+          <div class="relative w-full h-full bg-gradient-to-br from-slate-900 via-[#121826] to-slate-950 scanlines flex flex-col items-center justify-center p-6 text-center space-y-3 overflow-hidden">
+            ${doc.thumbUrl ? `<img src="${escapeHtml(doc.thumbUrl)}" data-fallbacks="${escapeHtml((doc.thumbFallbacks || []).join(';;'))}" data-fb-idx="0" referrerpolicy="no-referrer" onerror="window.handleThumbError(this)" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40" />` : ''}
+            <div class="relative z-10 flex flex-col items-center space-y-3 bg-black/55 backdrop-blur-sm px-6 py-5 rounded-2xl border border-white/10">
+              <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30">${escapeHtml(doc.platform)} アーカイブ</span>
+              <div class="text-base sm:text-lg font-bold text-white max-w-md">${escapeHtml(doc.program)}</div>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-lg transition">
+                  元サイトで映像を再生する
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+                ${doc.captureUrl ? `<a href="${escapeHtml(doc.captureUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-600 transition">H列キャプチャ画像を開く</a>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Render BM25 Related Videos
+      const related = engine.findRelated(doc, 5);
+      const relBox = document.getElementById('modalRelatedList');
+      if (related.length === 0) {
+        relBox.innerHTML = `<div class="text-xs text-slate-500">関連映像が見つかりませんでした。</div>`;
+      } else {
+        relBox.innerHTML = related.map(({ doc: rDoc, score }) => `
+          <button type="button" data-related-id="${escapeHtml(rDoc.id)}" class="related-item-btn w-full text-left p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-rose-500/40 transition flex gap-2.5 items-start">
+            <div class="w-20 h-12 rounded-lg overflow-hidden bg-slate-950 shrink-0 relative">
+              <div class="w-full h-full flex items-center justify-center text-[10px] font-mono text-amber-300 bg-slate-800">${escapeHtml(rDoc.year)}</div>
+              ${rDoc.thumbUrl ? `<img src="${escapeHtml(rDoc.thumbUrl)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover" />` : ''}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-mono text-rose-300">${escapeHtml(rDoc.date || rDoc.year)} · ${escapeHtml(rDoc.platform)}</div>
+              <div class="text-xs font-semibold text-slate-100 line-clamp-2 leading-snug mt-0.5">${escapeHtml(rDoc.program)}</div>
+              <div class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">${escapeHtml(rDoc.content.slice(0, 60))}</div>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalSaveBtn() {
+      if (!state.activeModalDoc) return;
+      const btn = document.getElementById('modalWatchlistBtn');
+      const saved = state.watchlist.has(state.activeModalDoc.url);
+      btn.textContent = saved ? '★ 保存済み' : '☆ お気に入り';
+      btn.classList.toggle('text-rose-300', saved);
+      btn.classList.toggle('border-rose-500/50', saved);
+    }
+
+    function closePlayerModal() {
+      document.getElementById('playerModal').classList.add('hidden');
+      document.getElementById('modalPlayerContainer').innerHTML = '';
+      document.body.style.overflow = '';
+      state.activeModalDoc = null;
+    }
+
+    // =========================================================================
+    // 7. Live Google Sheets Sync & CSV Drop-in
+    // =========================================================================
+    function extractSheetIdAndGid(input) {
+      const s = (input || '').trim();
+      const idMatch = s.match(/\/d\/([a-zA-Z0-9-_]{20,})/) || s.match(/^([a-zA-Z0-9-_]{20,})$/);
+      const gidMatch = s.match(/[?&#]gid=(\d+)/);
+      return {
+        id: idMatch ? idMatch[1] : null,
+        gid: gidMatch ? gidMatch[1] : '0'
+      };
+    }
+
+    async function syncFromGoogleSheet(silent = false) {
+      const input = document.getElementById('sheetUrlInput').value;
+      const { id, gid } = extractSheetIdAndGid(input);
+      const statusText = document.getElementById('syncStatusText');
+      const lastTimeText = document.getElementById('syncLastTimeText');
+      const btn = document.getElementById('runLiveSyncBtn');
+
+      if (!id) {
+        statusText.textContent = 'スプレッドシートURLまたはIDの形式が正しくありません。';
+        statusText.className = 'text-rose-400 font-medium';
+        return;
+      }
+
+      const csvUrl = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&gid=${gid}`;
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      statusText.textContent = 'スプレッドシートから最新データを取得中...';
+      statusText.className = 'text-amber-300 font-medium';
+
+      try {
+        const res = await fetch(csvUrl, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+        if (csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
+          throw new Error('シートが非公開またはログインが必要な設定です');
+        }
+        const docs = recordsFromCSV(csvText);
+        if (docs.length === 0) throw new Error('有効なデータ行が見つかりませんでした');
+
+        // Preserve known H-column capture image URLs if CSV export omitted =IMAGE() formulas
+        const prevCapByUrl = new Map();
+        for (let i = 0; i < engine.docs.length; i++) {
+          const d = engine.docs[i];
+          if (d.captureUrl) prevCapByUrl.set(d.url, d.captureUrl);
+        }
+        const prevThumbByUrl = new Map();
+        for (let i = 0; i < engine.docs.length; i++) {
+          const d = engine.docs[i];
+          if (d.thumbUrl) prevThumbByUrl.set(d.url, { cap: d.captureUrl, url: d.thumbUrl, fb: d.thumbFallbacks || [] });
+        }
+        for (let i = 0; i < docs.length; i++) {
+          if (!docs[i].captureUrl && prevThumbByUrl.has(docs[i].url)) {
+            const prev = prevThumbByUrl.get(docs[i].url);
+            docs[i].captureUrl = prev.cap;
+            docs[i].thumbUrl = prev.url;
+            docs[i].thumbFallbacks = prev.fb;
+          }
+        }
+        engine.build(docs);
+        state.sourceMode = 'live';
+        state.lastSyncAt = new Date();
+        state.pageLimit = PAGE_SIZE;
+        populateStationOptions();
+        renderAll();
+
+        const timeStr = state.lastSyncAt.toLocaleTimeString('ja-JP');
+        statusText.textContent = `ライブ同期完了（全${docs.length.toLocaleString()}件・重複自動除外・索引${engine.buildTimeMs.toFixed(0)}ms）`;
+        statusText.className = 'text-emerald-300 font-medium';
+        lastTimeText.textContent = `最終ライブ同期: ${timeStr}`;
+        document.getElementById('sourceModeBadge').textContent = `ライブ同期済 (${docs.length.toLocaleString()}件 · ${timeStr})`;
+        document.getElementById('sourceModeBadge').className = 'px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        document.getElementById('syncBtnLabel').textContent = `同期済 (${docs.length.toLocaleString()})`;
+        if (!silent) showToast(`スプレッドシートから全${docs.length.toLocaleString()}件をライブ同期しました！`);
+      } catch (err) {
+        statusText.textContent = `直接取得できませんでした（${err.message}）。下のCSVファイル読み込みをご利用いただくか、シートを「リンクを知っている全員」に公開してください。`;
+        statusText.className = 'text-rose-400 font-medium';
+        if (!silent) showToast('スプレッドシートの直接取得に失敗しました（CSV読み込みをお試しください）');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+      }
+    }
+
+    function setupPolling(minutes) {
+      if (state.pollTimerId) {
+        clearInterval(state.pollTimerId);
+        state.pollTimerId = null;
+      }
+      if (minutes > 0) {
+        state.pollTimerId = setInterval(() => syncFromGoogleSheet(true), minutes * 60 * 1000);
+        showToast(`${minutes}分ごとの自動ライブ同期をONにしました`);
+      }
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('URLをコピーしました');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('URLをコピーしました');
+      } catch (_) {
+        showToast('コピーに失敗しました');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 8. Event Listeners & Initialization
+    // =========================================================================
+    function resetAllFilters() {
+      state.query = '';
+      state.year = 'ALL';
+      state.platform = 'ALL';
+      state.station = 'ALL';
+      state.playableOnly = false;
+      state.watchlistOnly = false;
+      state.pageLimit = PAGE_SIZE;
+
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('stationSelect').value = 'ALL';
+      document.getElementById('playableOnlyCheckbox').checked = false;
+      updateWatchlistBadge();
+      renderAll();
+    }
+
+    async function init() {
+      loadWatchlist();
+      if (R2_DATA_BASE_URL) {
+        try {
+          const loaded = await loadFromR2();
+          if (loaded && loaded.rows.length > 0) {
+            const docs = loaded.rows.map((r, i) => parseRecord(r, i));
+            engine.build(docs);
+            const dt = new Date(loaded.manifest.updatedAt).toLocaleString('ja-JP');
+            document.getElementById('sourceModeBadge').textContent =
+              `R2配信 (${docs.length.toLocaleString()}件 · ${loaded.fromCache ? 'キャッシュ' : '最新取得'} · ${dt})`;
+            document.getElementById('syncStatusText').textContent =
+              `Cloudflare R2 同期済（全${docs.length.toLocaleString()}件 / 更新: ${dt}）`;
+          }
+        } catch (e) {
+          engine.build([]);
+          showToast('R2データの読み込みに失敗しました: ' + e.message);
+        }
+      } else {
+        engine.build([]);
+        document.getElementById('sourceModeBadge').textContent = 'R2_DATA_BASE_URL 未設定（ライブ同期またはCSV読込で開始）';
+      }
+      populateStationOptions();
+      updateWatchlistBadge();
+      renderAll();
+
+      // Search Input (debounced 90ms for silky typing even at 8,000+ rows)
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      let debounceTimer = null;
+      searchInput.addEventListener('input', () => {
+        const val = searchInput.value;
+        clearBtn.classList.toggle('hidden', !val);
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          state.query = val;
+          state.pageLimit = PAGE_SIZE;
+          renderAll();
+        }, 90);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        state.query = '';
+        state.pageLimit = PAGE_SIZE;
+        renderAll();
+        searchInput.focus();
+      });
+
+      // Brand reset
+      document.getElementById('brandResetBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('resetAllFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+      // Quick topic chips
+      document.querySelectorAll('.quick-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-quick-query') || '';
+          searchInput.value = q;
+          clearBtn.classList.remove('hidden');
+          state.query = q;
+          state.pageLimit = PAGE_SIZE;
+          renderAll();
+        });
+      });
+
+      // Inspector toggle
+      const inspPanel = document.getElementById('inspectorPanel');
+      document.getElementById('inspectorToggleBtn').addEventListener('click', () => {
+        state.inspectorOpen = !state.inspectorOpen;
+        inspPanel.classList.toggle('hidden', !state.inspectorOpen);
+      });
+      document.getElementById('closeInspectorBtn').addEventListener('click', () => {
+        state.inspectorOpen = false;
+        inspPanel.classList.add('hidden');
+      });
+
+      // Timeline click delegation
+      document.getElementById('timelineBars').addEventListener('click', (e) => {
+        const btn = e.target.closest('.year-bar-btn');
+        if (!btn) return;
+        const y = btn.getAttribute('data-year');
+        state.year = (state.year === y) ? 'ALL' : y;
+        state.pageLimit = PAGE_SIZE;
+        renderAll();
+      });
+      document.getElementById('resetYearBtn').addEventListener('click', () => {
+        state.year = 'ALL';
+        state.pageLimit = PAGE_SIZE;
+        renderAll();
+      });
+
+      // Platform facet delegation
+      document.getElementById('platformFacets').addEventListener('click', (e) => {
+        const btn = e.target.closest('.platform-facet-btn');
+        if (!btn) return;
+        state.platform = btn.getAttribute('data-platform');
+        state.pageLimit = PAGE_SIZE;
+        renderAll();
+      });
+
+      // Station, playable, sort
+      document.getElementById('stationSelect').addEventListener('change', (e) => {
+        state.station = e.target.value;
+        state.pageLimit = PAGE_SIZE;
+        renderAll();
+      });
+      document.getElementById('playableOnlyCheckbox').addEventListener('change', (e) => {
+        state.playableOnly = e.target.checked;
+        state.pageLimit = PAGE_SIZE;
+        renderAll();
+      });
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderAll();
+      });
+
+      // Load more
+      document.getElementById('loadMoreBtn').addEventListener('click', () => {
+        state.pageLimit += PAGE_SIZE;
+        renderAll();
+      });
+
+      // Watchlist toggle
+      document.getElementById('watchlistToggleBtn').addEventListener('click', () => {
+        state.watchlistOnly = !state.watchlistOnly;
+        state.pageLimit = PAGE_SIZE;
+        updateWatchlistBadge();
+        renderAll();
+      });
+
+      // Random time machine
+      document.getElementById('randomWarpBtn').addEventListener('click', () => {
+        if (engine.docs.length === 0) return;
+        const idx = Math.floor(Math.random() * engine.docs.length);
+        openPlayerModal(engine.docs[idx]);
+      });
+
+      // Grid delegation: open player or save watchlist
+      document.getElementById('videoGrid').addEventListener('click', (e) => {
+        const saveBtn = e.target.closest('.card-save-btn');
+        if (saveBtn) {
+          e.stopPropagation();
+          const url = saveBtn.getAttribute('data-save-url');
+          if (state.watchlist.has(url)) {
+            state.watchlist.delete(url);
+            showToast('お気に入りから削除しました');
+          } else {
+            state.watchlist.add(url);
+            showToast('お気に入りに保存しました');
+          }
+          saveWatchlist();
+          renderAll();
+          return;
+        }
+        const card = e.target.closest('.video-card');
+        if (!card) return;
+        const id = card.getAttribute('data-doc-id');
+        const doc = engine.docs.find(d => d.id === id);
+        if (doc) openPlayerModal(doc);
+      });
+
+      // Player modal controls
+      document.getElementById('closePlayerModalBtn').addEventListener('click', closePlayerModal);
+      document.getElementById('playerModal').addEventListener('click', (e) => {
+        if (e.target.id === 'playerModal') closePlayerModal();
+      });
+      document.getElementById('modalWatchlistBtn').addEventListener('click', () => {
+        if (!state.activeModalDoc) return;
+        const url = state.activeModalDoc.url;
+        if (state.watchlist.has(url)) {
+          state.watchlist.delete(url);
+          showToast('お気に入りから削除しました');
+        } else {
+          state.watchlist.add(url);
+          showToast('お気に入りに保存しました');
+        }
+        saveWatchlist();
+        updateModalSaveBtn();
+        renderAll();
+      });
+      document.getElementById('modalCopyUrlBtn').addEventListener('click', () => {
+        if (state.activeModalDoc) copyTextToClipboard(state.activeModalDoc.url);
+      });
+      document.getElementById('modalRelatedList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.related-item-btn');
+        if (!btn) return;
+        const id = btn.getAttribute('data-related-id');
+        const doc = engine.docs.find(d => d.id === id);
+        if (doc) openPlayerModal(doc);
+      });
+
+      // Sync modal controls
+      const syncModal = document.getElementById('syncModal');
+      document.getElementById('syncModalBtn').addEventListener('click', () => syncModal.classList.remove('hidden'));
+      document.getElementById('closeSyncModalBtn').addEventListener('click', () => syncModal.classList.add('hidden'));
+      syncModal.addEventListener('click', (e) => {
+        if (e.target.id === 'syncModal') syncModal.classList.add('hidden');
+      });
+      document.getElementById('runLiveSyncBtn').addEventListener('click', () => syncFromGoogleSheet(false));
+      document.getElementById('pollIntervalSelect').addEventListener('change', (e) => {
+        setupPolling(Number(e.target.value));
+      });
+
+      // Local CSV upload
+      document.getElementById('csvFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const docs = recordsFromCSV(String(reader.result || ''));
+          if (docs.length === 0) {
+            showToast('CSVから有効なデータを読み込めませんでした');
+            return;
+          }
+          engine.build(docs);
+          state.sourceMode = 'csv';
+          state.pageLimit = PAGE_SIZE;
+          populateStationOptions();
+          renderAll();
+          document.getElementById('syncStatusText').textContent = `CSV読み込み完了（全${docs.length.toLocaleString()}件・索引${engine.buildTimeMs.toFixed(0)}ms）`;
+          document.getElementById('syncStatusText').className = 'text-emerald-300 font-medium';
+          document.getElementById('sourceModeBadge').textContent = `CSV読込 (${docs.length.toLocaleString()}件)`;
+          document.getElementById('syncBtnLabel').textContent = `CSV (${docs.length.toLocaleString()})`;
+          syncModal.classList.add('hidden');
+          showToast(`CSVから全${docs.length.toLocaleString()}件を読み込みました！`);
+        };
+        reader.readAsText(file, 'UTF-8');
+        e.target.value = '';
+      });
+
+      // Escape key closes modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('playerModal').classList.contains('hidden')) closePlayerModal();
+          if (!syncModal.classList.contains('hidden')) syncModal.classList.add('hidden');
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
