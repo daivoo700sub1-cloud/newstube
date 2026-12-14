@@ -728,6 +728,30 @@
       return '地方局・その他';
     }
 
+    function parseDiscoveredTs(val) {
+      const s = String(val || '').trim();
+      if (!s) return 0;
+      // Google Sheets serial number (e.g. 46370.458333)
+      if (/^\d{5}(?:\.\d+)?$/.test(s)) {
+        const num = parseFloat(s);
+        if (!Number.isNaN(num)) return Math.round((num - 25569) * 86400 * 1000);
+      }
+      // YYYY/M/D H:m(:s) or YYYY-M-D H:m(:s) (handles non-zero-padded month/day/hour)
+      const m = s.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})(?:[T\s]+(\d{1,2})(?::(\d{1,2}))?(?::(\d{1,2}))?)?/);
+      if (m) {
+        return Date.UTC(
+          Number(m[1]),
+          Number(m[2]) - 1,
+          Number(m[3]),
+          Number(m[4] || 0),
+          Number(m[5] || 0),
+          Number(m[6] || 0)
+        );
+      }
+      const parsed = Date.parse(s);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
     function parseRecord(raw, idx) {
       const rawUrl = (raw[0] || '').trim();
       const hlMatch = rawUrl.match(/HYPERLINK\s*\(\s*"([^"]+)"/i);
@@ -800,6 +824,7 @@
         platform,
         station,
         discovered,
+        sortDiscovered: parseDiscoveredTs(discovered),
         content,
         reason,
         captureUrl,
@@ -983,14 +1008,14 @@
         if (state.query.trim()) {
           finalList.sort((a, b) => b.score - a.score || b.doc.sortDate.localeCompare(a.doc.sortDate));
         } else {
-          finalList.sort((a, b) => (b.doc.playable ? 1 : 0) - (a.doc.playable ? 1 : 0) || b.doc.discovered.localeCompare(a.doc.discovered));
+          finalList.sort((a, b) => (b.doc.playable ? 1 : 0) - (a.doc.playable ? 1 : 0) || b.doc.sortDiscovered - a.doc.sortDiscovered);
         }
       } else if (state.sort === 'date_asc') {
         finalList.sort((a, b) => a.doc.sortDate.localeCompare(b.doc.sortDate));
       } else if (state.sort === 'date_desc') {
         finalList.sort((a, b) => b.doc.sortDate.localeCompare(a.doc.sortDate));
       } else if (state.sort === 'discovered_desc') {
-        finalList.sort((a, b) => b.doc.discovered.localeCompare(a.doc.discovered) || b.idx - a.idx);
+        finalList.sort((a, b) => b.doc.sortDiscovered - a.doc.sortDiscovered || b.doc.sortDate.localeCompare(a.doc.sortDate));
       }
 
       document.getElementById('engineStatsStrip').textContent =
