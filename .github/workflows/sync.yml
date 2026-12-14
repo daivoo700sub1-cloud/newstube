@@ -2,9 +2,13 @@ name: Sync NewsTube Sheet & Drive Images to Cloudflare R2
 
 on:
   schedule:
-    # 毎時15分に自動実行（AIが毎日800件追加しても1時間ごとに差分ミラー＆JSON更新）
-    - cron: "15 * * * *"
+    # 毎時7分に自動実行（混雑しやすい00/15/30分を避けて遅延・スキップを軽減）
+    - cron: "7 * * * *"
   workflow_dispatch:
+
+concurrency:
+  group: newstube-r2-sync
+  cancel-in-progress: false
 
 jobs:
   sync:
