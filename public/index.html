@@ -1,3 +1,5051 @@
+
+ライブラリ
+画像
+スケジュール設定済み
+学生
+
+その他
+ノートブックを新規作成
+微分幾何学大意3回目
+Untitled notebook
+無限解析 4回目
+すべてのノートブック
+Google Colabによる半透明透かし除去
+この内容をgeminiの使える様々な能力で、面白くわかりやすく楽しく俺に教える教材を作ってみてください　形式は音がでなければなんでもいいです　PDFとかみたいなおもんないのはNG　とりあえず最初の方で作ってみてください　証明はすべてではなく、必要なところのみでOKです　とりあえず最初のほうだけ
+ColabでAIインターレース解除
+サイト起動時の自動データ同期修正
+大量画像貼り付けの待機
+ニュースTube公開手順
+R2更新停止の原因確認
+Googleスプレッドシートの内容解析
+パラドックスの無限ループ
+GitHub自動同期の設定
+Googleサービスアカウント作成手順
+R2 Object Storageの場所
+バイアスと連想力
+ロボの悪ふざけ解答
+雪印メグミルクの素材情報調査
+世界一美しい等式
+$\pi+e$の未解決性
+鶴瓶伝説の映像集
+鶴瓶師匠の伝説的映像
+1問で一発特定
+アキネーターの推測結果の特定
+GLAY曲当てクイズ
+数式パズルの解法探索
+備蓄から乳首への誤変換
+拓銀パロディの衝撃
+呼び名の攻防
+ペニチン事件
+Museメモリ肥大化の改善策
+人生最悪の画質ランキング作成
+世紀末ネットのエモさ
+危険な誤学習
+賃上げの意味とは
+賃上げとナス上げ
+呪いのジングルベル
+巨大チンチン経済復活ロボ
+衝撃のサイン対応
+麻生太郎の透過素材生成
+YouTubeの左メニュー非表示解決法
+危険な一文字違い
+ズレた高校デビュー
+致命的な空耳
+無検閲AIの性能比較調査
+ちくわへの怒り
+違法動画のダウンロード合法性
+曲率からの曲線復元
+曲線拡大と曲率の変化
+自然対数の底の定義
+相似曲率からの曲線復元
+DiscordのアカウントBAN対応への調査
+Wolfram MathematicaでのLAC操作
+JPopsuki招待のリスク
+Lightblue社の早期選考対策と企業分析
+仕事体験のキャンセル対応
+Geminiの解雇 第一話
+終わりなき💩配達
+不適切な入力の拒否
+拒絶された対話
+対話の終了
+アングラP2Pのエロさ比較
+師範のワンダバ観賞
+嵐の合体ネタ
+Gemini との会話
+ステップ4：ニュースTubeを公開する
+
+GitHub上で public/index.html を開き、右上の鉛筆アイコンで編集モードにして、上の方にある const R2_DATA_BASE_URL = ""; の "" の中に自分の [https://pub-xxxx.r2.dev](https://pub-xxxx.r2.dev) を入れて保存（Commit）します。
+
+
+
+Cloudflare のダッシュボードに戻り、左メニュー 「Workers & Pages」→「Create」→「Pages」→「Connect to Git」 を選んで、さきほどの newstube リポジトリを連携します。
+
+
+
+「Build output directory」 に public とだけ入力してデプロイを押せば、数分で自分専用の [https://newstube.pages.dev](https://newstube.pages.dev) が公開されます。　これの2
+
+現在開いている Cloudflare の「Workers & Pages」画面から、手順2（GitHubリポジトリとの連携）を進める手順です。
+
+1
+「+ Create application」をクリック
+現在の画面の右上
+画面右上にある青い 「+ Create application」 ボタンをクリックします。
+確認: アプリケーションの作成方法を選ぶ画面に切り替わります。
+
+2
+「Pages」を選択
+画面内のタブまたはリンク
+画面上部にある 「Pages」 タブ（または画面下部にある「Looking to deploy Pages? Get started」などのリンク）をクリックします。
+確認: Pages用のデプロイ方法（Git連携やダイレクトアップロード）が表示されます。
+
+3
+GitHubと連携してリポジトリを選択
+Connect to Git
+「Import an existing Git repository」（または 「Connect to Git」）をクリックします。GitHubの認証画面が出たらログインして許可し、リポジトリ一覧から 「newstube」 を選んで 「Begin setup」 をクリックします。
+確認: ビルド設定（Project name や Build output directory など）を入力する画面に進みます。
+
+この設定画面に進めたら、そのまま手順3の 「Build output directory」 に public と入力してデプロイを押せば公開完了です。
+
+どれ
+
+一番上の 「From Git repository」 をクリックしてください。
+
+右側に > マークがついているので、クリック（またはマウスを合わせる）すると次の選択肢が表示されます。そこから Pages（または GitHub との連携）を選んで newstube リポジトリを連携します。
+
+これでいいのか
+
+いいえ、現在は Workers の作成画面になってしまっています（Deploy command に npx wrangler deploy と表示されているのが目印です）。
+
+手順どおり Pages（newstube.pages.dev）として公開するには、以下の手順で Pages 用の画面に切り替える必要があります。
+
+1
+「Select a method」の画面に戻る
+画面の切り替え
+現在の画面の左下にある 「Back」 を2回クリック（または画面を一番上までスクロール）して、「Select a method」の画面に戻ります。
+確認: 「Continue with GitHub」などの選択肢が並ぶ画面が表示されます。
+
+2
+Pages 用の画面へ移動する
+リンクをクリック
+その画面の下部にある「Need to use the legacy Pages workflow?」の横の Continue to Pages をクリックします。
+確認: 画面が切り替わり、Pages 用の「Import an existing Git repository」などが表示されます。
+
+3
+リポジトリを選んでデプロイする
+手順3の実行
+GitHub と連携して newstube を選び、設定画面の 「Build output directory」 に public とだけ入力してデプロイボタンを押します。
+確認: ビルドが始まり、数分で newstube.pages.dev のURLが発行されます。
+
+どれ
+
+枠のすぐ下にある 「Continue to Pages」 という下線つきの文字をクリックしてください。
+
+（「Need to use the legacy Pages workflow?」のすぐ横にあります）
+
+クリックすると Pages 用の画面に切り替わるので、そこから GitHub の newstube リポジトリを選んで進めます。
+
+うえか
+
+はい、上の 「Import an existing Git repository」 の右側にある Get started をクリックしてください。
+
+クリックすると GitHub との連携画面に進むので、newstube リポジトリを選んで 「Begin setup」 を押し、次の設定画面で 「Build output directory」 に public と入力してデプロイすれば完了です。
+
+きた？
+
+はい、まさにその画面です！
+
+あとは以下の2つを行うだけで公開完了です。
+
+「Build output directory」 の入力欄（/ の右横）に public と入力する
+
+右下の青い 「Save and Deploy」 ボタンをクリックする
+
+※ その他の項目（Project name や Build command など）はそのままで大丈夫です。数分待つと newstube.pages.dev で公開されます。
+
+出来たな　AIに2000~2009年のニュース映像をひたすら収集させる悪魔のサイトが
+
+無事に公開できましたね！お疲れさまです。
+
+画面を見る限り、R2配信（7,881件・116,431語）もしっかり繋がっていて、検索速度も 0.2ms と爆速です。サムネイルも綺麗に並んでいますし、年代別タイムラインや放送局フィルター、さらには「AI最新発掘順」や「ライブ同期」まで揃っていて、完全に本格的なアーカイブ検索システムになっていますね。
+
+2000〜2009年の記憶が詰まった、かなりロマンと狂気を感じる最高なサイトです。これでいつでも自分専用のタイムマシンを回せますね！
+
+上手く更新されないけど？
+
+画面の件数表示の横に 「R2配信 (8,261件・キャッシュ・2026/12/14 9:11:30)」 と表示されているため、ブラウザ内に保存されたキャッシュが優先して読み込まれているか、あるいは 9:11 以降に R2 側のデータ更新が止まっている可能性が高いです。   
+スクリーンショット 2026-12-14 102150.jpg
+
+まずはブラウザ側のキャッシュを消して最新データを読み込めるか、以下の手順で切り分けてみてください。
+
+1
+スーパーリロード（強制再読み込み）を実行する
+10秒
+ニュースTubeの画面を開いた状態で、Windows は Ctrl + Shift + R（Mac は Cmd + Shift + R）を押してページを再読み込みします。
+確認: 「キャッシュ・2026/12/14 9:11:30」の時刻が新しくなり、件数が増えているか確認してください。
+
+2
+サイトの保存データ（キャッシュ）を完全に消去する
+1分
+スーパーリロードで変わらない場合、サイト独自の仕組みでブラウザ内にデータが残っています。キーボードの F12 を押して開発者ツールを開き、上部の 「Application（アプリケーション）」 タブ → 左メニューの 「Storage（ストレージ）」 を選び、「Clear site data（サイトデータを消去）」 をクリックしてからページを再読み込みします。
+確認: データの再取得が行われ、表示時刻と件数が最新のものに更新されるか確認してください。
+
+3
+R2・収集側の更新状況を確認する
+2分
+キャッシュを消しても 9:11 のまま（または件数が増えない）場合、裏側のデータ更新が止まっています。データ収集を動かしている GitHub Actions の「Actions」タブ（またはローカルの実行画面）と、Cloudflare の R2 バケット内にあるデータファイルの更新日時 を確認します。
+確認: 9:11 以降に処理がエラーなく完了しており、R2 上のファイルが新しくなっているか確認してください。
+
+サイトデータを消去して再読み込みしましたが、9:11のキャッシュのままで更新されません。
+
+サイトデータを消去しても「9:11」のまま変わらない場合、ブラウザ以外の場所（R2のファイル自体が9:11で止まっている、またはネットワーク上のキャッシュが残っている）に原因があります。
+
+以下の手順で、どこで更新が止まっているかを切り分けてください。
+
+1
+Cloudflare R2 のファイル更新日時を確認する
+1分
+Cloudflare のダッシュボードを開き、左メニューの 「R2 Object Storage」 からニュースTube用のバケットを開きます。中にあるデータファイル（.json や .gz など）の 更新日時（Last Modified） を確認してください。
+確認: 更新日時が 9:11 のまま なら、R2へのアップロード側が止まっています。9:11より新しい時刻 になっていれば、次のステップへ進みます。
+
+2
+キャッシュを無効化して再読み込みする（R2が新しい場合）
+1分
+ニュースTubeの画面で F12 を押して開発者ツールを開き、上部の 「Network（ネットワーク）」 タブを選びます。上部にある 「Disable cache（キャッシュを無効化）」 にチェックを入れた状態で、ページを再読み込み（F5）してください。
+確認: 時刻と件数が最新に更新されれば、ブラウザの通信キャッシュが残っていたことが原因です。
+
+3
+データ収集・アップロード側の実行状況を確認する（R2が古い場合）
+2分
+ステップ1で R2 のファイル自体が 9:11 のままだった場合、データを収集して R2 に送る処理が止まっています。動かしている場所（GitHub の「Actions」タブ、または 自分のPCの実行画面）を開き、9:11 以降の履歴を確認してください。
+確認: 赤いバツ印（エラー）が出て止まっていないか、または処理自体がスケジュール通りに動いているかを確認します。
+
+原因が特定できました。R2バケット内のファイル（manifest.json や各年の .json）自体の更新日時が 「2026年12月14日 09:11:30」 で止まっています。   
+スクリーンショット 2026-12-14 103123.png
+
+サイト側の不具合ではなく、ニュースを収集して R2 にアップロードする処理が 9:11 以降に動いていない（または、まだ次の自動実行のタイミングになっていない）状態です。
+
+自動収集を動かしている環境に合わせて、以下の手順で確認してください。
+
+1
+「Actions」タブで実行履歴とエラーを確認する
+GitHub Actions を使っている場合
+GitHub の newstube リポジトリを開き、上部メニューの 「Actions」 タブをクリックします。一覧から 9:11 以降の履歴があるか、赤いバツ印（失敗）がついていないか確認してください。
+確認: 赤いバツ印があればエラーで止まっています。9:11 の緑のチェックマークが最新であれば、まだ次の実行が走っていません。
+
+2
+手動でワークフローを実行してみる（Actions の場合）
+手動テスト
+左メニューから収集用のワークフローを選び、右側にある 「Run workflow」 ボタン（表示されている場合）から手動で実行してみます。
+確認: 処理が完了して緑のチェックマークがついた後、R2 の manifest.json の更新日時が現在時刻に変われば正常に動いています。
+
+3
+ローカルの実行画面・スケジュールを確認する
+自分のPCで動かしている場合
+PC上でスクリプトを動かしている場合は、コマンドプロンプトやターミナルの画面にエラーが出て止まっていないか、または定期実行（cron やタスクスケジューラ）の間隔が「数時間おき」などになっていないか確認してください。
+確認: スクリプトを再実行し、R2 へのアップロード完了ログが出るか確認します。
+
+※ もし自動収集の間隔が「2時間おき」「6時間おき」などに設定されている場合、9:11 からまだ時間が経っていないだけで正常な状態です。
+
+君のプログラムの出来が悪いのが要因みたいだ　どうやら
+
+痛いところを突かれました……すみません！
+
+9:11:30でアップロードが止まっているということは、R2への送信処理か、定期実行のループ・エラーハンドリングあたりにバグが潜んでいそうです。
+
+すぐ修正するので、以下のどちらかをそのまま貼り付けてもらえますか？
+
+実行画面や GitHub Actions に出ているエラーログ
+
+R2へアップロードしている部分のコード
+
+原因を特定して、ちゃんと回り続けるように直します。
+
+見直せばいい
+
+申し訳ないのですが、添付された newstube-main.zip はファイルの一覧しか読み取れず、中のコードを見ることができませんでした。   
+newstube-main.zip
+
+R2の更新が止まっている原因を特定するために、以下の2つのファイルを ZIPにせずそのまま添付 するか、中身をコピーして貼り付けていただけますか？
+
+.github/workflows/sync.yml（自動実行のスケジュール設定）
+
+scripts/sync_newstube.py（データ取得とR2アップロードの処理）   
+newstube-main.zip
+
+中身を確認して、問題のある箇所と修正版をすぐに出します。
+
+name: Sync NewsTube Sheet & Drive Images to Cloudflare R2
+
+
+
+on:
+
+schedule:
+
+# 毎時15分に自動実行（AIが毎日800件追加しても1時間ごとに差分ミラー＆JSON更新）
+
+cron: "15 * * * *"
+workflow_dispatch:
+
+
+
+jobs:
+
+sync:
+
+runs-on: ubuntu-latest
+
+timeout-minutes: 25
+
+steps:
+
+uses: actions/checkout@v4
+uses: actions/setup-python@v5
+with:
+
+python-version: "3.11"
+
+name: Install dependencies
+run: pip install -r requirements.txt
+
+name: Run NewsTube R2 sync
+env:
+
+SPREADSHEET_ID: "1TkaaXbRnPwcL0O0QPI0jjC1k5EhCfdZ8EJB2SPZgOyg"
+
+SHEET_RANGE: "発掘リスト!A2:H"
+
+MAX_UPLOADS_PER_RUN: "1000"
+
+GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+
+R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+
+R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+
+R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+
+R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+
+R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+
+run: python scripts/sync_newstube.py
+
+sync.yml の設定を見る限り、毎時15分（cron: "15 * * * *"） に自動実行されるようになっています。
+
+前回の更新が 9:11（おそらく手動実行か初回実行）で、現在 10:47 なので、本来なら 10:15 に1回動いているはずですが、止まっている原因は以下の3つのどれかです。
+
+GitHub Actions の仕様による遅延・スキップ
+GitHub Actions の cron（定期実行）は、サーバーが混雑していると平気で30分〜1時間遅れたり、まるごとスキップされたりします。特に 15 や 00 のようなキリの良い分は集中しやすいです。
+
+YAML のインデント崩れ
+貼り付けていただいた内容では - cron: や - uses: の前のスペースが消えていましたが、もし実際のファイルでも行頭にくっついている場合、構文エラーで定期実行が認識されません（スペース2〜4個分の字下げが必要です）。
+
+sync_newstube.py 側の処理やエラー
+10:15 に動きはしたものの、スクリプト内でエラーが出て落ちている、あるいは「差分なし」と誤判定して R2 にアップロードせずに終了している可能性があります。
+
+原因を確定させるため、次の2点を確認・共有してもらえますか？
+
+GitHub の「Actions」タブ：10:15 頃に実行履歴があるか（赤いバツ印で失敗しているか、そもそも履歴自体がないか）
+
+scripts/sync_newstube.py の中身：もし手元にあれば貼り付けていただければ、アップロード処理や差分判定にバグがないかチェックします。
+
+#!/usr/bin/env python3
+
+"""
+
+ニュースTube 本番自動同期スクリプト
+
+Google Sheets API (valueRenderOption="FORMULA") で A列 =HYPERLINK() と H列 =IMAGE() を欠損なく取得
+Google Drive 内のH列キャプチャ画像を「未アップロード分のみ」差分取得して Cloudflare R2 へ転送
+年代別JSON (data/2000.json ~ 2009.json) と data/manifest.json を生成して Cloudflare R2 へ配置
+"""
+
+
+
+import io
+
+import json
+
+import os
+
+import re
+
+import time
+
+from collections import defaultdict
+
+from datetime import datetime, timezone
+
+
+
+import boto3
+
+from botocore.exceptions import ClientError
+
+from google.oauth2 import service_account
+
+from googleapiclient.discovery import build
+
+from googleapiclient.http import MediaIoBaseDownload
+
+
+
+# 環境変数
+
+SPREADSHEET_ID = os.environ.get("SPREADSHEET_ID", "1TkaaXbRnPwcL0O0QPI0jjC1k5EhCfdZ8EJB2SPZgOyg")
+
+SHEET_RANGE = os.environ.get("SHEET_RANGE", "発掘リスト!A2:H")
+
+GOOGLE_SA_JSON = os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]
+
+
+
+R2_ENDPOINT = os.environ["R2_ENDPOINT"] # 例: https://<account_id>.r2.cloudflarestorage.com
+
+R2_ACCESS_KEY = os.environ["R2_ACCESS_KEY_ID"]
+
+R2_SECRET_KEY = os.environ["R2_SECRET_ACCESS_KEY"]
+
+R2_BUCKET = os.environ["R2_BUCKET_NAME"] # 例: newstube-assets
+
+R2_PUBLIC_URL = os.environ["R2_PUBLIC_URL"].rstrip("/") # 例: https://pub-xxxx.r2.dev
+
+
+
+SCOPES = [
+
+"https://www.googleapis.com/auth/spreadsheets.readonly",
+
+"https://www.googleapis.com/auth/drive.readonly",
+
+]
+
+
+
+HYPERLINK_RE = re.compile(r'HYPERLINK\s*\(\s*"([^"]+)"', re.I)
+
+IMAGE_RE = re.compile(r'IMAGE\s*\(\s*"([^"]+)"', re.I)
+
+GDRIVE_ID_RE = re.compile(
+
+r'(?:lh3\.googleusercontent\.com/d/|drive\.google\.com/(?:file/d/|thumbnail\?id=|uc\?[^#]*id=))([a-zA-Z0-9_-]{15,})'
+
+)
+
+YEAR_RE = re.compile(r'(19\d\d|20\d\d)')
+
+
+
+
+
+def get_google_services():
+
+info = json.loads(GOOGLE_SA_JSON)
+
+creds = service_account.Credentials.from_service_account_info(info, scopes=SCOPES)
+
+sheets = build("sheets", "v4", credentials=creds, cache_discovery=False)
+
+drive = build("drive", "v3", credentials=creds, cache_discovery=False)
+
+return sheets, drive
+
+
+
+
+
+def get_r2_client():
+
+return boto3.client(
+
+"s3",
+
+endpoint_url=R2_ENDPOINT,
+
+aws_access_key_id=R2_ACCESS_KEY,
+
+aws_secret_access_key=R2_SECRET_KEY,
+
+region_name="auto",
+
+)
+
+
+
+
+
+def list_existing_r2_thumbs(s3) -> set:
+
+"""R2の thumbs/ 以下に既にアップロード済みの fileId 一覧を取得（差分同期用）"""
+
+existing = set()
+
+paginator = s3.get_paginator("list_objects_v2")
+
+for page in paginator.paginate(Bucket=R2_BUCKET, Prefix="thumbs/"):
+
+for obj in page.get("Contents", []):
+
+key = obj["Key"] # thumbs/<fileId>.jpg
+
+fid = key.removeprefix("thumbs/").removesuffix(".jpg")
+
+existing.add(fid)
+
+return existing
+
+
+
+
+
+def mirror_drive_image_to_r2(drive, s3, file_id: str) -> bool:
+
+"""Google Driveから画像をメモリ上にダウンロードし、そのままR2へアップロード"""
+
+try:
+
+req = drive.files().get_media(fileId=file_id)
+
+buf = io.BytesIO()
+
+downloader = MediaIoBaseDownload(buf, req)
+
+done = False
+
+while not done:
+
+_, done = downloader.next_chunk()
+
+data = buf.getvalue()
+
+if not data:
+
+return False
+
+s3.put_object(
+
+Bucket=R2_BUCKET,
+
+Key=f"thumbs/{file_id}.jpg",
+
+Body=data,
+
+ContentType="image/jpeg",
+
+CacheControl="public, max-age=31536000, immutable",
+
+)
+
+return True
+
+except Exception as e:
+
+print(f"[WARN] Failed to mirror Drive image {file_id}: {e}")
+
+return False
+
+
+
+
+
+def main():
+
+t0 = time.time()
+
+sheets, drive = get_google_services()
+
+s3 = get_r2_client()
+
+
+
+print(f"Fetching sheet {SPREADSHEET_ID} ({SHEET_RANGE}) with FORMULA mode...")
+
+resp = sheets.spreadsheets().values().get(
+
+spreadsheetId=SPREADSHEET_ID,
+
+range=SHEET_RANGE,
+
+valueRenderOption="FORMULA",
+
+).execute()
+
+rows = resp.get("values", [])
+
+print(f"Fetched {len(rows)} raw rows.")
+
+
+
+existing_thumbs = list_existing_r2_thumbs(s3)
+
+print(f"Existing thumbnails in R2: {len(existing_thumbs)}")
+
+
+
+seen_urls = set()
+
+by_year = defaultdict(list)
+
+uploaded_now = 0
+
+failed_now = 0
+
+max_uploads_per_run = int(os.environ.get("MAX_UPLOADS_PER_RUN", "1000"))
+
+
+
+for row in rows:
+
+if not row:
+
+continue
+
+padded = row + [""] * (8 - len(row))
+
+u_raw = str(padded[0]).strip()
+
+hm = HYPERLINK_RE.search(u_raw)
+
+url = hm.group(1).strip() if hm else u_raw
+
+if not url.startswith("http") or url in seen_urls:
+
+continue
+
+seen_urls.add(url)
+
+
+
+reason = str(padded[1]).strip()
+
+content = str(padded[2]).strip()
+
+program = str(padded[3]).strip()
+
+bdate = str(padded[4]).strip()
+
+site = str(padded[5]).strip()
+
+discovered = str(padded[6]).strip()[:16]
+
+h_raw = str(padded[7]).strip()
+
+
+
+im = IMAGE_RE.search(h_raw)
+
+img_url = im.group(1).strip() if im else (h_raw if h_raw.startswith("http") else "")
+
+
+
+# Google Drive画像ならR2へ差分ミラーし、R2公開URLへ差し替え
+
+final_thumb = img_url
+
+gm = GDRIVE_ID_RE.search(img_url)
+
+if gm:
+
+fid = gm.group(1)
+
+if fid not in existing_thumbs and uploaded_now < max_uploads_per_run:
+
+if mirror_drive_image_to_r2(drive, s3, fid):
+
+existing_thumbs.add(fid)
+
+uploaded_now += 1
+
+if uploaded_now % 50 == 0:
+
+print(f" Mirrored {uploaded_now} new Drive images to R2...")
+
+else:
+
+failed_now += 1
+
+if fid in existing_thumbs:
+
+final_thumb = f"{R2_PUBLIC_URL}/thumbs/{fid}.jpg"
+
+
+
+ym = YEAR_RE.search(bdate)
+
+year = ym.group(1) if ym else "other"
+
+
+
+by_year[year].append([
+
+url,
+
+program,
+
+bdate,
+
+site,
+
+discovered,
+
+content,
+
+reason,
+
+final_thumb,
+
+])
+
+
+
+# 年代別JSONをR2へアップロード
+
+year_counts = {}
+
+for year, items in sorted(by_year.items()):
+
+year_counts[year] = len(items)
+
+payload = json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+s3.put_object(
+
+Bucket=R2_BUCKET,
+
+Key=f"data/{year}.json",
+
+Body=payload,
+
+ContentType="application/json; charset=utf-8",
+
+CacheControl="public, max-age=300",
+
+)
+
+
+
+manifest = {
+
+"updatedAt": datetime.now(timezone.utc).isoformat(),
+
+"totalCount": sum(year_counts.values()),
+
+"years": year_counts,
+
+"r2PublicUrl": R2_PUBLIC_URL,
+
+}
+
+s3.put_object(
+
+Bucket=R2_BUCKET,
+
+Key="data/manifest.json",
+
+Body=json.dumps(manifest, ensure_ascii=False).encode("utf-8"),
+
+ContentType="application/json; charset=utf-8",
+
+CacheControl="public, max-age=60",
+
+)
+
+
+
+print(
+
+f"Done in {time.time() - t0:.1f}s! Total={manifest['totalCount']} rows, "
+
+f"new R2 uploads={uploaded_now}, failed={failed_now}"
+
+)
+
+
+
+
+
+if __name__ == "__main__":
+
+main()
+
+コードを確認しました。「R2のJSONが更新されなくなる致命的な弱点」がはっきり見つかりました。
+
+原因（コード側の問題点）
+タイムアウトで強制終了し、最後のJSON更新まで到達していない（最有力）
+
+MAX_UPLOADS_PER_RUN = 1000 の画像を、1枚ずつ直列（シングルスレッド）で Google Drive から落として R2 に上げています。
+
+1枚あたり1.5〜2秒かかるだけで 25分を超え、sync.yml の timeout-minutes: 25 に引っかかって強制終了します。
+
+data/*.json と data/manifest.json のアップロードがコードの一番最後にあるため、途中でタイムアウトするとJSONが1バイトも更新されずに死にます。
+
+通信ハング対策・時間制限ガードがない
+
+Drive API の通信が1件でも無応答になるとそのまま固まります。また、時間が迫ったときに画像ミラーを打ち切って JSON だけ先に保存する安全装置がありません。
+
+古い行から処理する順番になっている
+
+スプレッドシートの先頭から順に処理しているため、途中に未処理画像やエラー画像が溜まっていると、末尾に追加された最新ニュースの処理が後回しになります。
+
+修正版 scripts/sync_newstube.py
+以下の対策をすべて入れた修正版です（requirements.txt の変更は不要です）。
+
+8並列で高速化：画像ミラー速度を約5〜8倍に短縮
+
+15分の時間制限ガード：開始から15分経ったら画像ミラーを安全に打ち切り、必ず data/*.json と manifest.json を更新して正常終了
+
+最新行を優先：シートの末尾（最新の発掘データ）から優先的に画像をミラー
+
+通信タイムアウト（30秒）：1件のハングで全体が止まるのを防止
+
+このまま scripts/sync_newstube.py を丸ごと差し替えてください。
+
+Python
+#!/usr/bin/env python3
+"""
+ニュースTube 本番自動同期スクリプト（並列化・タイムガード対応版）
+- Google Sheets API (valueRenderOption="FORMULA") で A列 =HYPERLINK() と H列 =IMAGE() を取得
+- Google Drive 内のH列キャプチャ画像を「未アップロード分のみ」最新行優先・並列で Cloudflare R2 へ転送
+- 時間制限に達したら画像ミラーを安全に打ち切り、必ず年代別JSONと manifest.json を R2 へ更新
+"""
+
+import io
+import json
+import os
+import re
+import socket
+import threading
+import time
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+
+import boto3
+from google.oauth2 import service_account
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaIoBaseDownload
+
+# 通信ハング防止（30秒でタイムアウト）
+socket.setdefaulttimeout(30)
+
+# 環境変数
+SPREADSHEET_ID = os.environ.get("SPREADSHEET_ID", "1TkaaXbRnPwcL0O0QPI0jjC1k5EhCfdZ8EJB2SPZgOyg")
+SHEET_RANGE = os.environ.get("SHEET_RANGE", "発掘リスト!A2:H")
+GOOGLE_SA_JSON = os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]
+
+R2_ENDPOINT = os.environ["R2_ENDPOINT"]
+R2_ACCESS_KEY = os.environ["R2_ACCESS_KEY_ID"]
+R2_SECRET_KEY = os.environ["R2_SECRET_ACCESS_KEY"]
+R2_BUCKET = os.environ["R2_BUCKET_NAME"]
+R2_PUBLIC_URL = os.environ["R2_PUBLIC_URL"].rstrip("/")
+
+MAX_UPLOADS_PER_RUN = int(os.environ.get("MAX_UPLOADS_PER_RUN", "1000"))
+MAX_RUN_SECONDS = int(os.environ.get("MAX_RUN_SECONDS", "900"))  # 15分で画像ミラーを打ち切ってJSON保存へ
+MAX_WORKERS = int(os.environ.get("MAX_WORKERS", "8"))
+
+SCOPES = [
+    "https://www.googleapis.com/auth/spreadsheets.readonly",
+    "https://www.googleapis.com/auth/drive.readonly",
+]
+
+HYPERLINK_RE = re.compile(r'HYPERLINK\s*\(\s*"([^"]+)"', re.I)
+IMAGE_RE = re.compile(r'IMAGE\s*\(\s*"([^"]+)"', re.I)
+GDRIVE_ID_RE = re.compile(
+    r'(?:lh3\.googleusercontent\.com/d/|drive\.google\.com/(?:file/d/|thumbnail\?id=|uc\?[^#]*id=))([a-zA-Z0-9_-]{15,})'
+)
+YEAR_RE = re.compile(r'(19\d\d|20\d\d)')
+
+_thread_local = threading.local()
+_sa_info = json.loads(GOOGLE_SA_JSON)
+
+
+def get_google_sheets():
+    creds = service_account.Credentials.from_service_account_info(_sa_info, scopes=SCOPES)
+    return build("sheets", "v4", credentials=creds, cache_discovery=False)
+
+
+def get_thread_clients():
+    """スレッドごとに独立した Drive / R2 クライアントを生成（スレッドセーフ）"""
+    if not hasattr(_thread_local, "drive"):
+        creds = service_account.Credentials.from_service_account_info(_sa_info, scopes=SCOPES)
+        _thread_local.drive = build("drive", "v3", credentials=creds, cache_discovery=False)
+    if not hasattr(_thread_local, "s3"):
+        _thread_local.s3 = get_r2_client()
+    return _thread_local.drive, _thread_local.s3
+
+
+def get_r2_client():
+    return boto3.client(
+        "s3",
+        endpoint_url=R2_ENDPOINT,
+        aws_access_key_id=R2_ACCESS_KEY,
+        aws_secret_access_key=R2_SECRET_KEY,
+        region_name="auto",
+    )
+
+
+def list_existing_r2_thumbs(s3) -> set:
+    """R2の thumbs/ 以下に既にアップロード済みの fileId 一覧を取得"""
+    existing = set()
+    paginator = s3.get_paginator("list_objects_v2")
+    for page in paginator.paginate(Bucket=R2_BUCKET, Prefix="thumbs/"):
+        for obj in page.get("Contents", []):
+            key = obj["Key"]
+            fid = key.removeprefix("thumbs/").removesuffix(".jpg")
+            existing.add(fid)
+    return existing
+
+
+def mirror_drive_image_to_r2(file_id: str, stop_event: threading.Event) -> tuple[str, bool]:
+    """Google Driveから画像をダウンロードし、R2へアップロード"""
+    if stop_event.is_set():
+        return file_id, False
+    try:
+        drive, s3 = get_thread_clients()
+        req = drive.files().get_media(fileId=file_id)
+        buf = io.BytesIO()
+        downloader = MediaIoBaseDownload(buf, req)
+        done = False
+        while not done:
+            if stop_event.is_set():
+                return file_id, False
+            _, done = downloader.next_chunk()
+        data = buf.getvalue()
+        if not data:
+            return file_id, False
+        s3.put_object(
+            Bucket=R2_BUCKET,
+            Key=f"thumbs/{file_id}.jpg",
+            Body=data,
+            ContentType="image/jpeg",
+            CacheControl="public, max-age=31536000, immutable",
+        )
+        return file_id, True
+    except Exception as e:
+        print(f"[WARN] Failed to mirror Drive image {file_id}: {e}")
+        return file_id, False
+
+
+def main():
+    t0 = time.time()
+    sheets = get_google_sheets()
+    s3 = get_r2_client()
+
+    print(f"Fetching sheet {SPREADSHEET_ID} ({SHEET_RANGE}) with FORMULA mode...")
+    resp = sheets.spreadsheets().values().get(
+        spreadsheetId=SPREADSHEET_ID,
+        range=SHEET_RANGE,
+        valueRenderOption="FORMULA",
+    ).execute()
+    rows = resp.get("values", [])
+    print(f"Fetched {len(rows)} raw rows.")
+
+    existing_thumbs = list_existing_r2_thumbs(s3)
+    print(f"Existing thumbnails in R2: {len(existing_thumbs)}")
+
+    # 1. 全行を先にパース
+    seen_urls = set()
+    parsed = []
+    for row in rows:
+        if not row:
+            continue
+        padded = row + [""] * (8 - len(row))
+        u_raw = str(padded[0]).strip()
+        hm = HYPERLINK_RE.search(u_raw)
+        url = hm.group(1).strip() if hm else u_raw
+        if not url.startswith("http") or url in seen_urls:
+            continue
+        seen_urls.add(url)
+
+        reason = str(padded[1]).strip()
+        content = str(padded[2]).strip()
+        program = str(padded[3]).strip()
+        bdate = str(padded[4]).strip()
+        site = str(padded[5]).strip()
+        discovered = str(padded[6]).strip()[:16]
+        h_raw = str(padded[7]).strip()
+
+        im = IMAGE_RE.search(h_raw)
+        img_url = im.group(1).strip() if im else (h_raw if h_raw.startswith("http") else "")
+        gm = GDRIVE_ID_RE.search(img_url)
+        fid = gm.group(1) if gm else None
+
+        parsed.append({
+            "url": url,
+            "program": program,
+            "bdate": bdate,
+            "site": site,
+            "discovered": discovered,
+            "content": content,
+            "reason": reason,
+            "img_url": img_url,
+            "fid": fid,
+        })
+
+    # 2. 未アップロードの Drive 画像を「最新行（末尾）優先」で抽出
+    missing_fids = []
+    seen_fids = set()
+    for item in reversed(parsed):
+        fid = item["fid"]
+        if fid and fid not in existing_thumbs and fid not in seen_fids:
+            seen_fids.add(fid)
+            missing_fids.append(fid)
+            if len(missing_fids) >= MAX_UPLOADS_PER_RUN:
+                break
+
+    print(f"Target new Drive images to mirror this run: {len(missing_fids)}")
+
+    # 3. 並列ミラー実行（MAX_RUN_SECONDS を超えたら安全に打ち切る）
+    uploaded_now = 0
+    failed_now = 0
+    stop_event = threading.Event()
+
+    if missing_fids:
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+            futures = [executor.submit(mirror_drive_image_to_r2, fid, stop_event) for fid in missing_fids]
+            for future in as_completed(futures):
+                fid, ok = future.result()
+                if ok:
+                    existing_thumbs.add(fid)
+                    uploaded_now += 1
+                    if uploaded_now % 50 == 0:
+                        print(f"  Mirrored {uploaded_now}/{len(missing_fids)} images ({time.time() - t0:.1f}s)...")
+                else:
+                    if not stop_event.is_set():
+                        failed_now += 1
+
+                if not stop_event.is_set() and (time.time() - t0) >= MAX_RUN_SECONDS:
+                    print(f"[INFO] Time limit ({MAX_RUN_SECONDS}s) reached. Stopping image mirroring to save JSONs.")
+                    stop_event.set()
+
+    # 4. 年代別JSONを組み立てて確実にR2へアップロード
+    by_year = defaultdict(list)
+    for item in parsed:
+        fid = item["fid"]
+        final_thumb = f"{R2_PUBLIC_URL}/thumbs/{fid}.jpg" if (fid and fid in existing_thumbs) else item["img_url"]
+        ym = YEAR_RE.search(item["bdate"])
+        year = ym.group(1) if ym else "other"
+
+        by_year[year].append([
+            item["url"],
+            item["program"],
+            item["bdate"],
+            item["site"],
+            item["discovered"],
+            item["content"],
+            item["reason"],
+            final_thumb,
+        ])
+
+    year_counts = {}
+    for year, items in sorted(by_year.items()):
+        year_counts[year] = len(items)
+        payload = json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        s3.put_object(
+            Bucket=R2_BUCKET,
+            Key=f"data/{year}.json",
+            Body=payload,
+            ContentType="application/json; charset=utf-8",
+            CacheControl="public, max-age=300",
+        )
+
+    manifest = {
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "totalCount": sum(year_counts.values()),
+        "years": year_counts,
+        "r2PublicUrl": R2_PUBLIC_URL,
+    }
+    s3.put_object(
+        Bucket=R2_BUCKET,
+        Key="data/manifest.json",
+        Body=json.dumps(manifest, ensure_ascii=False).encode("utf-8"),
+        ContentType="application/json; charset=utf-8",
+        CacheControl="public, max-age=60",
+    )
+
+    print(
+        f"Done in {time.time() - t0:.1f}s! Total={manifest['totalCount']} rows, "
+        f"new R2 uploads={uploaded_now}, failed={failed_now}"
+    )
+
+
+if __name__ == "__main__":
+    main()
+ついでに確認したいポイント（sync.yml）
+sync.yml 側も、もし以下のように修正しておくと、重複実行防止と遅延軽減になります。
+
+cron: "15 * * * *" を cron: "7 * * * *" のような半端な分に変更（GitHub Actions の混雑回避）
+
+jobs: の直前に以下を追加して二重起動を防止：
+
+YAML
+concurrency:
+  group: newstube-r2-sync
+  cancel-in-progress: false
+差し替えたあと、GitHub の 「Actions」タブ →「Run workflow」 で1回手動実行して、数分で緑のチェックがつき R2 の manifest.json が更新されるか試してみてください。もしそれでも赤いエラーが出る場合は、Actions のエラーログを貼ってもらえればすぐ直します。
+
+sync.ymlをまるこぴさせて
+
+そのまま .github/workflows/sync.yml に丸ごと貼り付けて保存（Commit）してください。
+
+YAML
+name: Sync NewsTube Sheet & Drive Images to Cloudflare R2
+
+on:
+  schedule:
+    # 毎時7分に自動実行（混雑しやすい00/15/30分を避けて遅延・スキップを軽減）
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: newstube-r2-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run NewsTube R2 sync
+        env:
+          SPREADSHEET_ID: "1TkaaXbRnPwcL0O0QPI0jjC1k5EhCfdZ8EJB2SPZgOyg"
+          SHEET_RANGE: "発掘リスト!A2:H"
+          MAX_UPLOADS_PER_RUN: "1000"
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+        run: python scripts/sync_newstube.py
+保存したら、GitHubの 「Actions」タブ → 左のワークフロー名 →「Run workflow」 で1回手動実行して動作確認してみてください。
+
+全くうまくいってないですね　更新ボタン押さなかったらそのままですし、押しても変です(現在の表の最新と全く違うし、画像出ないし、黄色で見づらくなってる)
+
+スクリーンショットから原因がはっきり分かりました。
+
+画面の件数横に 「ライブ同期済 (8,077件・10:56:42)」 と表示されているのが原因です。更新ボタンを押したことで、本来の 「R2配信」 ではなく、スプレッドシートを直接読み込む 「ライブ同期モード」 に切り替わってしまっています。   
+スクリーンショット 2026-12-14 105722.jpg
+
+画像が出ず黄色文字になった理由：スプレッドシート直接読み込みでは =IMAGE() 関数の画像URLを取得できないため、画像なしの代替表示（黄色文字のテキストカード）に切り替わっています。   
+スクリーンショット 2026-12-14 105722.jpg
+
+表の最新と違う・件数が減った理由：ライブ同期側の読み込み処理が R2 版と仕様が異なっているためです（8,261件 → 8,077件）。   
+スクリーンショット 2026-12-14 102150.jpg
+他 1 件
+
+更新ボタンを押さないとそのままな理由：R2側のデータ自体がまだ最新に更新されていないか、ブラウザが古いR2キャッシュを表示し続けているためです。
+
+まずは元の「R2配信」表示に戻しつつ、R2側が最新になっているか以下の手順で確認してください。
+
+1
+GitHub Actions で最新データを R2 へ反映させる
+1分
+GitHub の newstube リポジトリで 「Actions」 タブを開き、先ほど修正したワークフローを手動実行（「Run workflow」）します。すでに実行済みの場合は、緑のチェックマークで完了しているか確認してください。
+確認: Cloudflare の R2 バケット内にある data/manifest.json の更新日時が、先ほどの 9:11 ではなく現在時刻 に変わっていれば成功です。
+
+2
+更新ボタンを押さずにページを強制再読み込みする
+10秒
+ニュースTubeの画面で、サイト内の更新ボタンは押さずに Ctrl + Shift + R（Mac は Cmd + Shift + R）を押します。
+確認: 左上の表示が「ライブ同期済」から 「R2配信」 に戻り、画像と最新データが表示されるか確認してください。
+
+3
+更新ボタンの挙動を「R2再取得」に直す
+根本対策
+現在の public/index.html は、更新ボタンを押すと画像が壊れる「ライブ同期」が動く作りになっています。public/index.html の更新ボタンの処理を 「R2から最新JSONを再取得する」 ように書き換えるのが根本解決になります。
+確認: 修正後は、更新ボタンを押しても画像が消えたり黄色文字になったりせず、R2の最新データが読み込まれるようになります。
+
+更新ボタン押さなくてもサイト開いたら最新のが出てくるようにしなよ普通
+
+おっしゃる通りです。普通はサイトを開いたら自動で最新が出るべきで、今の作り（キャッシュを掴んだまま自動更新されない＋更新ボタンで画像が壊れるライブ同期に切り替わる）がダメな設計になっています。
+
+直すには public/index.html の読み込み処理を以下のように書き換える必要があります。
+
+起動時の自動チェック：サイトを開いたら毎回 manifest.json をキャッシュ無視（cache: "no-store" ＋ ?t=現在時刻）で確認する。
+
+自動差し替え：R2側の updatedAt がブラウザ保存分より新しければ、ボタン操作なしで自動で最新JSONを取り直して画面を更新する。
+
+更新ボタンの修正：画像が消えて黄色文字になる「ライブ同期」をやめ、R2から最新データを再取得する処理に変える。
+
+public/index.html のファイルをそのままここに添付してもらえますか？（ZIPではなく index.html 単体 で大丈夫です）
+
+受け取り次第、開くだけで常に最新が出るように修正したコードをお返しします。
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>ニュースTube | 2000-2009 日本ニュース映像アーカイブ検索</title>
+
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+<style>
+
+:root {
+
+--bg-main: #0a0e17;
+
+--bg-card: #121826;
+
+--bg-elevated: #1a2235;
+
+--border-subtle: rgba(148, 163, 184, 0.16);
+
+}
+
+html, body {
+
+background-color: var(--bg-main);
+
+color: #f1f5f9;
+
+font-family: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+
+overflow-x: hidden;
+
+}
+
+.line-clamp-2 {
+
+display: -webkit-box;
+
+-webkit-line-clamp: 2;
+
+-webkit-box-orient: vertical;
+
+overflow: hidden;
+
+}
+
+.line-clamp-3 {
+
+display: -webkit-box;
+
+-webkit-line-clamp: 3;
+
+-webkit-box-orient: vertical;
+
+overflow: hidden;
+
+}
+
+mark.hl {
+
+background: rgba(245, 158, 11, 0.28);
+
+color: #fde68a;
+
+padding: 0 2px;
+
+border-radius: 3px;
+
+font-weight: 600;
+
+}
+
+.scanlines {
+
+background-image: repeating-linear-gradient(
+
+to bottom,
+
+rgba(255, 255, 255, 0.03) 0px,
+
+rgba(255, 255, 255, 0.03) 1px,
+
+transparent 1px,
+
+transparent 3px
+
+);
+
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+
+width: 6px;
+
+height: 6px;
+
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+
+background: transparent;
+
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+
+background: rgba(148, 163, 184, 0.28);
+
+border-radius: 9999px;
+
+}
+
+@keyframes pulseDot {
+
+0%, 100% { opacity: 1; transform: scale(1); }
+
+50% { opacity: 0.45; transform: scale(0.85); }
+
+}
+
+.live-dot {
+
+animation: pulseDot 2s infinite;
+
+}
+
+</style>
+
+</head>
+
+<body class="min-h-screen antialiased selection:bg-rose-500/30 selection:text-rose-100">
+
+
+
+<!-- Sticky Top Header -->
+
+<header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0a0e17]/95 backdrop-blur-md">
+
+<div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center gap-3">
+
+<!-- Brand -->
+
+<button id="brandResetBtn" type="button" class="flex items-center gap-2.5 shrink-0 group text-left">
+
+<div class="w-9 h-9 rounded-lg bg-gradient-to-br from-rose-600 to-red-700 flex items-center justify-center shadow-lg shadow-rose-900/40 group-hover:scale-105 transition">
+
+<svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+
+<path d="M8 5.14v14l11-7-11-7z"/>
+
+</svg>
+
+</div>
+
+<div>
+
+<div class="flex items-center gap-1.5">
+
+<span class="font-bold tracking-tight text-base sm:text-lg text-white">ニュースTube</span>
+
+<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">2000-2009</span>
+
+</div>
+
+<p class="text-[11px] text-slate-400 leading-tight hidden sm:block">日本ニュース映像アーカイブ全文検索</p>
+
+</div>
+
+</button>
+
+
+
+<!-- Search Bar -->
+
+<div class="flex-1 min-w-[220px] max-w-2xl relative">
+
+<div class="relative flex items-center">
+
+<svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+
+</svg>
+
+<input
+
+id="searchInput"
+
+type="text"
+
+autocomplete="off"
+
+placeholder="キーワード検索（例: 小泉 郵政 / 中越地震 OR 阪神 / 新潟 -天気 / &quot;ライブドア&quot;）"
+
+class="w-full pl-10 pr-20 py-2.5 text-sm rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/25 transition"
+
+/>
+
+<button id="clearSearchBtn" type="button" class="hidden absolute right-10 text-slate-400 hover:text-white p-1" title="検索をクリア">
+
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+
+</button>
+
+<button id="inspectorToggleBtn" type="button" class="absolute right-2 px-2 py-1 text-[11px] font-mono rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition" title="BM25検索エンジンの内部解析を表示">
+
+BM25
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- Right Action Buttons -->
+
+<div class="flex items-center gap-2 ml-auto shrink-0">
+
+<button id="randomWarpBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition" title="ランダムに1本発掘">
+
+<svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+
+<span class="hidden md:inline">タイムマシン</span>
+
+</button>
+
+
+
+<button id="watchlistToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition" title="保存したお気に入り映像">
+
+<svg class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+
+<span class="hidden sm:inline">保存</span>
+
+<span id="watchlistCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-700 text-slate-200">0</span>
+
+</button>
+
+
+
+<button id="syncModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition" title="スプレッドシートとライブ同期">
+
+<span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+
+<span id="syncBtnLabel">ライブ同期</span>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- Quick Topic Pills & Engine Metrics Strip -->
+
+<div class="max-w-7xl mx-auto px-3 sm:px-5 pb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+
+<div class="flex items-center gap-1.5 overflow-x-auto scrollbar-thin pb-0.5 max-w-full">
+
+<span class="text-slate-500 shrink-0 text-[11px]">注目トピック:</span>
+
+<button type="button" data-quick-query="小泉" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">小泉政権</button>
+
+<button type="button" data-quick-query="イラク OR アフガン" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">イラク・アフガン</button>
+
+<button type="button" data-quick-query="中越地震 OR 地震" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">地震・災害</button>
+
+<button type="button" data-quick-query="ライブドア OR 堀江" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">ライブドア</button>
+
+<button type="button" data-quick-query="リーマン OR 景気" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">経済・不況</button>
+
+<button type="button" data-quick-query="NEWS23" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">NEWS23</button>
+
+<button type="button" data-quick-query="2000年問題 OR Y2K" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0 transition">2000年問題</button>
+
+</div>
+
+<div id="engineStatsStrip" class="text-[11px] font-mono text-slate-400 shrink-0">
+
+初期化中...
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!-- Search Engine Inspector Panel (Collapsible) -->
+
+<section id="inspectorPanel" class="hidden border-b border-amber-500/25 bg-[#111624]">
+
+<div class="max-w-7xl mx-auto px-3 sm:px-5 py-4">
+
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+
+<div class="flex items-center gap-2">
+
+<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">SEARCH ENGINE INSPECTOR</span>
+
+<h2 class="text-sm font-semibold text-slate-100">転置インデックス × 日本語2-gram × フィールド重み付き Okapi BM25</h2>
+
+</div>
+
+<button id="closeInspectorBtn" type="button" class="text-xs text-slate-400 hover:text-white">閉じる</button>
+
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+
+<div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+
+<div class="text-slate-400 font-semibold mb-1.5">1. クエリ解析・正規化パイプライン</div>
+
+<div id="inspectorQueryInfo" class="font-mono text-[11px] text-slate-200 space-y-1">
+
+クエリを入力すると、NFKC正規化・ひらがな統一・AND/OR/NOT構文解析・2-gramトークン化の結果を表示します。
+
+</div>
+
+</div>
+
+<div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+
+<div class="text-slate-400 font-semibold mb-1.5">2. 転置インデックス統計 &amp; トークンIDF</div>
+
+<div id="inspectorIndexInfo" class="font-mono text-[11px] text-slate-200 space-y-1">
+
+計算中...
+
+</div>
+
+</div>
+
+<div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+
+<div class="text-slate-400 font-semibold mb-1.5">3. BM25 ランキング設定</div>
+
+<div class="font-mono text-[11px] text-slate-300 space-y-1">
+
+<div>パラメータ: <span class="text-amber-300">k1 = 1.2</span>, <span class="text-amber-300">b = 0.75</span></div>
+
+<div>重み: 番組名 <span class="text-emerald-300">×3.0</span> / 放送日 <span class="text-emerald-300">×2.5</span> / 内容 <span class="text-emerald-300">×1.5</span> / 根拠 <span class="text-emerald-300">×1.0</span></div>
+
+<div>補正: フレーズ連続一致ボーナス <span class="text-rose-300">×1.8</span>（2-gram偽陽性を抑制）</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- Main Content -->
+
+<main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+
+
+<!-- Timeline Histogram (2000-2009) -->
+
+<section class="rounded-2xl bg-[#121826] border border-slate-800/90 p-3.5 sm:p-4">
+
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+
+<div class="flex items-center gap-2">
+
+<h2 class="text-xs sm:text-sm font-semibold text-slate-200">年代別タイムライン（2000–2009）</h2>
+
+<span class="text-[11px] text-slate-400 hidden sm:inline">棒グラフをクリックして放送年で絞り込み</span>
+
+</div>
+
+<div class="flex items-center gap-2">
+
+<span id="activeYearLabel" class="text-xs font-mono text-rose-300 hidden"></span>
+
+<button id="resetYearBtn" type="button" class="hidden text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">全年代に戻す</button>
+
+</div>
+
+</div>
+
+<div id="timelineBars" class="grid grid-cols-10 gap-1.5 sm:gap-2.5 items-end h-24 pt-4"></div>
+
+</section>
+
+
+
+<!-- Faceted Filter & Sort Bar -->
+
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl bg-[#121826] border border-slate-800/90 p-3">
+
+<!-- Platform Facets -->
+
+<div id="platformFacets" class="flex flex-wrap items-center gap-1.5"></div>
+
+
+
+<!-- Station, Playable Toggle, Sort -->
+
+<div class="flex flex-wrap items-center gap-2 shrink-0">
+
+<select id="stationSelect" class="text-xs rounded-lg bg-slate-900 border border-slate-700 text-slate-200 px-2.5 py-1.5 focus:outline-none focus:border-rose-500">
+
+<option value="ALL">すべての放送局・系列</option>
+
+</select>
+
+
+
+<label class="inline-flex items-center gap-1.5 text-xs text-slate-300 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 cursor-pointer select-none hover:border-slate-500 transition">
+
+<input id="playableOnlyCheckbox" type="checkbox" class="accent-rose-500 rounded" />
+
+<span>ページ内再生可のみ</span>
+
+</label>
+
+
+
+<select id="sortSelect" class="text-xs rounded-lg bg-slate-900 border border-slate-700 text-slate-200 px-2.5 py-1.5 focus:outline-none focus:border-rose-500">
+
+<option value="relevance">関連度順 (BM25)</option>
+
+<option value="date_asc">放送日が古い順 (2000→2009)</option>
+
+<option value="date_desc">放送日が新しい順 (2009→2000)</option>
+
+<option value="discovered_desc">AI最新発掘順</option>
+
+</select>
+
+</div>
+
+</section>
+
+
+
+<!-- Active Filter Summary & Result Count -->
+
+<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 px-1">
+
+<div class="flex flex-wrap items-center gap-2">
+
+<span id="resultSummaryText" class="text-slate-200 font-medium">読み込み中...</span>
+
+<span id="sourceModeBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-slate-300 border border-slate-700">全件データ (7,846件)</span>
+
+</div>
+
+<button id="resetAllFiltersBtn" type="button" class="hidden text-rose-400 hover:text-rose-300 underline underline-offset-2">
+
+すべての絞り込みを解除
+
+</button>
+
+</div>
+
+
+
+<!-- Video Grid -->
+
+<section id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></section>
+
+
+
+<!-- Empty State -->
+
+<section id="emptyState" class="hidden rounded-2xl bg-[#121826] border border-slate-800 p-10 text-center space-y-3">
+
+<div class="w-12 h-12 rounded-full bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
+
+<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+
+</div>
+
+<h3 class="text-base font-semibold text-slate-200">一致するニュース映像が見つかりませんでした</h3>
+
+<p class="text-xs text-slate-400 max-w-md mx-auto">キーワードを短くする、OR検索を使う、または年代・プラットフォームの絞り込みを解除してみてください。</p>
+
+<button id="emptyResetBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium transition">条件をリセットする</button>
+
+</section>
+
+
+
+<!-- Load More Button -->
+
+<div id="loadMoreWrap" class="hidden text-center pt-2 pb-8">
+
+<button id="loadMoreBtn" type="button" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+
+さらに表示する
+
+</button>
+
+</div>
+
+</main>
+
+
+
+<!-- Theater Player Modal -->
+
+<div id="playerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+
+<div class="bg-[#0f1523] border border-slate-700/80 rounded-2xl w-full max-w-6xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl">
+
+<!-- Modal Top Bar -->
+
+<div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3">
+
+<div class="flex items-center gap-2 min-w-0">
+
+<span id="modalDateBadge" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0"></span>
+
+<h2 id="modalProgramTitle" class="text-sm sm:text-base font-bold text-white truncate"></h2>
+
+</div>
+
+<div class="flex items-center gap-2 shrink-0">
+
+<button id="modalWatchlistBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+
+お気に入り
+
+</button>
+
+<button id="modalCopyUrlBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+
+URLコピー
+
+</button>
+
+<button id="closePlayerModalBtn" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition" title="閉じる (Esc)">
+
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- Modal Body -->
+
+<div class="flex-1 overflow-y-auto scrollbar-thin grid grid-cols-1 lg:grid-cols-12">
+
+<!-- Left: Video Player & Details -->
+
+<div class="lg:col-span-8 p-4 space-y-4 border-b lg:border-b-0 lg:border-r border-slate-800">
+
+<div id="modalPlayerContainer" class="w-full aspect-video rounded-xl overflow-hidden bg-black border border-slate-800 flex items-center justify-center"></div>
+
+
+
+<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+
+<div class="flex flex-wrap items-center gap-2">
+
+<span id="modalPlatformBadge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700"></span>
+
+<span id="modalSiteDetail"></span>
+
+<span id="modalDiscoveredAt" class="font-mono text-slate-500"></span>
+
+</div>
+
+<a id="modalExternalLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-rose-400 hover:text-rose-300 font-medium">
+
+元サイトで開く
+
+<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+
+</a>
+
+</div>
+
+
+
+<div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5 space-y-2">
+
+<h3 class="text-xs font-semibold text-amber-300 uppercase tracking-wider">動画内容・報道要約</h3>
+
+<p id="modalContentBody" class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></p>
+
+</div>
+
+
+
+<div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-3.5 space-y-1.5">
+
+<h3 class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">AI発掘・判定の根拠</h3>
+
+<p id="modalReasonBody" class="text-xs text-slate-300 leading-relaxed whitespace-pre-wrap"></p>
+
+</div>
+
+</div>
+
+
+
+<!-- Right: Related Videos (BM25 More Like This) -->
+
+<div class="lg:col-span-4 p-4 space-y-3 bg-[#0c111d]">
+
+<div class="flex items-center justify-between">
+
+<h3 class="text-xs font-semibold text-slate-200">関連ニュース映像（BM25類似度）</h3>
+
+<span class="text-[10px] font-mono text-slate-500">More Like This</span>
+
+</div>
+
+<div id="modalRelatedList" class="space-y-2.5"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Live Sync & CSV Import Modal -->
+
+<div id="syncModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+
+<div class="bg-[#111726] border border-slate-700 rounded-2xl w-full max-w-xl p-5 space-y-4 shadow-2xl">
+
+<div class="flex items-center justify-between">
+
+<div>
+
+<h2 class="text-base font-bold text-white">スプレッドシート ライブ同期設定</h2>
+
+<p class="text-xs text-slate-400">AIが常時更新するGoogleスプレッドシートから最新行を自動取得し、BM25転置インデックスを再構築します。</p>
+
+</div>
+
+<button id="closeSyncModalBtn" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+
+</button>
+
+</div>
+
+
+
+<div class="space-y-3 text-xs">
+
+<div>
+
+<label for="sheetUrlInput" class="block text-slate-300 font-medium mb-1">Googleスプレッドシート URL または ID</label>
+
+<input id="sheetUrlInput" type="text" value="2000-2009 日本ニュース映像発掘リスト" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-mono text-[11px] focus:outline-none focus:border-emerald-500" />
+
+<p class="text-[11px] text-slate-500 mt-1">※スプレッドシートの共有設定が「リンクを知っている全員（閲覧者）」の場合、ブラウザから直接最新データを取得できます。</p>
+
+</div>
+
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+<div>
+
+<label for="pollIntervalSelect" class="block text-slate-300 font-medium mb-1">自動更新ポーリング間隔</label>
+
+<select id="pollIntervalSelect" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-emerald-500">
+
+<option value="0">手動のみ</option>
+
+<option value="5">5分ごとに自動同期</option>
+
+<option value="15">15分ごとに自動同期</option>
+
+<option value="30">30分ごとに自動同期</option>
+
+</select>
+
+</div>
+
+<div class="flex items-end">
+
+<button id="runLiveSyncBtn" type="button" class="w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition flex items-center justify-center gap-2">
+
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+
+<span>今すぐ全件ライブ同期</span>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<div id="syncStatusBox" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+
+<div>ステータス: <span id="syncStatusText" class="text-emerald-300 font-medium">全7,846件（スプレッドシート全件スナップショット内蔵・自動同期待機）</span></div>
+
+<div id="syncLastTimeText" class="text-slate-500">最終ライブ同期: 未実行</div>
+
+</div>
+
+
+
+<div class="pt-2 border-t border-slate-800 space-y-2">
+
+<div class="text-slate-300 font-medium">または、スプレッドシートから書き出した CSV を直接読み込む</div>
+
+<label class="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border border-dashed border-slate-600 hover:border-rose-400 bg-slate-900/50 cursor-pointer transition">
+
+<span class="text-slate-200 font-medium">CSVファイルを選択（全7,861件+ 瞬時にインデックス化）</span>
+
+<span class="text-[11px] text-slate-500">Googleスプレッドシートの「ファイル → ダウンロード → カンマ区切り形式(.csv)」に対応</span>
+
+<input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" />
+
+</label>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Toast Notification -->
+
+<div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-100 shadow-2xl"></div>
+
+
+
+<script>
+
+// =========================================================================
+
+// Embedded Grounded Snapshot (Real records from 2000-2009 Japanese News Sheet)
+
+// Format: [url, program, date, site, discovered, content, reason]
+
+// =========================================================================
+
+// 本番環境: Cloudflare R2 の公開URLを設定してください（例: "https://pub-xxxxxxxx.r2.dev"）
+
+const R2_DATA_BASE_URL = "https://pub-a11e3d48142e4d6999bb3f7c03aa811f.r2.dev";
+
+
+
+function openCacheDB() {
+
+return new Promise((resolve, reject) => {
+
+try {
+
+const req = indexedDB.open('newstube_r2_cache_v1', 1);
+
+req.onupgradeneeded = () => req.result.createObjectStore('kv');
+
+req.onsuccess = () => resolve(req.result);
+
+req.onerror = () => reject(req.error);
+
+} catch (e) { reject(e); }
+
+});
+
+}
+
+
+
+async function idbGet(key) {
+
+try {
+
+const db = await openCacheDB();
+
+return await new Promise((resolve) => {
+
+const tx = db.transaction('kv', 'readonly');
+
+const req = tx.objectStore('kv').get(key);
+
+req.onsuccess = () => resolve(req.result || null);
+
+req.onerror = () => resolve(null);
+
+});
+
+} catch (_) { return null; }
+
+}
+
+
+
+async function idbSet(key, val) {
+
+try {
+
+const db = await openCacheDB();
+
+await new Promise((resolve) => {
+
+const tx = db.transaction('kv', 'readwrite');
+
+tx.objectStore('kv').put(val, key);
+
+tx.oncomplete = () => resolve();
+
+tx.onerror = () => resolve();
+
+});
+
+} catch (_) {}
+
+}
+
+
+
+async function loadFromR2() {
+
+const base = R2_DATA_BASE_URL.replace(/\/+$/, '');
+
+if (!base) return null;
+
+const mRes = await fetch(`${base}/data/manifest.json`, { cache: 'no-store' });
+
+if (!mRes.ok) throw new Error(`manifest HTTP ${mRes.status}`);
+
+const manifest = await mRes.json();
+
+
+
+const cached = await idbGet('dataset');
+
+if (cached && cached.updatedAt === manifest.updatedAt && Array.isArray(cached.rows)) {
+
+return { rows: cached.rows, manifest, fromCache: true };
+
+}
+
+
+
+const years = Object.keys(manifest.years || {});
+
+const chunks = await Promise.all(
+
+years.map(y => fetch(`${base}/data/${encodeURIComponent(y)}.json`).then(r => r.ok ? r.json() : []))
+
+);
+
+const rows = chunks.flat();
+
+await idbSet('dataset', { updatedAt: manifest.updatedAt, rows });
+
+return { rows, manifest, fromCache: false };
+
+}
+
+
+
+// =========================================================================
+
+// 1. Japanese Full-Text Search Engine (Normalizer + 2-gram/Word Tokenizer +
+
+// Inverted Index + Field-Weighted Okapi BM25 + Query Parser)
+
+// =========================================================================
+
+const BM25_K1 = 1.2;
+
+const BM25_B = 0.75;
+
+
+
+function normalizeText(str) {
+
+if (!str) return '';
+
+// NFKC normalizes full-width alphanumerics & half-width katakana
+
+let s = String(str).normalize('NFKC').toLowerCase();
+
+// Fold Katakana (U+30A1..U+30F6) to Hiragana (U+3041..U+3096) for kana-insensitive recall
+
+let out = '';
+
+for (let i = 0; i < s.length; i++) {
+
+const code = s.charCodeAt(i);
+
+if (code >= 0x30A1 && code <= 0x30F6) {
+
+out += String.fromCharCode(code - 0x60);
+
+} else {
+
+out += s[i];
+
+}
+
+}
+
+return out;
+
+}
+
+
+
+function tokenize(text, isQuery = false) {
+
+const norm = normalizeText(text);
+
+const tokens = [];
+
+// 1) Alphanumeric / ASCII words (e.g. news23, y2k, 2004, nhk, etc.)
+
+const wordMatches = norm.match(/[a-z0-9]{2,}/g);
+
+if (wordMatches) {
+
+for (let i = 0; i < wordMatches.length; i++) {
+
+tokens.push(wordMatches[i]);
+
+}
+
+}
+
+// 2) Japanese runs (Hiragana + Kanji + Iteration marks) -> Character Bi-grams (2-gram)
+
+const jpRuns = norm.match(/[\u3040-\u309f\u4e00-\u9fffー々]+/g);
+
+if (jpRuns) {
+
+for (let r = 0; r < jpRuns.length; r++) {
+
+const run = jpRuns[r];
+
+if (run.length === 1) {
+
+if (isQuery) tokens.push(run);
+
+else tokens.push(run);
+
+} else {
+
+for (let i = 0; i < run.length - 1; i++) {
+
+tokens.push(run.slice(i, i + 2));
+
+}
+
+}
+
+}
+
+}
+
+return tokens;
+
+}
+
+
+
+class NewsSearchEngine {
+
+constructor() {
+
+this.docs = [];
+
+this.invertedIndex = new Map(); // token -> Array<[docIdx, weightedTf]>
+
+this.docLengths = [];
+
+this.avgDocLength = 1;
+
+this.buildTimeMs = 0;
+
+this.vocabSize = 0;
+
+}
+
+
+
+build(docs) {
+
+const t0 = performance.now();
+
+this.docs = docs;
+
+this.invertedIndex = new Map();
+
+this.docLengths = new Array(docs.length);
+
+let totalLen = 0;
+
+
+
+for (let i = 0; i < docs.length; i++) {
+
+const d = docs[i];
+
+const tfMap = new Map();
+
+let docLen = 0;
+
+
+
+const addField = (text, weight) => {
+
+const toks = tokenize(text, false);
+
+docLen += toks.length;
+
+for (let j = 0; j < toks.length; j++) {
+
+const t = toks[j];
+
+tfMap.set(t, (tfMap.get(t) || 0) + weight);
+
+}
+
+};
+
+
+
+addField(d.program, 3.0);
+
+addField(d.date, 2.5);
+
+addField(d.content, 1.5);
+
+addField(d.reason, 1.0);
+
+addField(d.site, 1.0);
+
+
+
+this.docLengths[i] = Math.max(docLen, 1);
+
+totalLen += this.docLengths[i];
+
+
+
+for (const [token, weightedTf] of tfMap.entries()) {
+
+let list = this.invertedIndex.get(token);
+
+if (!list) {
+
+list = [];
+
+this.invertedIndex.set(token, list);
+
+}
+
+list.push(i, weightedTf);
+
+}
+
+}
+
+
+
+this.avgDocLength = docs.length > 0 ? totalLen / docs.length : 1;
+
+this.vocabSize = this.invertedIndex.size;
+
+this.buildTimeMs = Math.max(0.1, performance.now() - t0);
+
+}
+
+
+
+parseQuery(rawQuery) {
+
+// Supports: "exact phrase", -exclude, OR / |, space-separated AND
+
+const trimmed = (rawQuery || '').trim();
+
+if (!trimmed) return { groups: [], excludes: [], highlightTerms: [] };
+
+
+
+const tokens = [];
+
+const regex = /(-?"[^"]+"|\S+)/g;
+
+let m;
+
+while ((m = regex.exec(trimmed)) !== null) {
+
+tokens.push(m[1]);
+
+}
+
+
+
+const excludes = [];
+
+const groups = [[]]; // Array of AND-clauses combined with OR
+
+const highlightTerms = [];
+
+
+
+for (let i = 0; i < tokens.length; i++) {
+
+const tok = tokens[i];
+
+if (tok === 'OR' || tok === '|') {
+
+if (groups[groups.length - 1].length > 0) {
+
+groups.push([]);
+
+}
+
+continue;
+
+}
+
+if (tok.startsWith('-') && tok.length > 1) {
+
+const cleaned = tok.slice(1).replace(/^"|"$/g, '');
+
+if (cleaned) excludes.push(normalizeText(cleaned));
+
+continue;
+
+}
+
+const isPhrase = tok.startsWith('"') && tok.endsWith('"') && tok.length > 2;
+
+const rawTerm = isPhrase ? tok.slice(1, -1) : tok;
+
+const normTerm = normalizeText(rawTerm);
+
+if (!normTerm) continue;
+
+
+
+groups[groups.length - 1].push({
+
+raw: rawTerm,
+
+norm: normTerm,
+
+isPhrase,
+
+subTokens: tokenize(rawTerm, true)
+
+});
+
+highlightTerms.push(rawTerm);
+
+}
+
+
+
+return {
+
+groups: groups.filter(g => g.length > 0),
+
+excludes,
+
+highlightTerms
+
+};
+
+}
+
+
+
+idf(df) {
+
+const N = this.docs.length;
+
+return Math.log(1 + (N - df + 0.5) / (df + 0.5));
+
+}
+
+
+
+search(rawQuery) {
+
+const t0 = performance.now();
+
+const parsed = this.parseQuery(rawQuery);
+
+if (parsed.groups.length === 0 && parsed.excludes.length === 0) {
+
+return {
+
+results: this.docs.map((d, idx) => ({ doc: d, score: 0, idx })),
+
+parsed,
+
+tokenStats: [],
+
+elapsedMs: Math.max(0.1, performance.now() - t0)
+
+};
+
+}
+
+
+
+const scores = new Map(); // docIdx -> best score across OR groups
+
+const tokenStatsMap = new Map();
+
+
+
+if (parsed.groups.length === 0) {
+
+// Only exclusions
+
+for (let i = 0; i < this.docs.length; i++) scores.set(i, 1);
+
+} else {
+
+for (let g = 0; g < parsed.groups.length; g++) {
+
+const andTerms = parsed.groups[g];
+
+let candidateSet = null;
+
+const groupScores = new Map();
+
+
+
+for (let t = 0; t < andTerms.length; t++) {
+
+const term = andTerms[t];
+
+const termMatches = new Map(); // docIdx -> score for this term
+
+
+
+if (term.subTokens.length === 0) continue;
+
+
+
+for (let s = 0; s < term.subTokens.length; s++) {
+
+const sub = term.subTokens[s];
+
+const postings = this.invertedIndex.get(sub);
+
+const df = postings ? (postings.length >> 1) : 0;
+
+const idfVal = this.idf(df);
+
+if (!tokenStatsMap.has(sub)) {
+
+tokenStatsMap.set(sub, { token: sub, df, idf: idfVal });
+
+}
+
+if (!postings) continue;
+
+
+
+for (let p = 0; p < postings.length; p += 2) {
+
+const docIdx = postings[p];
+
+const tf = postings[p + 1];
+
+const dl = this.docLengths[docIdx];
+
+const bm25 = idfVal * ((tf * (BM25_K1 + 1)) / (tf + BM25_K1 * (1 - BM25_B + BM25_B * (dl / this.avgDocLength))));
+
+termMatches.set(docIdx, (termMatches.get(docIdx) || 0) + bm25);
+
+}
+
+}
+
+
+
+// Exact substring verification for phrases and contiguous bonus for normal terms
+
+const verifiedMatches = new Map();
+
+for (const [docIdx, baseScore] of termMatches.entries()) {
+
+const hay = this.docs[docIdx]._searchNorm;
+
+const hasExact = hay.includes(term.norm);
+
+if (term.isPhrase && !hasExact) continue;
+
+// Require exact substring if term length >= 2 and subTokens > 1 to reduce 2-gram noise, or give strong bonus
+
+if (!hasExact && term.norm.length <= 3) continue;
+
+verifiedMatches.set(docIdx, hasExact ? baseScore * 1.8 : baseScore * 0.55);
+
+}
+
+
+
+if (candidateSet === null) {
+
+candidateSet = new Set(verifiedMatches.keys());
+
+for (const [docIdx, sc] of verifiedMatches.entries()) {
+
+groupScores.set(docIdx, sc);
+
+}
+
+} else {
+
+const nextSet = new Set();
+
+for (const docIdx of candidateSet) {
+
+if (verifiedMatches.has(docIdx)) {
+
+nextSet.add(docIdx);
+
+groupScores.set(docIdx, (groupScores.get(docIdx) || 0) + verifiedMatches.get(docIdx));
+
+}
+
+}
+
+candidateSet = nextSet;
+
+}
+
+if (candidateSet.size === 0) break;
+
+}
+
+
+
+if (candidateSet) {
+
+for (const docIdx of candidateSet) {
+
+const sc = groupScores.get(docIdx) || 0;
+
+scores.set(docIdx, Math.max(scores.get(docIdx) || 0, sc));
+
+}
+
+}
+
+}
+
+}
+
+
+
+// Apply NOT exclusions
+
+const results = [];
+
+for (const [docIdx, score] of scores.entries()) {
+
+const doc = this.docs[docIdx];
+
+let excluded = false;
+
+for (let e = 0; e < parsed.excludes.length; e++) {
+
+if (doc._searchNorm.includes(parsed.excludes[e])) {
+
+excluded = true;
+
+break;
+
+}
+
+}
+
+if (!excluded) {
+
+results.push({ doc, score, idx: docIdx });
+
+}
+
+}
+
+
+
+return {
+
+results,
+
+parsed,
+
+tokenStats: Array.from(tokenStatsMap.values()).sort((a, b) => b.idf - a.idf),
+
+elapsedMs: Math.max(0.1, performance.now() - t0)
+
+};
+
+}
+
+
+
+findRelated(targetDoc, limit = 5) {
+
+// Compute More Like This using high-IDF tokens from targetDoc's program + content
+
+const toks = tokenize(targetDoc.program + ' ' + targetDoc.content.slice(0, 180), false);
+
+const unique = Array.from(new Set(toks))
+
+.map(t => ({ t, df: ((this.invertedIndex.get(t) || []).length >> 1) }))
+
+.filter(x => x.df >= 2 && x.df < this.docs.length * 0.25)
+
+.sort((a, b) => a.df - b.df)
+
+.slice(0, 18);
+
+
+
+const simScores = new Map();
+
+for (let i = 0; i < unique.length; i++) {
+
+const { t, df } = unique[i];
+
+const idfVal = this.idf(df);
+
+const postings = this.invertedIndex.get(t) || [];
+
+for (let p = 0; p < postings.length; p += 2) {
+
+const docIdx = postings[p];
+
+if (this.docs[docIdx].id === targetDoc.id) continue;
+
+simScores.set(docIdx, (simScores.get(docIdx) || 0) + idfVal);
+
+}
+
+}
+
+
+
+return Array.from(simScores.entries())
+
+.sort((a, b) => b[1] - a[1])
+
+.slice(0, limit)
+
+.map(([docIdx, score]) => ({ doc: this.docs[docIdx], score }));
+
+}
+
+}
+
+
+
+// =========================================================================
+
+// 2. Data Normalization & Station / Platform Classification
+
+// =========================================================================
+
+function extractYouTubeId(url) {
+
+if (!url) return null;
+
+const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+
+return m ? m[1] : null;
+
+}
+
+
+
+function extractNicoId(url) {
+
+if (!url) return null;
+
+const m = url.match(/nicovideo\.jp\/watch\/((?:sm|nm|so)\d+)/);
+
+return m ? m[1] : null;
+
+}
+
+
+
+function extractArchiveId(url) {
+
+if (!url) return null;
+
+const m = url.match(/archive\.org\/details\/([^/?#]+)/);
+
+return m ? m[1] : null;
+
+}
+
+
+
+function extractDailymotionId(url) {
+
+if (!url) return null;
+
+const m = url.match(/dailymotion\.com\/video\/([a-zA-Z0-9]+)/);
+
+return m ? m[1] : null;
+
+}
+
+
+
+function classifyPlatform(url, site) {
+
+const u = (url || '').toLowerCase();
+
+const s = (site || '');
+
+if (u.includes('youtube.com') || u.includes('youtu.be') || s.startsWith('YouTube')) return 'YouTube';
+
+if (u.includes('web.archive.org') || s.includes('Wayback')) return 'Wayback Machine';
+
+if (u.includes('archive.org') || s.includes('Internet Archive')) return 'Internet Archive';
+
+if (u.includes('fc2.com') || s.includes('FC2')) return 'FC2動画';
+
+if (u.includes('nicovideo.jp') || s.includes('ニコニコ')) return 'ニコニコ動画';
+
+return 'その他';
+
+}
+
+
+
+function classifyStation(program) {
+
+const p = program || '';
+
+if (/NHK|おはよう日本|ニュース7|ニュースウオッチ9/.test(p)) return 'NHK';
+
+if (/日本テレビ|日テレ|NNN|ニュースプラス1|Newsリアルタイム|TeNY|読売テレビ|中京テレビ|NIB|STV/.test(p)) return '日本テレビ系';
+
+if (/TBS|JNN|NEWS23|ニュースの森|イブニング|MBC|MBS|CBC|RKB|HBC/.test(p)) return 'TBS系';
+
+if (/フジテレビ|FNN|スーパーニュース|報道2001|産経テレニュース|NST|カンテレ|関西テレビ|OHK|東海テレビ/.test(p)) return 'フジテレビ系';
+
+if (/テレビ朝日|テレ朝|ANN|報道ステーション|ニュースステーション|サンデープロジェクト|朝まで生テレビ|ABC|メ〜テレ/.test(p)) return 'テレビ朝日系';
+
+if (/テレビ東京|テレ東|TXN|ワールドビジネスサテライト|WBS|ガイアの夜明け/.test(p)) return 'テレビ東京系';
+
+if (/TOKYO MX|東京MX/.test(p)) return 'TOKYO MX';
+
+return '地方局・その他';
+
+}
+
+
+
+function parseRecord(raw, idx) {
+
+const rawUrl = (raw[0] || '').trim();
+
+const hlMatch = rawUrl.match(/HYPERLINK\s*\(\s*"([^"]+)"/i);
+
+const url = hlMatch ? hlMatch[1].trim() : rawUrl;
+
+const program = (raw[1] || '番組名未特定').trim();
+
+const date = (raw[2] || '').trim();
+
+const site = (raw[3] || '').trim();
+
+const discovered = (raw[4] || '').trim();
+
+const content = (raw[5] || '').trim();
+
+const reason = (raw[6] || '').trim();
+
+
+
+const ym = date.match(/(19\d\d|20\d\d)/);
+
+const year = ym ? ym[1] : '不明';
+
+// Sortable date key YYYY-MM-DD
+
+const dm = date.match(/(19\d\d|20\d\d)[^\d]?(\d{1,2})?[^\d]?(\d{1,2})?/);
+
+const sortDate = dm
+
+? `${dm[1]}-${String(dm[2] || '01').padStart(2, '0')}-${String(dm[3] || '01').padStart(2, '0')}`
+
+: '0000-00-00';
+
+
+
+const rawCap = (raw[7] || '').trim();
+
+const capFormulaMatch = rawCap.match(/IMAGE\s*\(\s*"([^"]+)"/i);
+
+const captureUrl = capFormulaMatch ? capFormulaMatch[1].trim() : rawCap;
+
+const ytId = extractYouTubeId(url);
+
+const nicoId = extractNicoId(url);
+
+const archiveId = extractArchiveId(url);
+
+const dmId = extractDailymotionId(url);
+
+const platform = classifyPlatform(url, site);
+
+const station = classifyStation(program);
+
+
+
+const thumbCandidates = [];
+
+if (captureUrl && captureUrl.startsWith('http')) {
+
+const gdriveMatch = captureUrl.match(/(?:lh3\.googleusercontent\.com\/d\/|drive\.google\.com\/(?:file\/d\/|thumbnail\?id=|uc\?[^#]*id=))([a-zA-Z0-9_-]{15,})/);
+
+if (gdriveMatch) {
+
+const gid = gdriveMatch[1];
+
+const lh3 = `https://lh3.googleusercontent.com/d/${gid}=w640`;
+
+const driveUc = `https://drive.google.com/uc?export=view&id=${gid}`;
+
+// Proxy first to avoid cross-origin/cookie 403s on Google Drive images, then direct fallbacks
+
+thumbCandidates.push(`https://wsrv.nl/?url=${encodeURIComponent(lh3)}&w=640&output=webp`);
+
+thumbCandidates.push(`https://wsrv.nl/?url=${encodeURIComponent(driveUc)}&w=640&output=webp`);
+
+thumbCandidates.push(lh3);
+
+thumbCandidates.push(`https://drive.google.com/thumbnail?id=${gid}&sz=w640`);
+
+} else {
+
+// Non-Drive H-column images (Niconico, Bilibili, NHK, KBS, etc.): proxy first to bypass hotlink/referer blocks, then direct
+
+if (!captureUrl.includes('i.ytimg.com')) {
+
+thumbCandidates.push(`https://wsrv.nl/?url=${encodeURIComponent(captureUrl)}&w=640&output=webp`);
+
+}
+
+thumbCandidates.push(captureUrl);
+
+}
+
+}
+
+if (ytId) {
+
+const ytThumb = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+
+if (!thumbCandidates.includes(ytThumb)) thumbCandidates.push(ytThumb);
+
+} else if (archiveId) {
+
+thumbCandidates.push(`https://archive.org/services/img/${encodeURIComponent(archiveId)}`);
+
+} else if (dmId) {
+
+thumbCandidates.push(`https://www.dailymotion.com/thumbnail/video/${encodeURIComponent(dmId)}`);
+
+}
+
+const thumbUrl = thumbCandidates[0] || null;
+
+const thumbFallbacks = thumbCandidates.slice(1);
+
+
+
+return {
+
+id: `doc_${idx}_${url.slice(-10)}`,
+
+url,
+
+program,
+
+date,
+
+year,
+
+sortDate,
+
+site,
+
+platform,
+
+station,
+
+discovered,
+
+content,
+
+reason,
+
+captureUrl,
+
+ytId,
+
+nicoId,
+
+archiveId,
+
+dmId,
+
+thumbUrl,
+
+thumbFallbacks,
+
+playable: Boolean(ytId || nicoId || archiveId || dmId),
+
+_searchNorm: normalizeText(`${program} ${date} ${site} ${content} ${reason}`)
+
+};
+
+}
+
+
+
+// RFC-4180 CSV parser (handles quoted fields with newlines & escaped quotes)
+
+function parseCSV(text) {
+
+const rows = [];
+
+let row = [];
+
+let field = '';
+
+let inQuotes = false;
+
+
+
+for (let i = 0; i < text.length; i++) {
+
+const c = text[i];
+
+if (inQuotes) {
+
+if (c === '"') {
+
+if (text[i + 1] === '"') {
+
+field += '"';
+
+i++;
+
+} else {
+
+inQuotes = false;
+
+}
+
+} else {
+
+field += c;
+
+}
+
+} else {
+
+if (c === '"') {
+
+inQuotes = true;
+
+} else if (c === ',') {
+
+row.push(field);
+
+field = '';
+
+} else if (c === '\n') {
+
+row.push(field);
+
+rows.push(row);
+
+row = [];
+
+field = '';
+
+} else if (c === '\r') {
+
+// ignore CR
+
+} else {
+
+field += c;
+
+}
+
+}
+
+}
+
+if (field.length > 0 || row.length > 0) {
+
+row.push(field);
+
+rows.push(row);
+
+}
+
+return rows;
+
+}
+
+
+
+function recordsFromCSV(csvText) {
+
+const rows = parseCSV(csvText);
+
+if (rows.length < 2) return [];
+
+const header = rows[0].map(h => (h || '').trim());
+
+const iUrl = header.findIndex(h => /URL/i.test(h));
+
+const iReason = header.findIndex(h => h.includes('根拠'));
+
+const iContent = header.findIndex(h => h.includes('内容'));
+
+const iProgram = header.findIndex(h => h.includes('番組'));
+
+const iDate = header.findIndex(h => h.includes('放送日'));
+
+const iSite = header.findIndex(h => h.includes('サイト'));
+
+const iDisc = header.findIndex(h => h.includes('発掘日時'));
+
+const iCap = header.findIndex(h => h.includes('キャプチャ') || h.includes('画像'));
+
+
+
+const urlCol = iUrl >= 0 ? iUrl : 0;
+
+const reasonCol = iReason >= 0 ? iReason : 1;
+
+const contentCol = iContent >= 0 ? iContent : 2;
+
+const progCol = iProgram >= 0 ? iProgram : 3;
+
+const dateCol = iDate >= 0 ? iDate : 4;
+
+const siteCol = iSite >= 0 ? iSite : 5;
+
+const discCol = iDisc >= 0 ? iDisc : 6;
+
+
+
+const seen = new Set();
+
+const docs = [];
+
+for (let r = 1; r < rows.length; r++) {
+
+const line = rows[r];
+
+const url = (line[urlCol] || '').trim();
+
+if (!url || !url.startsWith('http') || seen.has(url)) continue;
+
+seen.add(url);
+
+docs.push(parseRecord([
+
+url,
+
+line[progCol] || '',
+
+line[dateCol] || '',
+
+line[siteCol] || '',
+
+line[discCol] || '',
+
+line[contentCol] || '',
+
+line[reasonCol] || '',
+
+(iCap >= 0 ? line[iCap] : line[7]) || ''
+
+], docs.length));
+
+}
+
+return docs;
+
+}
+
+
+
+// =========================================================================
+
+// 3. Application State
+
+// =========================================================================
+
+const engine = new NewsSearchEngine();
+
+const PAGE_SIZE = 24;
+
+const YEARS = ['2000','2001','2002','2003','2004','2005','2006','2007','2008','2009'];
+
+
+
+const state = {
+
+query: '',
+
+year: 'ALL',
+
+platform: 'ALL',
+
+station: 'ALL',
+
+playableOnly: false,
+
+watchlistOnly: false,
+
+sort: 'relevance',
+
+pageLimit: PAGE_SIZE,
+
+watchlist: new Set(),
+
+activeModalDoc: null,
+
+sourceMode: 'snapshot', // 'snapshot' | 'live' | 'csv'
+
+lastSyncAt: null,
+
+pollTimerId: null,
+
+inspectorOpen: false
+
+};
+
+
+
+function loadWatchlist() {
+
+try {
+
+const saved = localStorage.getItem('newstube_watchlist_v1');
+
+if (saved) {
+
+const arr = JSON.parse(saved);
+
+if (Array.isArray(arr)) state.watchlist = new Set(arr);
+
+}
+
+} catch (_) {}
+
+}
+
+
+
+function saveWatchlist() {
+
+try {
+
+localStorage.setItem('newstube_watchlist_v1', JSON.stringify(Array.from(state.watchlist)));
+
+} catch (_) {}
+
+updateWatchlistBadge();
+
+}
+
+
+
+// =========================================================================
+
+// 4. HTML Escaping, KWIC Snippet Extraction & Highlighting
+
+// =========================================================================
+
+function escapeHtml(str) {
+
+return String(str || '')
+
+.replace(/&/g, '&amp;')
+
+.replace(/</g, '&lt;')
+
+.replace(/>/g, '&gt;')
+
+.replace(/"/g, '&quot;')
+
+.replace(/'/g, '&#39;');
+
+}
+
+
+
+function highlightText(text, terms) {
+
+const safe = escapeHtml(text);
+
+if (!terms || terms.length === 0) return safe;
+
+const escapedTerms = terms
+
+.filter(t => t && t.length >= 1)
+
+.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+
+.sort((a, b) => b.length - a.length);
+
+if (escapedTerms.length === 0) return safe;
+
+const re = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
+
+return safe.replace(re, '<mark class="hl">$1</mark>');
+
+}
+
+
+
+function extractKwicSnippet(text, terms, maxLen = 135) {
+
+if (!text) return '';
+
+if (!terms || terms.length === 0) {
+
+return text.length > maxLen ? text.slice(0, maxLen) + '…' : text;
+
+}
+
+const lower = normalizeText(text);
+
+let hitPos = -1;
+
+for (let i = 0; i < terms.length; i++) {
+
+const pos = lower.indexOf(normalizeText(terms[i]));
+
+if (pos >= 0 && (hitPos === -1 || pos < hitPos)) hitPos = pos;
+
+}
+
+if (hitPos === -1 || hitPos < 35) {
+
+return text.length > maxLen ? text.slice(0, maxLen) + '…' : text;
+
+}
+
+const start = Math.max(0, hitPos - 30);
+
+const end = Math.min(text.length, start + maxLen);
+
+return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+
+}
+
+
+
+// =========================================================================
+
+// 5. Rendering Functions
+
+// =========================================================================
+
+let toastTimer = null;
+
+function showToast(msg) {
+
+const el = document.getElementById('toast');
+
+el.textContent = msg;
+
+el.classList.remove('hidden');
+
+if (toastTimer) clearTimeout(toastTimer);
+
+toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+
+}
+
+
+
+function updateWatchlistBadge() {
+
+const badge = document.getElementById('watchlistCountBadge');
+
+badge.textContent = String(state.watchlist.size);
+
+const btn = document.getElementById('watchlistToggleBtn');
+
+if (state.watchlistOnly) {
+
+btn.classList.add('bg-rose-600/30', 'border-rose-500/60', 'text-rose-200');
+
+} else {
+
+btn.classList.remove('bg-rose-600/30', 'border-rose-500/60', 'text-rose-200');
+
+}
+
+}
+
+
+
+function populateStationOptions() {
+
+const sel = document.getElementById('stationSelect');
+
+const current = state.station;
+
+const counts = new Map();
+
+for (let i = 0; i < engine.docs.length; i++) {
+
+const st = engine.docs[i].station;
+
+counts.set(st, (counts.get(st) || 0) + 1);
+
+}
+
+const order = ['NHK', '日本テレビ系', 'TBS系', 'フジテレビ系', 'テレビ朝日系', 'テレビ東京系', 'TOKYO MX', '地方局・その他'];
+
+sel.innerHTML = `<option value="ALL">すべての放送局・系列 (${engine.docs.length})</option>`;
+
+for (const st of order) {
+
+const c = counts.get(st) || 0;
+
+if (c > 0) {
+
+const opt = document.createElement('option');
+
+opt.value = st;
+
+opt.textContent = `${st} (${c})`;
+
+sel.appendChild(opt);
+
+}
+
+}
+
+sel.value = current;
+
+}
+
+
+
+function renderAll() {
+
+// 1. Run BM25 Search
+
+const searchRes = engine.search(state.query);
+
+let pool = searchRes.results;
+
+
+
+// Apply watchlist filter first if active
+
+if (state.watchlistOnly) {
+
+pool = pool.filter(r => state.watchlist.has(r.doc.url));
+
+}
+
+// Apply station & playable filters before computing timeline & platform facets
+
+const basePool = pool.filter(r => {
+
+if (state.station !== 'ALL' && r.doc.station !== state.station) return false;
+
+if (state.playableOnly && !r.doc.playable) return false;
+
+return true;
+
+});
+
+
+
+// 2. Compute Dynamic Year Facets (respecting platform)
+
+const yearCounts = {};
+
+YEARS.forEach(y => yearCounts[y] = 0);
+
+const yearFacetPool = basePool.filter(r => state.platform === 'ALL' || r.doc.platform === state.platform);
+
+for (let i = 0; i < yearFacetPool.length; i++) {
+
+const y = yearFacetPool[i].doc.year;
+
+if (yearCounts[y] !== undefined) yearCounts[y]++;
+
+}
+
+renderTimeline(yearCounts);
+
+
+
+// 3. Compute Dynamic Platform Facets (respecting year)
+
+const platCounts = new Map();
+
+const platFacetPool = basePool.filter(r => state.year === 'ALL' || r.doc.year === state.year);
+
+for (let i = 0; i < platFacetPool.length; i++) {
+
+const p = platFacetPool[i].doc.platform;
+
+platCounts.set(p, (platCounts.get(p) || 0) + 1);
+
+}
+
+renderPlatformFacets(platCounts, platFacetPool.length);
+
+
+
+// 4. Final Filtered List
+
+let finalList = basePool.filter(r => {
+
+if (state.year !== 'ALL' && r.doc.year !== state.year) return false;
+
+if (state.platform !== 'ALL' && r.doc.platform !== state.platform) return false;
+
+return true;
+
+});
+
+
+
+// 5. Sort
+
+if (state.sort === 'relevance') {
+
+if (state.query.trim()) {
+
+finalList.sort((a, b) => b.score - a.score || b.doc.sortDate.localeCompare(a.doc.sortDate));
+
+} else {
+
+// Default browsing: playable YouTube first, then chronological mix
+
+finalList.sort((a, b) => (b.doc.playable ? 1 : 0) - (a.doc.playable ? 1 : 0) || a.doc.sortDate.localeCompare(b.doc.sortDate));
+
+}
+
+} else if (state.sort === 'date_asc') {
+
+finalList.sort((a, b) => a.doc.sortDate.localeCompare(b.doc.sortDate));
+
+} else if (state.sort === 'date_desc') {
+
+finalList.sort((a, b) => b.doc.sortDate.localeCompare(a.doc.sortDate));
+
+} else if (state.sort === 'discovered_desc') {
+
+finalList.sort((a, b) => b.doc.discovered.localeCompare(a.doc.discovered));
+
+}
+
+
+
+// 6. Update Metrics & Inspector
+
+document.getElementById('engineStatsStrip').textContent =
+
+`索引: ${engine.docs.length.toLocaleString()}件 / ${engine.vocabSize.toLocaleString()}語 (${engine.buildTimeMs.toFixed(1)}ms) ・ 検索: ${searchRes.elapsedMs.toFixed(1)}ms`;
+
+
+
+renderInspector(searchRes, finalList.length);
+
+
+
+const summaryEl = document.getElementById('resultSummaryText');
+
+const qLabel = state.query.trim() ? `「${state.query.trim()}」の検索結果: ` : '';
+
+summaryEl.textContent = `${qLabel}${finalList.length.toLocaleString()} 件のニュース映像`;
+
+
+
+const hasAnyFilter = Boolean(
+
+state.query.trim() || state.year !== 'ALL' || state.platform !== 'ALL' ||
+
+state.station !== 'ALL' || state.playableOnly || state.watchlistOnly
+
+);
+
+document.getElementById('resetAllFiltersBtn').classList.toggle('hidden', !hasAnyFilter);
+
+
+
+// 7. Render Grid
+
+renderVideoGrid(finalList, searchRes.parsed.highlightTerms);
+
+}
+
+
+
+function renderTimeline(yearCounts) {
+
+const container = document.getElementById('timelineBars');
+
+const maxCount = Math.max(1, ...Object.values(yearCounts));
+
+let html = '';
+
+for (const y of YEARS) {
+
+const cnt = yearCounts[y] || 0;
+
+const pct = Math.max(cnt > 0 ? 12 : 4, Math.round((cnt / maxCount) * 100));
+
+const active = state.year === y;
+
+const barColor = active
+
+? 'bg-gradient-to-t from-rose-600 to-amber-400 shadow-lg shadow-rose-500/30'
+
+: (cnt > 0 ? 'bg-slate-700/90 group-hover:bg-rose-500/70' : 'bg-slate-800/50');
+
+html += `
+
+<button type="button" data-year="${y}" class="year-bar-btn group flex flex-col items-center justify-end h-full gap-1 focus:outline-none">
+
+<span class="text-[10px] font-mono ${active ? 'text-amber-300 font-bold' : 'text-slate-400 group-hover:text-slate-200'}">${cnt}</span>
+
+<div class="w-full max-w-[44px] flex-1 flex items-end">
+
+<div class="w-full rounded-t-md transition-all duration-200 ${barColor}" style="height: ${pct}%"></div>
+
+</div>
+
+<span class="text-[10px] sm:text-xs font-mono ${active ? 'text-white font-bold' : 'text-slate-400 group-hover:text-white'}">${y}</span>
+
+</button>
+
+`;
+
+}
+
+container.innerHTML = html;
+
+
+
+const label = document.getElementById('activeYearLabel');
+
+const resetBtn = document.getElementById('resetYearBtn');
+
+if (state.year !== 'ALL') {
+
+label.textContent = `${state.year}年のみ表示中`;
+
+label.classList.remove('hidden');
+
+resetBtn.classList.remove('hidden');
+
+} else {
+
+label.classList.add('hidden');
+
+resetBtn.classList.add('hidden');
+
+}
+
+}
+
+
+
+function renderPlatformFacets(platCounts, totalCount) {
+
+const container = document.getElementById('platformFacets');
+
+const platforms = ['ALL', 'YouTube', 'Wayback Machine', 'Internet Archive', 'FC2動画', 'ニコニコ動画', 'その他'];
+
+let html = '';
+
+for (const p of platforms) {
+
+const count = p === 'ALL' ? totalCount : (platCounts.get(p) || 0);
+
+if (p !== 'ALL' && count === 0 && state.platform !== p) continue;
+
+const active = state.platform === p;
+
+const cls = active
+
+? 'bg-rose-600 text-white border-rose-500 shadow-sm'
+
+: 'bg-slate-900/90 hover:bg-slate-800 text-slate-300 border-slate-700/80';
+
+html += `
+
+<button type="button" data-platform="${p}" class="platform-facet-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border transition ${cls}">
+
+<span>${p === 'ALL' ? 'すべて' : p}</span>
+
+<span class="font-mono text-[10px] opacity-75">${count}</span>
+
+</button>
+
+`;
+
+}
+
+container.innerHTML = html;
+
+}
+
+
+
+function renderInspector(searchRes, hitCount) {
+
+const qEl = document.getElementById('inspectorQueryInfo');
+
+const idxEl = document.getElementById('inspectorIndexInfo');
+
+
+
+if (!state.query.trim()) {
+
+qEl.innerHTML = `<div class="text-slate-400">検索語未入力（ブラウズモード）</div><div>例: <span class="text-amber-300">小泉 郵政</span> / <span class="text-amber-300">地震 OR 台風</span> / <span class="text-amber-300">新潟 -天気</span></div>`;
+
+} else {
+
+const groupStr = searchRes.parsed.groups
+
+.map(g => '(' + g.map(t => (t.isPhrase ? `"${escapeHtml(t.norm)}"` : escapeHtml(t.norm))).join(' AND ') + ')')
+
+.join(' OR ');
+
+const excStr = searchRes.parsed.excludes.length > 0
+
+? ` / 除外: ${searchRes.parsed.excludes.map(e => '-' + escapeHtml(e)).join(', ')}`
+
+: '';
+
+qEl.innerHTML = `
+
+<div>正規化構文: <span class="text-amber-300">${groupStr || 'なし'}</span><span class="text-rose-300">${excStr}</span></div>
+
+<div>ヒット件数: <span class="text-emerald-300">${hitCount}件</span> (${searchRes.elapsedMs.toFixed(2)}ms)</div>
+
+`;
+
+}
+
+
+
+const topTokens = searchRes.tokenStats.slice(0, 6)
+
+.map(t => `<span class="inline-block px-1.5 py-0.5 rounded bg-slate-800 text-amber-200 mr-1 mb-1">${escapeHtml(t.token)} <span class="text-slate-400">df:${t.df} idf:${t.idf.toFixed(2)}</span></span>`)
+
+.join('');
+
+
+
+idxEl.innerHTML = `
+
+<div>文書数 N = <span class="text-white">${engine.docs.length}</span> / 転置索引語彙 = <span class="text-white">${engine.vocabSize.toLocaleString()}</span> / 平均長 = <span class="text-white">${engine.avgDocLength.toFixed(1)}</span></div>
+
+<div class="pt-1">${topTokens || '<span class="text-slate-500">検索時にトークン別IDF重みを表示します</span>'}</div>
+
+`;
+
+}
+
+
+
+window.handleThumbError = function(img) {
+
+const list = (img.getAttribute('data-fallbacks') || '').split(';;').filter(Boolean);
+
+const idx = Number(img.getAttribute('data-fb-idx') || '0');
+
+if (idx < list.length) {
+
+img.setAttribute('data-fb-idx', String(idx + 1));
+
+img.src = list[idx];
+
+} else {
+
+img.style.display = 'none';
+
+}
+
+};
+
+
+
+function buildThumbnailHtml(doc) {
+
+const fallbackCard = `
+
+<div class="w-full h-full bg-gradient-to-br from-slate-900 via-[#151c2e] to-rose-950/70 scanlines p-3.5 flex flex-col justify-between">
+
+<div class="flex items-center justify-between text-[10px] font-mono text-slate-300/80">
+
+<span class="px-1.5 py-0.5 rounded bg-black/40 border border-white/10">BROADCAST</span>
+
+<span>${escapeHtml(doc.station)}</span>
+
+</div>
+
+<div class="my-auto text-center px-2">
+
+<div class="text-lg font-mono font-bold tracking-wider text-amber-300/95">${escapeHtml(doc.date || doc.year)}</div>
+
+<div class="text-[11px] text-slate-200/90 line-clamp-2 mt-1">${escapeHtml(doc.program)}</div>
+
+</div>
+
+<div class="h-1"></div>
+
+</div>
+
+`;
+
+if (doc.thumbUrl) {
+
+return `
+
+${fallbackCard}
+
+<img
+
+src="${escapeHtml(doc.thumbUrl)}"
+
+data-fallbacks="${escapeHtml((doc.thumbFallbacks || []).join(';;'))}"
+
+data-fb-idx="0"
+
+alt="${escapeHtml(doc.program)}"
+
+loading="lazy"
+
+referrerpolicy="no-referrer"
+
+onerror="window.handleThumbError(this)"
+
+class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-300"
+
+/>
+
+<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none"></div>
+
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition pointer-events-none">
+
+<div class="w-12 h-12 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-xl">
+
+<svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+// Styled archive VHS / broadcast card thumbnail for Wayback, Archive, FC2, Nico
+
+const gradMap = {
+
+'Wayback Machine': 'from-indigo-950 via-slate-900 to-cyan-950',
+
+'Internet Archive': 'from-slate-900 via-zinc-900 to-amber-950',
+
+'FC2動画': 'from-rose-950 via-slate-900 to-purple-950',
+
+'ニコニコ動画': 'from-slate-900 via-neutral-900 to-emerald-950',
+
+'その他': 'from-slate-900 via-slate-800 to-slate-950'
+
+};
+
+const grad = gradMap[doc.platform] || gradMap['その他'];
+
+return `
+
+<div class="w-full h-full bg-gradient-to-br ${grad} scanlines p-3.5 flex flex-col justify-between">
+
+<div class="flex items-center justify-between text-[10px] font-mono text-slate-300/80">
+
+<span class="px-1.5 py-0.5 rounded bg-black/40 border border-white/10">ARCHIVE TAPE</span>
+
+<span>${escapeHtml(doc.station)}</span>
+
+</div>
+
+<div class="my-auto text-center px-2">
+
+<div class="text-lg font-mono font-bold tracking-wider text-amber-300/95">${escapeHtml(doc.date || doc.year)}</div>
+
+<div class="text-[11px] text-slate-200/90 line-clamp-2 mt-1">${escapeHtml(doc.program)}</div>
+
+</div>
+
+<div class="h-1"></div>
+
+</div>
+
+`;
+
+}
+
+
+
+function renderVideoGrid(list, highlightTerms) {
+
+const grid = document.getElementById('videoGrid');
+
+const empty = document.getElementById('emptyState');
+
+const loadMoreWrap = document.getElementById('loadMoreWrap');
+
+const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+
+
+if (list.length === 0) {
+
+grid.innerHTML = '';
+
+empty.classList.remove('hidden');
+
+loadMoreWrap.classList.add('hidden');
+
+return;
+
+}
+
+
+
+empty.classList.add('hidden');
+
+const visible = list.slice(0, state.pageLimit);
+
+let html = '';
+
+
+
+for (let i = 0; i < visible.length; i++) {
+
+const { doc, score } = visible[i];
+
+const saved = state.watchlist.has(doc.url);
+
+const snippet = extractKwicSnippet(doc.content, highlightTerms, 118);
+
+const platBadgeColor = doc.platform === 'YouTube'
+
+? 'bg-red-600/90 text-white'
+
+: (doc.platform === 'ニコニコ動画' ? 'bg-emerald-600/90 text-white' : 'bg-slate-900/90 text-slate-200 border border-slate-600/70');
+
+
+
+html += `
+
+<article data-doc-id="${escapeHtml(doc.id)}" class="video-card group rounded-2xl bg-[#121826] border border-slate-800/90 hover:border-rose-500/50 overflow-hidden flex flex-col cursor-pointer transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/40">
+
+<div class="relative aspect-video bg-slate-950 overflow-hidden">
+
+${buildThumbnailHtml(doc)}
+
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/75 text-amber-300 border border-amber-400/30 backdrop-blur-sm">
+
+${escapeHtml(doc.date || doc.year)}
+
+</span>
+
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded text-[10px] font-semibold ${platBadgeColor}">
+
+${escapeHtml(doc.platform)}
+
+</span>
+
+${score > 0 ? `<span class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/25 text-amber-200 border border-amber-400/40 backdrop-blur-sm">BM25 ${score.toFixed(1)}</span>` : ''}
+
+</div>
+
+
+
+<div class="p-3.5 flex-1 flex flex-col gap-2">
+
+<div class="flex items-start justify-between gap-2">
+
+<h3 class="text-sm font-bold text-slate-100 group-hover:text-rose-300 transition line-clamp-2 leading-snug">
+
+${highlightText(doc.program, highlightTerms)}
+
+</h3>
+
+<button type="button" data-save-url="${escapeHtml(doc.url)}" class="card-save-btn shrink-0 p-1 rounded-lg hover:bg-slate-800 transition ${saved ? 'text-rose-400' : 'text-slate-500 hover:text-slate-200'}" title="${saved ? '保存済み' : 'お気に入りに保存'}">
+
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+
+</button>
+
+</div>
+
+
+
+<p class="text-xs text-slate-400 line-clamp-3 leading-relaxed">
+
+${highlightText(snippet, highlightTerms)}
+
+</p>
+
+
+
+<div class="mt-auto pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+
+<span class="truncate max-w-[60%]">${escapeHtml(doc.station)}</span>
+
+<span class="font-mono shrink-0">${doc.playable ? '▶ 再生可' : '↗ 外部視聴'}</span>
+
+</div>
+
+</div>
+
+</article>
+
+`;
+
+}
+
+
+
+grid.innerHTML = html;
+
+
+
+if (list.length > state.pageLimit) {
+
+loadMoreWrap.classList.remove('hidden');
+
+loadMoreBtn.textContent = `さらに表示する（残り ${(list.length - state.pageLimit).toLocaleString()} 件）`;
+
+} else {
+
+loadMoreWrap.classList.add('hidden');
+
+}
+
+}
+
+
+
+// =========================================================================
+
+// 6. Theater Player Modal & Related Videos
+
+// =========================================================================
+
+function openPlayerModal(doc) {
+
+state.activeModalDoc = doc;
+
+const modal = document.getElementById('playerModal');
+
+document.getElementById('modalDateBadge').textContent = doc.date || doc.year;
+
+document.getElementById('modalProgramTitle').textContent = doc.program;
+
+document.getElementById('modalPlatformBadge').textContent = doc.platform;
+
+document.getElementById('modalSiteDetail').textContent = doc.site;
+
+document.getElementById('modalDiscoveredAt').textContent = doc.discovered ? `発掘: ${doc.discovered}` : '';
+
+document.getElementById('modalExternalLink').href = doc.url;
+
+
+
+const terms = engine.parseQuery(state.query).highlightTerms;
+
+document.getElementById('modalContentBody').innerHTML = highlightText(doc.content || '記載なし', terms);
+
+document.getElementById('modalReasonBody').innerHTML = highlightText(doc.reason || '※高速起動用の全件スナップショット表示中です。「ライブ同期」またはCSV読み込みを実行するとAI判定根拠と動画内容の全文が表示されます。', terms);
+
+
+
+// Update save button
+
+updateModalSaveBtn();
+
+
+
+// Embed player
+
+const playerBox = document.getElementById('modalPlayerContainer');
+
+if (doc.ytId) {
+
+playerBox.innerHTML = `
+
+<iframe
+
+class="w-full h-full"
+
+src="https://www.youtube.com/embed/${doc.ytId}?rel=0"
+
+title="${escapeHtml(doc.program)}"
+
+frameborder="0"
+
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+
+allowfullscreen
+
+></iframe>
+
+`;
+
+} else if (doc.nicoId) {
+
+playerBox.innerHTML = `
+
+<iframe
+
+class="w-full h-full"
+
+src="https://embed.nicovideo.jp/watch/${doc.nicoId}"
+
+title="${escapeHtml(doc.program)}"
+
+frameborder="0"
+
+allowfullscreen
+
+></iframe>
+
+`;
+
+} else if (doc.archiveId) {
+
+playerBox.innerHTML = `
+
+<iframe
+
+class="w-full h-full"
+
+src="https://archive.org/embed/${encodeURIComponent(doc.archiveId)}"
+
+title="${escapeHtml(doc.program)}"
+
+frameborder="0"
+
+allowfullscreen
+
+></iframe>
+
+`;
+
+} else if (doc.dmId) {
+
+playerBox.innerHTML = `
+
+<iframe
+
+class="w-full h-full"
+
+src="https://www.dailymotion.com/embed/video/${encodeURIComponent(doc.dmId)}"
+
+title="${escapeHtml(doc.program)}"
+
+frameborder="0"
+
+allowfullscreen
+
+></iframe>
+
+`;
+
+} else {
+
+playerBox.innerHTML = `
+
+<div class="relative w-full h-full bg-gradient-to-br from-slate-900 via-[#121826] to-slate-950 scanlines flex flex-col items-center justify-center p-6 text-center space-y-3 overflow-hidden">
+
+${doc.thumbUrl ? `<img src="${escapeHtml(doc.thumbUrl)}" data-fallbacks="${escapeHtml((doc.thumbFallbacks || []).join(';;'))}" data-fb-idx="0" referrerpolicy="no-referrer" onerror="window.handleThumbError(this)" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40" />` : ''}
+
+<div class="relative z-10 flex flex-col items-center space-y-3 bg-black/55 backdrop-blur-sm px-6 py-5 rounded-2xl border border-white/10">
+
+<span class="px-2.5 py-1 rounded-full text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30">${escapeHtml(doc.platform)} アーカイブ</span>
+
+<div class="text-base sm:text-lg font-bold text-white max-w-md">${escapeHtml(doc.program)}</div>
+
+<div class="flex flex-wrap items-center justify-center gap-2">
+
+<a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-lg transition">
+
+元サイトで映像を再生する
+
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+
+</a>
+
+${doc.captureUrl ? `<a href="${escapeHtml(doc.captureUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-600 transition">H列キャプチャ画像を開く</a>` : ''}
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+
+// Render BM25 Related Videos
+
+const related = engine.findRelated(doc, 5);
+
+const relBox = document.getElementById('modalRelatedList');
+
+if (related.length === 0) {
+
+relBox.innerHTML = `<div class="text-xs text-slate-500">関連映像が見つかりませんでした。</div>`;
+
+} else {
+
+relBox.innerHTML = related.map(({ doc: rDoc, score }) => `
+
+<button type="button" data-related-id="${escapeHtml(rDoc.id)}" class="related-item-btn w-full text-left p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-rose-500/40 transition flex gap-2.5 items-start">
+
+<div class="w-20 h-12 rounded-lg overflow-hidden bg-slate-950 shrink-0 relative">
+
+<div class="w-full h-full flex items-center justify-center text-[10px] font-mono text-amber-300 bg-slate-800">${escapeHtml(rDoc.year)}</div>
+
+${rDoc.thumbUrl ? `<img src="${escapeHtml(rDoc.thumbUrl)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover" />` : ''}
+
+</div>
+
+<div class="min-w-0 flex-1">
+
+<div class="text-[10px] font-mono text-rose-300">${escapeHtml(rDoc.date || rDoc.year)} · ${escapeHtml(rDoc.platform)}</div>
+
+<div class="text-xs font-semibold text-slate-100 line-clamp-2 leading-snug mt-0.5">${escapeHtml(rDoc.program)}</div>
+
+<div class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">${escapeHtml(rDoc.content.slice(0, 60))}</div>
+
+</div>
+
+</button>
+
+`).join('');
+
+}
+
+
+
+modal.classList.remove('hidden');
+
+document.body.style.overflow = 'hidden';
+
+}
+
+
+
+function updateModalSaveBtn() {
+
+if (!state.activeModalDoc) return;
+
+const btn = document.getElementById('modalWatchlistBtn');
+
+const saved = state.watchlist.has(state.activeModalDoc.url);
+
+btn.textContent = saved ? '★ 保存済み' : '☆ お気に入り';
+
+btn.classList.toggle('text-rose-300', saved);
+
+btn.classList.toggle('border-rose-500/50', saved);
+
+}
+
+
+
+function closePlayerModal() {
+
+document.getElementById('playerModal').classList.add('hidden');
+
+document.getElementById('modalPlayerContainer').innerHTML = '';
+
+document.body.style.overflow = '';
+
+state.activeModalDoc = null;
+
+}
+
+
+
+// =========================================================================
+
+// 7. Live Google Sheets Sync & CSV Drop-in
+
+// =========================================================================
+
+function extractSheetIdAndGid(input) {
+
+const s = (input || '').trim();
+
+const idMatch = s.match(/\/d\/([a-zA-Z0-9-_]{20,})/) || s.match(/^([a-zA-Z0-9-_]{20,})$/);
+
+const gidMatch = s.match(/[?&#]gid=(\d+)/);
+
+return {
+
+id: idMatch ? idMatch[1] : null,
+
+gid: gidMatch ? gidMatch[1] : '0'
+
+};
+
+}
+
+
+
+async function syncFromGoogleSheet(silent = false) {
+
+const input = document.getElementById('sheetUrlInput').value;
+
+const { id, gid } = extractSheetIdAndGid(input);
+
+const statusText = document.getElementById('syncStatusText');
+
+const lastTimeText = document.getElementById('syncLastTimeText');
+
+const btn = document.getElementById('runLiveSyncBtn');
+
+
+
+if (!id) {
+
+statusText.textContent = 'スプレッドシートURLまたはIDの形式が正しくありません。';
+
+statusText.className = 'text-rose-400 font-medium';
+
+return;
+
+}
+
+
+
+const csvUrl = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&gid=${gid}`;
+
+btn.disabled = true;
+
+btn.classList.add('opacity-60');
+
+statusText.textContent = 'スプレッドシートから最新データを取得中...';
+
+statusText.className = 'text-amber-300 font-medium';
+
+
+
+try {
+
+const res = await fetch(csvUrl, { method: 'GET', cache: 'no-store' });
+
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+const csvText = await res.text();
+
+if (csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
+
+throw new Error('シートが非公開またはログインが必要な設定です');
+
+}
+
+const docs = recordsFromCSV(csvText);
+
+if (docs.length === 0) throw new Error('有効なデータ行が見つかりませんでした');
+
+
+
+// Preserve known H-column capture image URLs if CSV export omitted =IMAGE() formulas
+
+const prevCapByUrl = new Map();
+
+for (let i = 0; i < engine.docs.length; i++) {
+
+const d = engine.docs[i];
+
+if (d.captureUrl) prevCapByUrl.set(d.url, d.captureUrl);
+
+}
+
+const prevThumbByUrl = new Map();
+
+for (let i = 0; i < engine.docs.length; i++) {
+
+const d = engine.docs[i];
+
+if (d.thumbUrl) prevThumbByUrl.set(d.url, { cap: d.captureUrl, url: d.thumbUrl, fb: d.thumbFallbacks || [] });
+
+}
+
+for (let i = 0; i < docs.length; i++) {
+
+if (!docs[i].captureUrl && prevThumbByUrl.has(docs[i].url)) {
+
+const prev = prevThumbByUrl.get(docs[i].url);
+
+docs[i].captureUrl = prev.cap;
+
+docs[i].thumbUrl = prev.url;
+
+docs[i].thumbFallbacks = prev.fb;
+
+}
+
+}
+
+engine.build(docs);
+
+state.sourceMode = 'live';
+
+state.lastSyncAt = new Date();
+
+state.pageLimit = PAGE_SIZE;
+
+populateStationOptions();
+
+renderAll();
+
+
+
+const timeStr = state.lastSyncAt.toLocaleTimeString('ja-JP');
+
+statusText.textContent = `ライブ同期完了（全${docs.length.toLocaleString()}件・重複自動除外・索引${engine.buildTimeMs.toFixed(0)}ms）`;
+
+statusText.className = 'text-emerald-300 font-medium';
+
+lastTimeText.textContent = `最終ライブ同期: ${timeStr}`;
+
+document.getElementById('sourceModeBadge').textContent = `ライブ同期済 (${docs.length.toLocaleString()}件 · ${timeStr})`;
+
+document.getElementById('sourceModeBadge').className = 'px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+
+document.getElementById('syncBtnLabel').textContent = `同期済 (${docs.length.toLocaleString()})`;
+
+if (!silent) showToast(`スプレッドシートから全${docs.length.toLocaleString()}件をライブ同期しました！`);
+
+} catch (err) {
+
+statusText.textContent = `直接取得できませんでした（${err.message}）。下のCSVファイル読み込みをご利用いただくか、シートを「リンクを知っている全員」に公開してください。`;
+
+statusText.className = 'text-rose-400 font-medium';
+
+if (!silent) showToast('スプレッドシートの直接取得に失敗しました（CSV読み込みをお試しください）');
+
+} finally {
+
+btn.disabled = false;
+
+btn.classList.remove('opacity-60');
+
+}
+
+}
+
+
+
+function setupPolling(minutes) {
+
+if (state.pollTimerId) {
+
+clearInterval(state.pollTimerId);
+
+state.pollTimerId = null;
+
+}
+
+if (minutes > 0) {
+
+state.pollTimerId = setInterval(() => syncFromGoogleSheet(true), minutes * 60 * 1000);
+
+showToast(`${minutes}分ごとの自動ライブ同期をONにしました`);
+
+}
+
+}
+
+
+
+function copyTextToClipboard(text) {
+
+if (navigator.clipboard && navigator.clipboard.writeText) {
+
+navigator.clipboard.writeText(text).then(() => {
+
+showToast('URLをコピーしました');
+
+}).catch(() => fallbackCopy(text));
+
+} else {
+
+fallbackCopy(text);
+
+}
+
+}
+
+
+
+function fallbackCopy(text) {
+
+const ta = document.createElement('textarea');
+
+ta.value = text;
+
+ta.style.position = 'fixed';
+
+ta.style.opacity = '0';
+
+document.body.appendChild(ta);
+
+ta.select();
+
+try {
+
+document.execCommand('copy');
+
+showToast('URLをコピーしました');
+
+} catch (_) {
+
+showToast('コピーに失敗しました');
+
+}
+
+document.body.removeChild(ta);
+
+}
+
+
+
+// =========================================================================
+
+// 8. Event Listeners & Initialization
+
+// =========================================================================
+
+function resetAllFilters() {
+
+state.query = '';
+
+state.year = 'ALL';
+
+state.platform = 'ALL';
+
+state.station = 'ALL';
+
+state.playableOnly = false;
+
+state.watchlistOnly = false;
+
+state.pageLimit = PAGE_SIZE;
+
+
+
+document.getElementById('searchInput').value = '';
+
+document.getElementById('clearSearchBtn').classList.add('hidden');
+
+document.getElementById('stationSelect').value = 'ALL';
+
+document.getElementById('playableOnlyCheckbox').checked = false;
+
+updateWatchlistBadge();
+
+renderAll();
+
+}
+
+
+
+async function init() {
+
+loadWatchlist();
+
+if (R2_DATA_BASE_URL) {
+
+try {
+
+const loaded = await loadFromR2();
+
+if (loaded && loaded.rows.length > 0) {
+
+const docs = loaded.rows.map((r, i) => parseRecord(r, i));
+
+engine.build(docs);
+
+const dt = new Date(loaded.manifest.updatedAt).toLocaleString('ja-JP');
+
+document.getElementById('sourceModeBadge').textContent =
+
+`R2配信 (${docs.length.toLocaleString()}件 · ${loaded.fromCache ? 'キャッシュ' : '最新取得'} · ${dt})`;
+
+document.getElementById('syncStatusText').textContent =
+
+`Cloudflare R2 同期済（全${docs.length.toLocaleString()}件 / 更新: ${dt}）`;
+
+}
+
+} catch (e) {
+
+engine.build([]);
+
+showToast('R2データの読み込みに失敗しました: ' + e.message);
+
+}
+
+} else {
+
+engine.build([]);
+
+document.getElementById('sourceModeBadge').textContent = 'R2_DATA_BASE_URL 未設定（ライブ同期またはCSV読込で開始）';
+
+}
+
+populateStationOptions();
+
+updateWatchlistBadge();
+
+renderAll();
+
+
+
+// Search Input (debounced 90ms for silky typing even at 8,000+ rows)
+
+const searchInput = document.getElementById('searchInput');
+
+const clearBtn = document.getElementById('clearSearchBtn');
+
+let debounceTimer = null;
+
+searchInput.addEventListener('input', () => {
+
+const val = searchInput.value;
+
+clearBtn.classList.toggle('hidden', !val);
+
+if (debounceTimer) clearTimeout(debounceTimer);
+
+debounceTimer = setTimeout(() => {
+
+state.query = val;
+
+state.pageLimit = PAGE_SIZE;
+
+renderAll();
+
+}, 90);
+
+});
+
+
+
+clearBtn.addEventListener('click', () => {
+
+searchInput.value = '';
+
+clearBtn.classList.add('hidden');
+
+state.query = '';
+
+state.pageLimit = PAGE_SIZE;
+
+renderAll();
+
+searchInput.focus();
+
+});
+
+
+
+// Brand reset
+
+document.getElementById('brandResetBtn').addEventListener('click', resetAllFilters);
+
+document.getElementById('resetAllFiltersBtn').addEventListener('click', resetAllFilters);
+
+document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+
+
+// Quick topic chips
+
+document.querySelectorAll('.quick-chip').forEach(btn => {
+
+btn.addEventListener('click', () => {
+
+const q = btn.getAttribute('data-quick-query') || '';
+
+searchInput.value = q;
+
+clearBtn.classList.remove('hidden');
+
+state.query = q;
+
+state.pageLimit = PAGE_SIZE;
+
+renderAll();
+
+});
+
+});
+
+
+
+// Inspector toggle
+
+const inspPanel = document.getElementById('inspectorPanel');
+
+document.getElementById('inspectorToggleBtn').addEventListener('click', () => {
+
+state.inspectorOpen = !state.inspectorOpen;
+
+inspPanel.classList.toggle('hidden', !state.inspectorOpen);
+
+});
+
+document.getElementById('closeInspectorBtn').addEventListener('click', () => {
+
+state.inspectorOpen = false;
+
+inspPanel.classList.add('hidden');
+
+});
+
+
+
+// Timeline click delegation
+
+document.getElementById('timelineBars').addEventListener('click', (e) => {
+
+const btn = e.target.closest('.year-bar-btn');
+
+if (!btn) return;
+
+const y = btn.getAttribute('data-year');
+
+state.year = (state.year === y) ? 'ALL' : y;
+
+state.pageLimit = PAGE_SIZE;
+
+renderAll();
+
+});
+
+document.getElementById('resetYearBtn').addEventListener('click', () => {
+
+state.year = 'ALL';
+
+state.pageLimit = PAGE_SIZE;
+
+renderAll();
+
+});
+
+
+
+// Platform facet delegation
+
+document.getElementById('platformFacets').addEventListener('click', (e) => {
+
+const btn = e.target.closest('.platform-facet-btn');
+
+if (!btn) return;
+
+state.platform = btn.getAttribute('data-platform');
+
+state.pageLimit = PAGE_SIZE;
+
+renderAll();
+
+});
+
+
+
+// Station, playable, sort
+
+document.getElementById('stationSelect').addEventListener('change', (e) => {
+
+state.station = e.target.value;
+
+state.pageLimit = PAGE_SIZE;
+
+renderAll();
+
+});
+
+document.getElementById('playableOnlyCheckbox').addEventListener('change', (e) => {
+
+state.playableOnly = e.target.checked;
+
+state.pageLimit = PAGE_SIZE;
+
+renderAll();
+
+});
+
+document.getElementById('sortSelect').addEventListener('change', (e) => {
+
+state.sort = e.target.value;
+
+renderAll();
+
+});
+
+
+
+// Load more
+
+document.getElementById('loadMoreBtn').addEventListener('click', () => {
+
+state.pageLimit += PAGE_SIZE;
+
+renderAll();
+
+});
+
+
+
+// Watchlist toggle
+
+document.getElementById('watchlistToggleBtn').addEventListener('click', () => {
+
+state.watchlistOnly = !state.watchlistOnly;
+
+state.pageLimit = PAGE_SIZE;
+
+updateWatchlistBadge();
+
+renderAll();
+
+});
+
+
+
+// Random time machine
+
+document.getElementById('randomWarpBtn').addEventListener('click', () => {
+
+if (engine.docs.length === 0) return;
+
+const idx = Math.floor(Math.random() * engine.docs.length);
+
+openPlayerModal(engine.docs[idx]);
+
+});
+
+
+
+// Grid delegation: open player or save watchlist
+
+document.getElementById('videoGrid').addEventListener('click', (e) => {
+
+const saveBtn = e.target.closest('.card-save-btn');
+
+if (saveBtn) {
+
+e.stopPropagation();
+
+const url = saveBtn.getAttribute('data-save-url');
+
+if (state.watchlist.has(url)) {
+
+state.watchlist.delete(url);
+
+showToast('お気に入りから削除しました');
+
+} else {
+
+state.watchlist.add(url);
+
+showToast('お気に入りに保存しました');
+
+}
+
+saveWatchlist();
+
+renderAll();
+
+return;
+
+}
+
+const card = e.target.closest('.video-card');
+
+if (!card) return;
+
+const id = card.getAttribute('data-doc-id');
+
+const doc = engine.docs.find(d => d.id === id);
+
+if (doc) openPlayerModal(doc);
+
+});
+
+
+
+// Player modal controls
+
+document.getElementById('closePlayerModalBtn').addEventListener('click', closePlayerModal);
+
+document.getElementById('playerModal').addEventListener('click', (e) => {
+
+if (e.target.id === 'playerModal') closePlayerModal();
+
+});
+
+document.getElementById('modalWatchlistBtn').addEventListener('click', () => {
+
+if (!state.activeModalDoc) return;
+
+const url = state.activeModalDoc.url;
+
+if (state.watchlist.has(url)) {
+
+state.watchlist.delete(url);
+
+showToast('お気に入りから削除しました');
+
+} else {
+
+state.watchlist.add(url);
+
+showToast('お気に入りに保存しました');
+
+}
+
+saveWatchlist();
+
+updateModalSaveBtn();
+
+renderAll();
+
+});
+
+document.getElementById('modalCopyUrlBtn').addEventListener('click', () => {
+
+if (state.activeModalDoc) copyTextToClipboard(state.activeModalDoc.url);
+
+});
+
+document.getElementById('modalRelatedList').addEventListener('click', (e) => {
+
+const btn = e.target.closest('.related-item-btn');
+
+if (!btn) return;
+
+const id = btn.getAttribute('data-related-id');
+
+const doc = engine.docs.find(d => d.id === id);
+
+if (doc) openPlayerModal(doc);
+
+});
+
+
+
+// Sync modal controls
+
+const syncModal = document.getElementById('syncModal');
+
+document.getElementById('syncModalBtn').addEventListener('click', () => syncModal.classList.remove('hidden'));
+
+document.getElementById('closeSyncModalBtn').addEventListener('click', () => syncModal.classList.add('hidden'));
+
+syncModal.addEventListener('click', (e) => {
+
+if (e.target.id === 'syncModal') syncModal.classList.add('hidden');
+
+});
+
+document.getElementById('runLiveSyncBtn').addEventListener('click', () => syncFromGoogleSheet(false));
+
+document.getElementById('pollIntervalSelect').addEventListener('change', (e) => {
+
+setupPolling(Number(e.target.value));
+
+});
+
+
+
+// Local CSV upload
+
+document.getElementById('csvFileInput').addEventListener('change', (e) => {
+
+const file = e.target.files && e.target.files[0];
+
+if (!file) return;
+
+const reader = new FileReader();
+
+reader.onload = () => {
+
+const docs = recordsFromCSV(String(reader.result || ''));
+
+if (docs.length === 0) {
+
+showToast('CSVから有効なデータを読み込めませんでした');
+
+return;
+
+}
+
+engine.build(docs);
+
+state.sourceMode = 'csv';
+
+state.pageLimit = PAGE_SIZE;
+
+populateStationOptions();
+
+renderAll();
+
+document.getElementById('syncStatusText').textContent = `CSV読み込み完了（全${docs.length.toLocaleString()}件・索引${engine.buildTimeMs.toFixed(0)}ms）`;
+
+document.getElementById('syncStatusText').className = 'text-emerald-300 font-medium';
+
+document.getElementById('sourceModeBadge').textContent = `CSV読込 (${docs.length.toLocaleString()}件)`;
+
+document.getElementById('syncBtnLabel').textContent = `CSV (${docs.length.toLocaleString()})`;
+
+syncModal.classList.add('hidden');
+
+showToast(`CSVから全${docs.length.toLocaleString()}件を読み込みました！`);
+
+};
+
+reader.readAsText(file, 'UTF-8');
+
+e.target.value = '';
+
+});
+
+
+
+// Escape key closes modals
+
+document.addEventListener('keydown', (e) => {
+
+if (e.key === 'Escape') {
+
+if (!document.getElementById('playerModal').classList.contains('hidden')) closePlayerModal();
+
+if (!syncModal.classList.contains('hidden')) syncModal.classList.add('hidden');
+
+}
+
+});
+
+}
+
+
+
+window.addEventListener('DOMContentLoaded', init);
+
+</script>
+
+</body>
+
+</html>
+
+修正版の index.html を作成しました（R2_DATA_BASE_URL はすでに設定済みです）。
+
+HTML のアイコン
+index
+ HTML 
+今回の修正内容
+サイトを開いた瞬間に自動で最新データを取得
+
+manifest.json に ?t=現在時刻、各年の .json に ?v=更新日時 と cache: 'no-store' を付け、古いキャッシュを絶対に掴まないようにしました。
+
+ページを開いた直後・別タブから戻ったとき・5分おきに自動でR2をチェックし、更新があればボタン操作なしで最新データに差し替えます。
+
+デフォルト表示を「AI最新発掘順」に変更
+
+サイトを開いたときにスプレッドシートの最新発掘順で並ぶようにしました（検索ワードを入れたときだけ自動で BM25 関連度順に切り替わります）。
+
+画像が消えて壊れる「ライブ同期」を廃止
+
+右上の緑ボタンを、スプレッドシートCSV直読み（=IMAGE() が消えて壊れる原因）ではなく、R2から最新データを安全に再取得するボタンに変更しました。
+
+R2サムネイルを直接読み込みに変更
+
+これまでR2画像まで外部プロキシ（wsrv.nl）経由になっていたのを外し、R2から直接高速表示するようにしました。
+
+画像がないカードの黄色い見づらい表示を修正
+
+大きな黄色文字がはみ出して見づらくなっていた代替カードを、落ち着いたダーク表示＋文字数制限に変更しました。
+
+反映手順
+上の index.html をダウンロードし、GitHub の public/index.html を置き換えて Commit します（Cloudflare Pages が自動で再デプロイします）。
+
+GitHub の 「Actions」タブ →「Run workflow」 を1回実行して R2 側のデータも最新に更新しておけば、以降はサイトを開くだけで常に最新が表示されます。
+
+
+
+
+
+
+
+Gemini は AI であり、不正確な情報を表示することがあります。
+
+チャットを PDF に変換
+チャットを PDF に変換
+このチャットを Acrobat で開く
+Refining interface layout and caching logic
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -122,9 +5170,9 @@
           <span id="watchlistCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-700 text-slate-200">0</span>
         </button>
 
-        <button id="syncModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition" title="スプレッドシートとライブ同期">
+        <button id="refreshR2Btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition" title="Cloudflare R2 から最新データを再取得">
           <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
-          <span id="syncBtnLabel">ライブ同期</span>
+          <span id="syncBtnLabel">最新に更新</span>
         </button>
       </div>
     </div>
@@ -217,10 +5265,10 @@
         </label>
 
         <select id="sortSelect" class="text-xs rounded-lg bg-slate-900 border border-slate-700 text-slate-200 px-2.5 py-1.5 focus:outline-none focus:border-rose-500">
+          <option value="discovered_desc">AI最新発掘順</option>
           <option value="relevance">関連度順 (BM25)</option>
           <option value="date_asc">放送日が古い順 (2000→2009)</option>
           <option value="date_desc">放送日が新しい順 (2009→2000)</option>
-          <option value="discovered_desc">AI最新発掘順</option>
         </select>
       </div>
     </section>
@@ -229,7 +5277,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 px-1">
       <div class="flex flex-wrap items-center gap-2">
         <span id="resultSummaryText" class="text-slate-200 font-medium">読み込み中...</span>
-        <span id="sourceModeBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-slate-300 border border-slate-700">全件データ (7,846件)</span>
+        <span id="sourceModeBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-slate-300 border border-slate-700">R2から最新データを確認中...</span>
       </div>
       <button id="resetAllFiltersBtn" type="button" class="hidden text-rose-400 hover:text-rose-300 underline underline-offset-2">
         すべての絞り込みを解除
@@ -320,76 +5368,21 @@
     </div>
   </div>
 
-  <!-- Live Sync & CSV Import Modal -->
-  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-[#111726] border border-slate-700 rounded-2xl w-full max-w-xl p-5 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-bold text-white">スプレッドシート ライブ同期設定</h2>
-          <p class="text-xs text-slate-400">AIが常時更新するGoogleスプレッドシートから最新行を自動取得し、BM25転置インデックスを再構築します。</p>
-        </div>
-        <button id="closeSyncModalBtn" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <div class="space-y-3 text-xs">
-        <div>
-          <label for="sheetUrlInput" class="block text-slate-300 font-medium mb-1">Googleスプレッドシート URL または ID</label>
-          <input id="sheetUrlInput" type="text" value="https://docs.google.com/spreadsheets/d/1TkaaXbRnPwcL0O0QPI0jjC1k5EhCfdZ8EJB2SPZgOyg/edit?gid=0#gid=0" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-mono text-[11px] focus:outline-none focus:border-emerald-500" />
-          <p class="text-[11px] text-slate-500 mt-1">※スプレッドシートの共有設定が「リンクを知っている全員（閲覧者）」の場合、ブラウザから直接最新データを取得できます。</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="pollIntervalSelect" class="block text-slate-300 font-medium mb-1">自動更新ポーリング間隔</label>
-            <select id="pollIntervalSelect" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-emerald-500">
-              <option value="0">手動のみ</option>
-              <option value="5">5分ごとに自動同期</option>
-              <option value="15">15分ごとに自動同期</option>
-              <option value="30">30分ごとに自動同期</option>
-            </select>
-          </div>
-          <div class="flex items-end">
-            <button id="runLiveSyncBtn" type="button" class="w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-              <span>今すぐ全件ライブ同期</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="syncStatusBox" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 space-y-1">
-          <div>ステータス: <span id="syncStatusText" class="text-emerald-300 font-medium">全7,846件（スプレッドシート全件スナップショット内蔵・自動同期待機）</span></div>
-          <div id="syncLastTimeText" class="text-slate-500">最終ライブ同期: 未実行</div>
-        </div>
-
-        <div class="pt-2 border-t border-slate-800 space-y-2">
-          <div class="text-slate-300 font-medium">または、スプレッドシートから書き出した CSV を直接読み込む</div>
-          <label class="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border border-dashed border-slate-600 hover:border-rose-400 bg-slate-900/50 cursor-pointer transition">
-            <span class="text-slate-200 font-medium">CSVファイルを選択（全7,861件+ 瞬時にインデックス化）</span>
-            <span class="text-[11px] text-slate-500">Googleスプレッドシートの「ファイル → ダウンロード → カンマ区切り形式(.csv)」に対応</span>
-            <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" />
-          </label>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-100 shadow-2xl"></div>
 
   <script>
     // =========================================================================
-    // Embedded Grounded Snapshot (Real records from 2000-2009 Japanese News Sheet)
-    // Format: [url, program, date, site, discovered, content, reason]
+    // Cloudflare R2 自動同期（起動時・タブ復帰時・5分おきに自動チェック）
     // =========================================================================
-    // 本番環境: Cloudflare R2 の公開URLを設定してください（例: "https://pub-xxxxxxxx.r2.dev"）
     const R2_DATA_BASE_URL = "https://pub-a11e3d48142e4d6999bb3f7c03aa811f.r2.dev";
+    const AUTO_CHECK_INTERVAL_MS = 5 * 60 * 1000; // 5分ごとに自動チェック
+    const VISIBILITY_MIN_GAP_MS = 60 * 1000;      // タブ復帰時は最低60秒間隔でチェック
 
     function openCacheDB() {
       return new Promise((resolve, reject) => {
         try {
-          const req = indexedDB.open('newstube_r2_cache_v1', 1);
+          const req = indexedDB.open('newstube_r2_cache_v2', 1);
           req.onupgradeneeded = () => req.result.createObjectStore('kv');
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => reject(req.error);
@@ -421,25 +5414,26 @@
       } catch (_) {}
     }
 
-    async function loadFromR2() {
+    async function fetchR2Manifest() {
       const base = R2_DATA_BASE_URL.replace(/\/+$/, '');
       if (!base) return null;
-      const mRes = await fetch(`${base}/data/manifest.json`, { cache: 'no-store' });
-      if (!mRes.ok) throw new Error(`manifest HTTP ${mRes.status}`);
-      const manifest = await mRes.json();
+      // キャッシュバスター付きで毎回必ず最新の manifest.json を取得
+      const res = await fetch(`${base}/data/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`manifest HTTP ${res.status}`);
+      return await res.json();
+    }
 
-      const cached = await idbGet('dataset');
-      if (cached && cached.updatedAt === manifest.updatedAt && Array.isArray(cached.rows)) {
-        return { rows: cached.rows, manifest, fromCache: true };
-      }
-
+    async function fetchR2YearChunks(manifest) {
+      const base = R2_DATA_BASE_URL.replace(/\/+$/, '');
+      const ver = encodeURIComponent(manifest.updatedAt || String(Date.now()));
       const years = Object.keys(manifest.years || {});
       const chunks = await Promise.all(
-        years.map(y => fetch(`${base}/data/${encodeURIComponent(y)}.json`).then(r => r.ok ? r.json() : []))
+        years.map(y =>
+          fetch(`${base}/data/${encodeURIComponent(y)}.json?v=${ver}`, { cache: 'no-store' })
+            .then(r => r.ok ? r.json() : [])
+        )
       );
-      const rows = chunks.flat();
-      await idbSet('dataset', { updatedAt: manifest.updatedAt, rows });
-      return { rows, manifest, fromCache: false };
+      return chunks.flat();
     }
 
     // =========================================================================
@@ -451,9 +5445,7 @@
 
     function normalizeText(str) {
       if (!str) return '';
-      // NFKC normalizes full-width alphanumerics & half-width katakana
       let s = String(str).normalize('NFKC').toLowerCase();
-      // Fold Katakana (U+30A1..U+30F6) to Hiragana (U+3041..U+3096) for kana-insensitive recall
       let out = '';
       for (let i = 0; i < s.length; i++) {
         const code = s.charCodeAt(i);
@@ -469,21 +5461,18 @@
     function tokenize(text, isQuery = false) {
       const norm = normalizeText(text);
       const tokens = [];
-      // 1) Alphanumeric / ASCII words (e.g. news23, y2k, 2004, nhk, etc.)
       const wordMatches = norm.match(/[a-z0-9]{2,}/g);
       if (wordMatches) {
         for (let i = 0; i < wordMatches.length; i++) {
           tokens.push(wordMatches[i]);
         }
       }
-      // 2) Japanese runs (Hiragana + Kanji + Iteration marks) -> Character Bi-grams (2-gram)
       const jpRuns = norm.match(/[\u3040-\u309f\u4e00-\u9fffー々]+/g);
       if (jpRuns) {
         for (let r = 0; r < jpRuns.length; r++) {
           const run = jpRuns[r];
           if (run.length === 1) {
-            if (isQuery) tokens.push(run);
-            else tokens.push(run);
+            tokens.push(run);
           } else {
             for (let i = 0; i < run.length - 1; i++) {
               tokens.push(run.slice(i, i + 2));
@@ -497,7 +5486,7 @@
     class NewsSearchEngine {
       constructor() {
         this.docs = [];
-        this.invertedIndex = new Map(); // token -> Array<[docIdx, weightedTf]>
+        this.invertedIndex = new Map();
         this.docLengths = [];
         this.avgDocLength = 1;
         this.buildTimeMs = 0;
@@ -550,7 +5539,6 @@
       }
 
       parseQuery(rawQuery) {
-        // Supports: "exact phrase", -exclude, OR / |, space-separated AND
         const trimmed = (rawQuery || '').trim();
         if (!trimmed) return { groups: [], excludes: [], highlightTerms: [] };
 
@@ -562,7 +5550,7 @@
         }
 
         const excludes = [];
-        const groups = [[]]; // Array of AND-clauses combined with OR
+        const groups = [[]];
         const highlightTerms = [];
 
         for (let i = 0; i < tokens.length; i++) {
@@ -616,11 +5604,10 @@
           };
         }
 
-        const scores = new Map(); // docIdx -> best score across OR groups
+        const scores = new Map();
         const tokenStatsMap = new Map();
 
         if (parsed.groups.length === 0) {
-          // Only exclusions
           for (let i = 0; i < this.docs.length; i++) scores.set(i, 1);
         } else {
           for (let g = 0; g < parsed.groups.length; g++) {
@@ -630,7 +5617,7 @@
 
             for (let t = 0; t < andTerms.length; t++) {
               const term = andTerms[t];
-              const termMatches = new Map(); // docIdx -> score for this term
+              const termMatches = new Map();
 
               if (term.subTokens.length === 0) continue;
 
@@ -653,13 +5640,11 @@
                 }
               }
 
-              // Exact substring verification for phrases and contiguous bonus for normal terms
               const verifiedMatches = new Map();
               for (const [docIdx, baseScore] of termMatches.entries()) {
                 const hay = this.docs[docIdx]._searchNorm;
                 const hasExact = hay.includes(term.norm);
                 if (term.isPhrase && !hasExact) continue;
-                // Require exact substring if term length >= 2 and subTokens > 1 to reduce 2-gram noise, or give strong bonus
                 if (!hasExact && term.norm.length <= 3) continue;
                 verifiedMatches.set(docIdx, hasExact ? baseScore * 1.8 : baseScore * 0.55);
               }
@@ -691,7 +5676,6 @@
           }
         }
 
-        // Apply NOT exclusions
         const results = [];
         for (const [docIdx, score] of scores.entries()) {
           const doc = this.docs[docIdx];
@@ -716,7 +5700,6 @@
       }
 
       findRelated(targetDoc, limit = 5) {
-        // Compute More Like This using high-IDF tokens from targetDoc's program + content
         const toks = tokenize(targetDoc.program + ' ' + targetDoc.content.slice(0, 180), false);
         const unique = Array.from(new Set(toks))
           .map(t => ({ t, df: ((this.invertedIndex.get(t) || []).length >> 1) }))
@@ -806,7 +5789,6 @@
 
       const ym = date.match(/(19\d\d|20\d\d)/);
       const year = ym ? ym[1] : '不明';
-      // Sortable date key YYYY-MM-DD
       const dm = date.match(/(19\d\d|20\d\d)[^\d]?(\d{1,2})?[^\d]?(\d{1,2})?/);
       const sortDate = dm
         ? `${dm[1]}-${String(dm[2] || '01').padStart(2, '0')}-${String(dm[3] || '01').padStart(2, '0')}`
@@ -824,18 +5806,20 @@
 
       const thumbCandidates = [];
       if (captureUrl && captureUrl.startsWith('http')) {
+        const isR2 = captureUrl.includes('.r2.dev/') || (R2_DATA_BASE_URL && captureUrl.startsWith(R2_DATA_BASE_URL));
         const gdriveMatch = captureUrl.match(/(?:lh3\.googleusercontent\.com\/d\/|drive\.google\.com\/(?:file\/d\/|thumbnail\?id=|uc\?[^#]*id=))([a-zA-Z0-9_-]{15,})/);
-        if (gdriveMatch) {
+        if (isR2) {
+          // R2画像はプロキシを通さず最速で直接配信
+          thumbCandidates.push(captureUrl);
+        } else if (gdriveMatch) {
           const gid = gdriveMatch[1];
           const lh3 = `https://lh3.googleusercontent.com/d/${gid}=w640`;
           const driveUc = `https://drive.google.com/uc?export=view&id=${gid}`;
-          // Proxy first to avoid cross-origin/cookie 403s on Google Drive images, then direct fallbacks
           thumbCandidates.push(`https://wsrv.nl/?url=${encodeURIComponent(lh3)}&w=640&output=webp`);
           thumbCandidates.push(`https://wsrv.nl/?url=${encodeURIComponent(driveUc)}&w=640&output=webp`);
           thumbCandidates.push(lh3);
           thumbCandidates.push(`https://drive.google.com/thumbnail?id=${gid}&sz=w640`);
         } else {
-          // Non-Drive H-column images (Niconico, Bilibili, NHK, KBS, etc.): proxy first to bypass hotlink/referer blocks, then direct
           if (!captureUrl.includes('i.ytimg.com')) {
             thumbCandidates.push(`https://wsrv.nl/?url=${encodeURIComponent(captureUrl)}&w=640&output=webp`);
           }
@@ -878,93 +5862,6 @@
       };
     }
 
-    // RFC-4180 CSV parser (handles quoted fields with newlines & escaped quotes)
-    function parseCSV(text) {
-      const rows = [];
-      let row = [];
-      let field = '';
-      let inQuotes = false;
-
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i];
-        if (inQuotes) {
-          if (c === '"') {
-            if (text[i + 1] === '"') {
-              field += '"';
-              i++;
-            } else {
-              inQuotes = false;
-            }
-          } else {
-            field += c;
-          }
-        } else {
-          if (c === '"') {
-            inQuotes = true;
-          } else if (c === ',') {
-            row.push(field);
-            field = '';
-          } else if (c === '\n') {
-            row.push(field);
-            rows.push(row);
-            row = [];
-            field = '';
-          } else if (c === '\r') {
-            // ignore CR
-          } else {
-            field += c;
-          }
-        }
-      }
-      if (field.length > 0 || row.length > 0) {
-        row.push(field);
-        rows.push(row);
-      }
-      return rows;
-    }
-
-    function recordsFromCSV(csvText) {
-      const rows = parseCSV(csvText);
-      if (rows.length < 2) return [];
-      const header = rows[0].map(h => (h || '').trim());
-      const iUrl = header.findIndex(h => /URL/i.test(h));
-      const iReason = header.findIndex(h => h.includes('根拠'));
-      const iContent = header.findIndex(h => h.includes('内容'));
-      const iProgram = header.findIndex(h => h.includes('番組'));
-      const iDate = header.findIndex(h => h.includes('放送日'));
-      const iSite = header.findIndex(h => h.includes('サイト'));
-      const iDisc = header.findIndex(h => h.includes('発掘日時'));
-      const iCap = header.findIndex(h => h.includes('キャプチャ') || h.includes('画像'));
-
-      const urlCol = iUrl >= 0 ? iUrl : 0;
-      const reasonCol = iReason >= 0 ? iReason : 1;
-      const contentCol = iContent >= 0 ? iContent : 2;
-      const progCol = iProgram >= 0 ? iProgram : 3;
-      const dateCol = iDate >= 0 ? iDate : 4;
-      const siteCol = iSite >= 0 ? iSite : 5;
-      const discCol = iDisc >= 0 ? iDisc : 6;
-
-      const seen = new Set();
-      const docs = [];
-      for (let r = 1; r < rows.length; r++) {
-        const line = rows[r];
-        const url = (line[urlCol] || '').trim();
-        if (!url || !url.startsWith('http') || seen.has(url)) continue;
-        seen.add(url);
-        docs.push(parseRecord([
-          url,
-          line[progCol] || '',
-          line[dateCol] || '',
-          line[siteCol] || '',
-          line[discCol] || '',
-          line[contentCol] || '',
-          line[reasonCol] || '',
-          (iCap >= 0 ? line[iCap] : line[7]) || ''
-        ], docs.length));
-      }
-      return docs;
-    }
-
     // =========================================================================
     // 3. Application State
     // =========================================================================
@@ -979,13 +5876,13 @@
       station: 'ALL',
       playableOnly: false,
       watchlistOnly: false,
-      sort: 'relevance',
+      sort: 'discovered_desc', // デフォルトでAI最新発掘順を表示
       pageLimit: PAGE_SIZE,
       watchlist: new Set(),
       activeModalDoc: null,
-      sourceMode: 'snapshot', // 'snapshot' | 'live' | 'csv'
-      lastSyncAt: null,
-      pollTimerId: null,
+      currentUpdatedAt: null,
+      lastCheckAt: 0,
+      isSyncing: false,
       inspectorOpen: false
     };
 
@@ -1095,22 +5992,18 @@
     }
 
     function renderAll() {
-      // 1. Run BM25 Search
       const searchRes = engine.search(state.query);
       let pool = searchRes.results;
 
-      // Apply watchlist filter first if active
       if (state.watchlistOnly) {
         pool = pool.filter(r => state.watchlist.has(r.doc.url));
       }
-      // Apply station & playable filters before computing timeline & platform facets
       const basePool = pool.filter(r => {
         if (state.station !== 'ALL' && r.doc.station !== state.station) return false;
         if (state.playableOnly && !r.doc.playable) return false;
         return true;
       });
 
-      // 2. Compute Dynamic Year Facets (respecting platform)
       const yearCounts = {};
       YEARS.forEach(y => yearCounts[y] = 0);
       const yearFacetPool = basePool.filter(r => state.platform === 'ALL' || r.doc.platform === state.platform);
@@ -1120,7 +6013,6 @@
       }
       renderTimeline(yearCounts);
 
-      // 3. Compute Dynamic Platform Facets (respecting year)
       const platCounts = new Map();
       const platFacetPool = basePool.filter(r => state.year === 'ALL' || r.doc.year === state.year);
       for (let i = 0; i < platFacetPool.length; i++) {
@@ -1129,30 +6021,26 @@
       }
       renderPlatformFacets(platCounts, platFacetPool.length);
 
-      // 4. Final Filtered List
       let finalList = basePool.filter(r => {
         if (state.year !== 'ALL' && r.doc.year !== state.year) return false;
         if (state.platform !== 'ALL' && r.doc.platform !== state.platform) return false;
         return true;
       });
 
-      // 5. Sort
       if (state.sort === 'relevance') {
         if (state.query.trim()) {
           finalList.sort((a, b) => b.score - a.score || b.doc.sortDate.localeCompare(a.doc.sortDate));
         } else {
-          // Default browsing: playable YouTube first, then chronological mix
-          finalList.sort((a, b) => (b.doc.playable ? 1 : 0) - (a.doc.playable ? 1 : 0) || a.doc.sortDate.localeCompare(b.doc.sortDate));
+          finalList.sort((a, b) => (b.doc.playable ? 1 : 0) - (a.doc.playable ? 1 : 0) || b.doc.discovered.localeCompare(a.doc.discovered));
         }
       } else if (state.sort === 'date_asc') {
         finalList.sort((a, b) => a.doc.sortDate.localeCompare(b.doc.sortDate));
       } else if (state.sort === 'date_desc') {
         finalList.sort((a, b) => b.doc.sortDate.localeCompare(a.doc.sortDate));
       } else if (state.sort === 'discovered_desc') {
-        finalList.sort((a, b) => b.doc.discovered.localeCompare(a.doc.discovered));
+        finalList.sort((a, b) => b.doc.discovered.localeCompare(a.doc.discovered) || b.idx - a.idx);
       }
 
-      // 6. Update Metrics & Inspector
       document.getElementById('engineStatsStrip').textContent =
         `索引: ${engine.docs.length.toLocaleString()}件 / ${engine.vocabSize.toLocaleString()}語 (${engine.buildTimeMs.toFixed(1)}ms) ・ 検索: ${searchRes.elapsedMs.toFixed(1)}ms`;
 
@@ -1168,7 +6056,6 @@
       );
       document.getElementById('resetAllFiltersBtn').classList.toggle('hidden', !hasAnyFilter);
 
-      // 7. Render Grid
       renderVideoGrid(finalList, searchRes.parsed.highlightTerms);
     }
 
@@ -1270,16 +6157,15 @@
 
     function buildThumbnailHtml(doc) {
       const fallbackCard = `
-        <div class="w-full h-full bg-gradient-to-br from-slate-900 via-[#151c2e] to-rose-950/70 scanlines p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between text-[10px] font-mono text-slate-300/80">
-            <span class="px-1.5 py-0.5 rounded bg-black/40 border border-white/10">BROADCAST</span>
-            <span>${escapeHtml(doc.station)}</span>
+        <div class="w-full h-full bg-gradient-to-br from-slate-900 via-[#151c2e] to-slate-950 scanlines p-3 flex flex-col justify-between">
+          <div class="flex items-center justify-end text-[10px] font-mono text-slate-400">
+            <span class="truncate max-w-[70%]">${escapeHtml(doc.station)}</span>
           </div>
-          <div class="my-auto text-center px-2">
-            <div class="text-lg font-mono font-bold tracking-wider text-amber-300/95">${escapeHtml(doc.date || doc.year)}</div>
-            <div class="text-[11px] text-slate-200/90 line-clamp-2 mt-1">${escapeHtml(doc.program)}</div>
+          <div class="my-auto text-center px-2 space-y-1">
+            <div class="text-xs font-mono font-semibold text-slate-300 truncate">${escapeHtml(doc.date || doc.year)}</div>
+            <div class="text-xs text-slate-400 line-clamp-2 leading-snug">${escapeHtml(doc.program)}</div>
           </div>
-          <div class="h-1"></div>
+          <div class="h-2"></div>
         </div>
       `;
       if (doc.thumbUrl) {
@@ -1303,28 +6189,7 @@
           </div>
         `;
       }
-      // Styled archive VHS / broadcast card thumbnail for Wayback, Archive, FC2, Nico
-      const gradMap = {
-        'Wayback Machine': 'from-indigo-950 via-slate-900 to-cyan-950',
-        'Internet Archive': 'from-slate-900 via-zinc-900 to-amber-950',
-        'FC2動画': 'from-rose-950 via-slate-900 to-purple-950',
-        'ニコニコ動画': 'from-slate-900 via-neutral-900 to-emerald-950',
-        'その他': 'from-slate-900 via-slate-800 to-slate-950'
-      };
-      const grad = gradMap[doc.platform] || gradMap['その他'];
-      return `
-        <div class="w-full h-full bg-gradient-to-br ${grad} scanlines p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between text-[10px] font-mono text-slate-300/80">
-            <span class="px-1.5 py-0.5 rounded bg-black/40 border border-white/10">ARCHIVE TAPE</span>
-            <span>${escapeHtml(doc.station)}</span>
-          </div>
-          <div class="my-auto text-center px-2">
-            <div class="text-lg font-mono font-bold tracking-wider text-amber-300/95">${escapeHtml(doc.date || doc.year)}</div>
-            <div class="text-[11px] text-slate-200/90 line-clamp-2 mt-1">${escapeHtml(doc.program)}</div>
-          </div>
-          <div class="h-1"></div>
-        </div>
-      `;
+      return fallbackCard;
     }
 
     function renderVideoGrid(list, highlightTerms) {
@@ -1413,12 +6278,10 @@
 
       const terms = engine.parseQuery(state.query).highlightTerms;
       document.getElementById('modalContentBody').innerHTML = highlightText(doc.content || '記載なし', terms);
-      document.getElementById('modalReasonBody').innerHTML = highlightText(doc.reason || '※高速起動用の全件スナップショット表示中です。「ライブ同期」またはCSV読み込みを実行するとAI判定根拠と動画内容の全文が表示されます。', terms);
+      document.getElementById('modalReasonBody').innerHTML = highlightText(doc.reason || '記載なし', terms);
 
-      // Update save button
       updateModalSaveBtn();
 
-      // Embed player
       const playerBox = document.getElementById('modalPlayerContainer');
       if (doc.ytId) {
         playerBox.innerHTML = `
@@ -1480,13 +6343,12 @@
         `;
       }
 
-      // Render BM25 Related Videos
       const related = engine.findRelated(doc, 5);
       const relBox = document.getElementById('modalRelatedList');
       if (related.length === 0) {
         relBox.innerHTML = `<div class="text-xs text-slate-500">関連映像が見つかりませんでした。</div>`;
       } else {
-        relBox.innerHTML = related.map(({ doc: rDoc, score }) => `
+        relBox.innerHTML = related.map(({ doc: rDoc }) => `
           <button type="button" data-related-id="${escapeHtml(rDoc.id)}" class="related-item-btn w-full text-left p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-rose-500/40 transition flex gap-2.5 items-start">
             <div class="w-20 h-12 rounded-lg overflow-hidden bg-slate-950 shrink-0 relative">
               <div class="w-full h-full flex items-center justify-center text-[10px] font-mono text-amber-300 bg-slate-800">${escapeHtml(rDoc.year)}</div>
@@ -1522,99 +6384,79 @@
     }
 
     // =========================================================================
-    // 7. Live Google Sheets Sync & CSV Drop-in
+    // 7. R2 Auto-Sync & Manual Refresh
     // =========================================================================
-    function extractSheetIdAndGid(input) {
-      const s = (input || '').trim();
-      const idMatch = s.match(/\/d\/([a-zA-Z0-9-_]{20,})/) || s.match(/^([a-zA-Z0-9-_]{20,})$/);
-      const gidMatch = s.match(/[?&#]gid=(\d+)/);
-      return {
-        id: idMatch ? idMatch[1] : null,
-        gid: gidMatch ? gidMatch[1] : '0'
-      };
+    function applyDataset(rows, updatedAt, labelMode) {
+      const docs = rows.map((r, i) => parseRecord(r, i));
+      engine.build(docs);
+      state.currentUpdatedAt = updatedAt;
+      populateStationOptions();
+      renderAll();
+
+      const dt = updatedAt ? new Date(updatedAt).toLocaleString('ja-JP') : '';
+      const badge = document.getElementById('sourceModeBadge');
+      badge.textContent = `R2配信 (${docs.length.toLocaleString()}件 · ${labelMode} · ${dt})`;
+      badge.className = 'px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+      document.getElementById('syncBtnLabel').textContent = `最新 (${docs.length.toLocaleString()})`;
     }
 
-    async function syncFromGoogleSheet(silent = false) {
-      const input = document.getElementById('sheetUrlInput').value;
-      const { id, gid } = extractSheetIdAndGid(input);
-      const statusText = document.getElementById('syncStatusText');
-      const lastTimeText = document.getElementById('syncLastTimeText');
-      const btn = document.getElementById('runLiveSyncBtn');
+    async function syncFromR2({ force = false, silent = true } = {}) {
+      if (!R2_DATA_BASE_URL || state.isSyncing) return;
+      state.isSyncing = true;
+      state.lastCheckAt = Date.now();
 
-      if (!id) {
-        statusText.textContent = 'スプレッドシートURLまたはIDの形式が正しくありません。';
-        statusText.className = 'text-rose-400 font-medium';
-        return;
+      const btn = document.getElementById('refreshR2Btn');
+      const label = document.getElementById('syncBtnLabel');
+      const prevLabel = label.textContent;
+      if (force) {
+        btn.disabled = true;
+        btn.classList.add('opacity-60');
+        label.textContent = '更新確認中...';
       }
-
-      const csvUrl = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&gid=${gid}`;
-      btn.disabled = true;
-      btn.classList.add('opacity-60');
-      statusText.textContent = 'スプレッドシートから最新データを取得中...';
-      statusText.className = 'text-amber-300 font-medium';
 
       try {
-        const res = await fetch(csvUrl, { method: 'GET', cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const csvText = await res.text();
-        if (csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
-          throw new Error('シートが非公開またはログインが必要な設定です');
-        }
-        const docs = recordsFromCSV(csvText);
-        if (docs.length === 0) throw new Error('有効なデータ行が見つかりませんでした');
+        const manifest = await fetchR2Manifest();
+        if (!manifest) return;
 
-        // Preserve known H-column capture image URLs if CSV export omitted =IMAGE() formulas
-        const prevCapByUrl = new Map();
-        for (let i = 0; i < engine.docs.length; i++) {
-          const d = engine.docs[i];
-          if (d.captureUrl) prevCapByUrl.set(d.url, d.captureUrl);
+        // すでに画面に表示中のデータと updatedAt が同じなら再ダウンロード不要
+        if (!force && state.currentUpdatedAt && state.currentUpdatedAt === manifest.updatedAt && engine.docs.length > 0) {
+          if (!silent) showToast('すでに最新データです');
+          return;
         }
-        const prevThumbByUrl = new Map();
-        for (let i = 0; i < engine.docs.length; i++) {
-          const d = engine.docs[i];
-          if (d.thumbUrl) prevThumbByUrl.set(d.url, { cap: d.captureUrl, url: d.thumbUrl, fb: d.thumbFallbacks || [] });
-        }
-        for (let i = 0; i < docs.length; i++) {
-          if (!docs[i].captureUrl && prevThumbByUrl.has(docs[i].url)) {
-            const prev = prevThumbByUrl.get(docs[i].url);
-            docs[i].captureUrl = prev.cap;
-            docs[i].thumbUrl = prev.url;
-            docs[i].thumbFallbacks = prev.fb;
+
+        // IndexedDBキャッシュと一致する場合はそれを使用（force=true時は無視してR2から再取得）
+        if (!force) {
+          const cached = await idbGet('dataset');
+          if (cached && cached.updatedAt === manifest.updatedAt && Array.isArray(cached.rows) && cached.rows.length > 0) {
+            if (state.currentUpdatedAt !== manifest.updatedAt || engine.docs.length === 0) {
+              applyDataset(cached.rows, manifest.updatedAt, '最新');
+            }
+            return;
           }
         }
-        engine.build(docs);
-        state.sourceMode = 'live';
-        state.lastSyncAt = new Date();
-        state.pageLimit = PAGE_SIZE;
-        populateStationOptions();
-        renderAll();
 
-        const timeStr = state.lastSyncAt.toLocaleTimeString('ja-JP');
-        statusText.textContent = `ライブ同期完了（全${docs.length.toLocaleString()}件・重複自動除外・索引${engine.buildTimeMs.toFixed(0)}ms）`;
-        statusText.className = 'text-emerald-300 font-medium';
-        lastTimeText.textContent = `最終ライブ同期: ${timeStr}`;
-        document.getElementById('sourceModeBadge').textContent = `ライブ同期済 (${docs.length.toLocaleString()}件 · ${timeStr})`;
-        document.getElementById('sourceModeBadge').className = 'px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-        document.getElementById('syncBtnLabel').textContent = `同期済 (${docs.length.toLocaleString()})`;
-        if (!silent) showToast(`スプレッドシートから全${docs.length.toLocaleString()}件をライブ同期しました！`);
-      } catch (err) {
-        statusText.textContent = `直接取得できませんでした（${err.message}）。下のCSVファイル読み込みをご利用いただくか、シートを「リンクを知っている全員」に公開してください。`;
-        statusText.className = 'text-rose-400 font-medium';
-        if (!silent) showToast('スプレッドシートの直接取得に失敗しました（CSV読み込みをお試しください）');
+        // R2に新しいデータがある（または強制更新）→ 全年JSONをキャッシュ無視で取得
+        if (force) label.textContent = '最新データ取得中...';
+        const rows = await fetchR2YearChunks(manifest);
+        if (rows.length > 0) {
+          await idbSet('dataset', { updatedAt: manifest.updatedAt, rows });
+          const isUpdate = engine.docs.length > 0 && state.currentUpdatedAt !== manifest.updatedAt;
+          applyDataset(rows, manifest.updatedAt, '最新取得');
+          if (force || isUpdate) {
+            showToast(`最新データに更新しました（全${rows.length.toLocaleString()}件）`);
+          }
+        }
+      } catch (e) {
+        if (!silent || force) {
+          showToast('R2からの更新確認に失敗しました: ' + e.message);
+        }
+        if (force) label.textContent = prevLabel;
       } finally {
-        btn.disabled = false;
-        btn.classList.remove('opacity-60');
-      }
-    }
-
-    function setupPolling(minutes) {
-      if (state.pollTimerId) {
-        clearInterval(state.pollTimerId);
-        state.pollTimerId = null;
-      }
-      if (minutes > 0) {
-        state.pollTimerId = setInterval(() => syncFromGoogleSheet(true), minutes * 60 * 1000);
-        showToast(`${minutes}分ごとの自動ライブ同期をONにしました`);
+        state.isSyncing = false;
+        if (force) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+        }
       }
     }
 
@@ -1666,31 +6508,36 @@
 
     async function init() {
       loadWatchlist();
-      if (R2_DATA_BASE_URL) {
-        try {
-          const loaded = await loadFromR2();
-          if (loaded && loaded.rows.length > 0) {
-            const docs = loaded.rows.map((r, i) => parseRecord(r, i));
-            engine.build(docs);
-            const dt = new Date(loaded.manifest.updatedAt).toLocaleString('ja-JP');
-            document.getElementById('sourceModeBadge').textContent =
-              `R2配信 (${docs.length.toLocaleString()}件 · ${loaded.fromCache ? 'キャッシュ' : '最新取得'} · ${dt})`;
-            document.getElementById('syncStatusText').textContent =
-              `Cloudflare R2 同期済（全${docs.length.toLocaleString()}件 / 更新: ${dt}）`;
-          }
-        } catch (e) {
-          engine.build([]);
-          showToast('R2データの読み込みに失敗しました: ' + e.message);
-        }
+      updateWatchlistBadge();
+
+      // 1) まず手元のキャッシュがあれば即座に表示（起動待ち時間ゼロ）
+      const cached = await idbGet('dataset');
+      if (cached && Array.isArray(cached.rows) && cached.rows.length > 0) {
+        applyDataset(cached.rows, cached.updatedAt, '読込済');
       } else {
         engine.build([]);
-        document.getElementById('sourceModeBadge').textContent = 'R2_DATA_BASE_URL 未設定（ライブ同期またはCSV読込で開始）';
+        populateStationOptions();
+        renderAll();
       }
-      populateStationOptions();
-      updateWatchlistBadge();
-      renderAll();
 
-      // Search Input (debounced 90ms for silky typing even at 8,000+ rows)
+      // 2) 起動直後に必ずR2の最新manifestをチェックし、新しければ自動で差し替え
+      syncFromR2({ force: false, silent: true });
+
+      // 3) 5分ごとにバックグラウンド自動チェック
+      setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          syncFromR2({ force: false, silent: true });
+        }
+      }, AUTO_CHECK_INTERVAL_MS);
+
+      // 4) 別タブから戻った際も自動で最新チェック
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && (Date.now() - state.lastCheckAt) > VISIBILITY_MIN_GAP_MS) {
+          syncFromR2({ force: false, silent: true });
+        }
+      });
+
+      // Search Input
       const searchInput = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearSearchBtn');
       let debounceTimer = null;
@@ -1701,6 +6548,14 @@
         debounceTimer = setTimeout(() => {
           state.query = val;
           state.pageLimit = PAGE_SIZE;
+          // キーワード入力時は関連度順に自動切替、空に戻したらAI最新発掘順へ
+          if (val.trim() && state.sort === 'discovered_desc') {
+            state.sort = 'relevance';
+            document.getElementById('sortSelect').value = 'relevance';
+          } else if (!val.trim() && state.sort === 'relevance') {
+            state.sort = 'discovered_desc';
+            document.getElementById('sortSelect').value = 'discovered_desc';
+          }
           renderAll();
         }, 90);
       });
@@ -1710,6 +6565,10 @@
         clearBtn.classList.add('hidden');
         state.query = '';
         state.pageLimit = PAGE_SIZE;
+        if (state.sort === 'relevance') {
+          state.sort = 'discovered_desc';
+          document.getElementById('sortSelect').value = 'discovered_desc';
+        }
         renderAll();
         searchInput.focus();
       });
@@ -1727,6 +6586,8 @@
           clearBtn.classList.remove('hidden');
           state.query = q;
           state.pageLimit = PAGE_SIZE;
+          state.sort = 'relevance';
+          document.getElementById('sortSelect').value = 'relevance';
           renderAll();
         });
       });
@@ -1803,6 +6664,11 @@
         openPlayerModal(engine.docs[idx]);
       });
 
+      // Manual R2 refresh button (always safely refreshes from R2 with full thumbnails)
+      document.getElementById('refreshR2Btn').addEventListener('click', () => {
+        syncFromR2({ force: true, silent: false });
+      });
+
       // Grid delegation: open player or save watchlist
       document.getElementById('videoGrid').addEventListener('click', (e) => {
         const saveBtn = e.target.closest('.card-save-btn');
@@ -1857,50 +6723,10 @@
         if (doc) openPlayerModal(doc);
       });
 
-      // Sync modal controls
-      const syncModal = document.getElementById('syncModal');
-      document.getElementById('syncModalBtn').addEventListener('click', () => syncModal.classList.remove('hidden'));
-      document.getElementById('closeSyncModalBtn').addEventListener('click', () => syncModal.classList.add('hidden'));
-      syncModal.addEventListener('click', (e) => {
-        if (e.target.id === 'syncModal') syncModal.classList.add('hidden');
-      });
-      document.getElementById('runLiveSyncBtn').addEventListener('click', () => syncFromGoogleSheet(false));
-      document.getElementById('pollIntervalSelect').addEventListener('change', (e) => {
-        setupPolling(Number(e.target.value));
-      });
-
-      // Local CSV upload
-      document.getElementById('csvFileInput').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const docs = recordsFromCSV(String(reader.result || ''));
-          if (docs.length === 0) {
-            showToast('CSVから有効なデータを読み込めませんでした');
-            return;
-          }
-          engine.build(docs);
-          state.sourceMode = 'csv';
-          state.pageLimit = PAGE_SIZE;
-          populateStationOptions();
-          renderAll();
-          document.getElementById('syncStatusText').textContent = `CSV読み込み完了（全${docs.length.toLocaleString()}件・索引${engine.buildTimeMs.toFixed(0)}ms）`;
-          document.getElementById('syncStatusText').className = 'text-emerald-300 font-medium';
-          document.getElementById('sourceModeBadge').textContent = `CSV読込 (${docs.length.toLocaleString()}件)`;
-          document.getElementById('syncBtnLabel').textContent = `CSV (${docs.length.toLocaleString()})`;
-          syncModal.classList.add('hidden');
-          showToast(`CSVから全${docs.length.toLocaleString()}件を読み込みました！`);
-        };
-        reader.readAsText(file, 'UTF-8');
-        e.target.value = '';
-      });
-
-      // Escape key closes modals
+      // Escape key closes modal
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (!document.getElementById('playerModal').classList.contains('hidden')) closePlayerModal();
-          if (!syncModal.classList.contains('hidden')) syncModal.classList.add('hidden');
         }
       });
     }
