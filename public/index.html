@@ -328,6 +328,7 @@
     // Cloudflare R2 自動同期（起動時・タブ復帰時・5分おきに自動チェック）
     // =========================================================================
     const R2_DATA_BASE_URL = "https://pub-a11e3d48142e4d6999bb3f7c03aa811f.r2.dev";
+    const CACHE_SCHEMA_VERSION = 2;
     const AUTO_CHECK_INTERVAL_MS = 5 * 60 * 1000; // 5分ごとに自動チェック
     const VISIBILITY_MIN_GAP_MS = 60 * 1000;      // タブ復帰時は最低60秒間隔でチェック
 
@@ -728,28 +729,73 @@
       return '地方局・その他';
     }
 
+    function applyAmPmHour(hour, ampm) {
+      if (!ampm) return hour;
+      const tag = String(ampm).toUpperCase();
+      if ((tag === 'PM' || tag === '午後') && hour < 12) return hour + 12;
+      if ((tag === 'AM' || tag === '午前') && hour === 12) return 0;
+      return hour;
+    }
+
     function parseDiscoveredTs(val) {
-      const s = String(val || '').trim();
-      if (!s) return 0;
-      // Google Sheets serial number (e.g. 46370.458333)
+      const s = String(val ?? '').trim();
+      if (!s || s.startsWith('=')) return 0;
+
+      // Google Sheets serial number (e.g. 46370.458333 -> JST壁時計基準のUTCミリ秒)
       if (/^\d{5}(?:\.\d+)?$/.test(s)) {
         const num = parseFloat(s);
-        if (!Number.isNaN(num)) return Math.round((num - 25569) * 86400 * 1000);
+        if (!Number.isNaN(num) && num >= 20000 && num <= 100000) {
+          return Math.round((num - 25569) * 86400 * 1000);
+        }
       }
-      // YYYY/M/D H:m(:s) or YYYY-M-D H:m(:s) (handles non-zero-padded month/day/hour)
-      const m = s.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})(?:[T\s]+(\d{1,2})(?::(\d{1,2}))?(?::(\d{1,2}))?)?/);
+
+      // タイムゾーン付き ISO 8601 (Z / +09:00 等) はJST壁時計基準(+9h)へ揃えて比較
+      if (/^\d{4}-\d{1,2}-\d{1,2}[T\s]\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+        const utcMs = Date.parse(s);
+        if (!Number.isNaN(utcMs)) return utcMs + 9 * 3600 * 1000;
+      }
+
+      // YYYY/M/D, YYYY-M-D, YYYY.M.D, YYYY年M月D日 (+ 午前/午後, AM/PM, 時分秒)
+      const m = s.match(/(\d{4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})(?:\s*日)?(?:[T\s]+(?:(午前|午後|AM|PM)\s*)?(\d{1,2})(?:[:時](\d{1,2}))?(?:[:分](\d{1,2}))?秒?(?:\.\d+)?(?:\s*(AM|PM))?)?/i);
       if (m) {
+        const hh = applyAmPmHour(Number(m[5] || 0), m[4] || m[8]);
         return Date.UTC(
           Number(m[1]),
           Number(m[2]) - 1,
           Number(m[3]),
-          Number(m[4] || 0),
-          Number(m[5] || 0),
-          Number(m[6] || 0)
+          hh,
+          Number(m[6] || 0),
+          Number(m[7] || 0)
         );
       }
+
+      // M/D/YYYY H:m(:s) (AM/PM)
+      const m2 = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2})(?::(\d{1,2}))?(?::(\d{1,2}))?(?:\s*(AM|PM))?)?$/i);
+      if (m2) {
+        const hh = applyAmPmHour(Number(m2[4] || 0), m2[7]);
+        return Date.UTC(
+          Number(m2[3]),
+          Number(m2[1]) - 1,
+          Number(m2[2]),
+          hh,
+          Number(m2[5] || 0),
+          Number(m2[6] || 0)
+        );
+      }
+
       const parsed = Date.parse(s);
-      return Number.isNaN(parsed) ? 0 : parsed;
+      return Number.isNaN(parsed) ? 0 : parsed + 9 * 3600 * 1000;
+    }
+
+    function formatDiscoveredLabel(val, ts) {
+      const s = String(val ?? '').trim();
+      if (!s || s.startsWith('=')) return '';
+      if (/^\d{5}(?:\.\d+)?$/.test(s) && ts > 0) {
+        const d = new Date(ts);
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+      }
+      return s;
     }
 
     function parseRecord(raw, idx) {
@@ -759,7 +805,10 @@
       const program = (raw[1] || '番組名未特定').trim();
       const date = (raw[2] || '').trim();
       const site = (raw[3] || '').trim();
-      const discovered = (raw[4] || '').trim();
+      const discoveredRaw = String(raw[4] ?? '').trim();
+      const sortDiscovered = parseDiscoveredTs(discoveredRaw);
+      const discovered = formatDiscoveredLabel(discoveredRaw, sortDiscovered);
+      const rowOrder = (typeof raw[8] === 'number' && Number.isFinite(raw[8])) ? raw[8] : idx;
       const content = (raw[5] || '').trim();
       const reason = (raw[6] || '').trim();
 
@@ -824,7 +873,8 @@
         platform,
         station,
         discovered,
-        sortDiscovered: parseDiscoveredTs(discovered),
+        sortDiscovered,
+        rowOrder,
         content,
         reason,
         captureUrl,
@@ -858,6 +908,7 @@
       watchlist: new Set(),
       activeModalDoc: null,
       currentUpdatedAt: null,
+      currentSchemaVersion: 0,
       lastCheckAt: 0,
       isSyncing: false,
       inspectorOpen: false
@@ -1008,14 +1059,22 @@
         if (state.query.trim()) {
           finalList.sort((a, b) => b.score - a.score || b.doc.sortDate.localeCompare(a.doc.sortDate));
         } else {
-          finalList.sort((a, b) => (b.doc.playable ? 1 : 0) - (a.doc.playable ? 1 : 0) || b.doc.sortDiscovered - a.doc.sortDiscovered);
+          finalList.sort((a, b) =>
+            (b.doc.playable ? 1 : 0) - (a.doc.playable ? 1 : 0) ||
+            b.doc.sortDiscovered - a.doc.sortDiscovered ||
+            b.doc.rowOrder - a.doc.rowOrder
+          );
         }
       } else if (state.sort === 'date_asc') {
         finalList.sort((a, b) => a.doc.sortDate.localeCompare(b.doc.sortDate));
       } else if (state.sort === 'date_desc') {
         finalList.sort((a, b) => b.doc.sortDate.localeCompare(a.doc.sortDate));
       } else if (state.sort === 'discovered_desc') {
-        finalList.sort((a, b) => b.doc.sortDiscovered - a.doc.sortDiscovered || b.doc.sortDate.localeCompare(a.doc.sortDate));
+        finalList.sort((a, b) =>
+          b.doc.sortDiscovered - a.doc.sortDiscovered ||
+          b.doc.rowOrder - a.doc.rowOrder ||
+          b.doc.sortDate.localeCompare(a.doc.sortDate)
+        );
       }
 
       document.getElementById('engineStatsStrip').textContent =
@@ -1395,8 +1454,17 @@
         const manifest = await fetchR2Manifest();
         if (!manifest) return;
 
-        // すでに画面に表示中のデータと updatedAt が同じなら再ダウンロード不要
-        if (!force && state.currentUpdatedAt && state.currentUpdatedAt === manifest.updatedAt && engine.docs.length > 0) {
+        const manifestSchema = manifest.schemaVersion || 1;
+        const currentSchema = state.currentSchemaVersion || 0;
+
+        // すでに画面に表示中のデータと updatedAt・schemaVersion が同じなら再ダウンロード不要
+        if (
+          !force &&
+          state.currentUpdatedAt &&
+          state.currentUpdatedAt === manifest.updatedAt &&
+          currentSchema >= manifestSchema &&
+          engine.docs.length > 0
+        ) {
           if (!silent) showToast('すでに最新データです');
           return;
         }
@@ -1404,8 +1472,17 @@
         // IndexedDBキャッシュと一致する場合はそれを使用（force=true時は無視してR2から再取得）
         if (!force) {
           const cached = await idbGet('dataset');
-          if (cached && cached.updatedAt === manifest.updatedAt && Array.isArray(cached.rows) && cached.rows.length > 0) {
-            if (state.currentUpdatedAt !== manifest.updatedAt || engine.docs.length === 0) {
+          const cachedSchema = cached ? (cached.schemaVersion || 1) : 0;
+          if (
+            cached &&
+            cached.updatedAt === manifest.updatedAt &&
+            cachedSchema >= manifestSchema &&
+            cached.cacheVersion === CACHE_SCHEMA_VERSION &&
+            Array.isArray(cached.rows) &&
+            cached.rows.length > 0
+          ) {
+            if (state.currentUpdatedAt !== manifest.updatedAt || currentSchema < manifestSchema || engine.docs.length === 0) {
+              state.currentSchemaVersion = cachedSchema;
               applyDataset(cached.rows, manifest.updatedAt, '最新');
             }
             return;
@@ -1416,7 +1493,13 @@
         if (force) label.textContent = '最新データ取得中...';
         const rows = await fetchR2YearChunks(manifest);
         if (rows.length > 0) {
-          await idbSet('dataset', { updatedAt: manifest.updatedAt, rows });
+          await idbSet('dataset', {
+            updatedAt: manifest.updatedAt,
+            schemaVersion: manifestSchema,
+            cacheVersion: CACHE_SCHEMA_VERSION,
+            rows
+          });
+          state.currentSchemaVersion = manifestSchema;
           const isUpdate = engine.docs.length > 0 && state.currentUpdatedAt !== manifest.updatedAt;
           applyDataset(rows, manifest.updatedAt, '最新取得');
           if (force || isUpdate) {
@@ -1473,12 +1556,14 @@
       state.station = 'ALL';
       state.playableOnly = false;
       state.watchlistOnly = false;
+      state.sort = 'discovered_desc';
       state.pageLimit = PAGE_SIZE;
 
       document.getElementById('searchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
       document.getElementById('stationSelect').value = 'ALL';
       document.getElementById('playableOnlyCheckbox').checked = false;
+      document.getElementById('sortSelect').value = 'discovered_desc';
       updateWatchlistBadge();
       renderAll();
     }
@@ -1486,10 +1571,12 @@
     async function init() {
       loadWatchlist();
       updateWatchlistBadge();
+      document.getElementById('sortSelect').value = state.sort;
 
       // 1) まず手元のキャッシュがあれば即座に表示（起動待ち時間ゼロ）
       const cached = await idbGet('dataset');
       if (cached && Array.isArray(cached.rows) && cached.rows.length > 0) {
+        state.currentSchemaVersion = cached.schemaVersion || 1;
         applyDataset(cached.rows, cached.updatedAt, '読込済');
       } else {
         engine.build([]);
@@ -1617,6 +1704,7 @@
       });
       document.getElementById('sortSelect').addEventListener('change', (e) => {
         state.sort = e.target.value;
+        state.pageLimit = PAGE_SIZE;
         renderAll();
       });
 
