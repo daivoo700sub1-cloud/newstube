@@ -884,7 +884,7 @@
         dmId,
         thumbUrl,
         thumbFallbacks,
-        playable: Boolean(ytId || nicoId || archiveId || dmId),
+        playable: Boolean(ytId || nicoId || archiveId),
         _searchNorm: normalizeText(`${program} ${date} ${site} ${content} ${reason}`)
       };
     }
@@ -1347,18 +1347,6 @@
             src="https://archive.org/embed/${encodeURIComponent(doc.archiveId)}"
             title="${escapeHtml(doc.program)}"
             frameborder="0"
-            allowfullscreen
-          ></iframe>
-        `;
-      } else if (doc.dmId) {
-        playerBox.innerHTML = `
-          <iframe
-            class="w-full h-full"
-            src="https://geo.dailymotion.com/player.html?video=${encodeURIComponent(doc.dmId)}"
-            title="${escapeHtml(doc.program)}"
-            frameborder="0"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="autoplay; fullscreen; picture-in-picture; web-share"
             allowfullscreen
           ></iframe>
         `;
