@@ -1354,9 +1354,11 @@
         playerBox.innerHTML = `
           <iframe
             class="w-full h-full"
-            src="https://www.dailymotion.com/embed/video/${encodeURIComponent(doc.dmId)}"
+            src="https://geo.dailymotion.com/player.html?video=${encodeURIComponent(doc.dmId)}"
             title="${escapeHtml(doc.program)}"
             frameborder="0"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="autoplay; fullscreen; picture-in-picture; web-share"
             allowfullscreen
           ></iframe>
         `;
